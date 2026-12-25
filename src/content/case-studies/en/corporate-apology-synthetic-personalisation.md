@@ -8,6 +8,8 @@ pubDate: 2026-12-22
 updatedDate: 2026-12-25
 readTimeMinutes: 5
 category: Corporate PR
+sourceType: composite
+disclosureNote: "Illustrative composite example, not a quotation from a named company."
 tldr:
   - "Corporate crisis notes feel robotic because they mix intimate friendship pronouns ('our family', 'we hear you') with legalistic non-admissions ('if anyone felt inconvenienced')."
   - "Fairclough calls this manufactured warmth 'synthetic personalisation'—mass-produced intimacy designed to repair brand trust without yielding real power."
@@ -17,6 +19,8 @@ layerSummary:
   discursive: "Crisis statements are co-authored by legal counsel and PR agencies—merging therapy-speak genres with liability-shielding corporate memos."
   social: "Manufactured empathy softens regulatory pressure and customer churn while leaving pricing, data-privacy, or labor power structures untouched."
 faqs:
+  - question: "Is the corporate apology analyzed on this page from a real company?"
+    answer: "No. This is an illustrative composite example, not a quotation from a named company. It synthesizes recurring linguistic patterns found across public crisis-PR statements to demonstrate Fairclough’s method cleanly without singling out one brand. For a verbatim analysis of a real dated memo, see our Google 2023 Layoff Memo case study."
   - question: "What is synthetic personalisation in a corporate apology?"
     answer: "Coined by Norman Fairclough in Language and Power (1989), synthetic personalisation is the simulation of warm, one-to-one human intimacy by large institutions speaking to millions—such as an automated data-breach email saying 'Your trust means everything to our family.'"
   - question: "Why do PR apologies say 'we regret any inconvenience' instead of 'we made a mistake'?"
@@ -29,6 +33,10 @@ featured: true
 ## The Notes-App Apology You Have Read a Hundred Times
 
 A tech platform leaks user data, an airline strands thousands of passengers, or a subscription app quietly doubles its price. Within twelve hours, a clean white graphic appears across social media:
+
+<div class="not-prose my-5 rounded-xl border-2 border-[var(--tldr-border)] bg-[var(--tldr-bg)] p-4 text-sm font-semibold text-[var(--text-primary)]" role="note">
+  Disclosure: Illustrative composite example, not a quotation from a named company.
+</div>
 
 > *"To our valued community: We hear you. Your trust is at the heart of everything we do. Recently, an unexpected service disruption fell short of the seamless experience you deserve. We deeply regret any frustration this may have caused, and we remain committed to growing together as we move forward."*
 

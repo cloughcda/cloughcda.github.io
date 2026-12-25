@@ -8,6 +8,8 @@ pubDate: 2026-12-22
 updatedDate: 2026-12-25
 readTimeMinutes: 5
 category: Corporate PR
+sourceType: composite
+disclosureNote: "Contoh komposit ilustratif, bukan kutipan dari perusahaan tertentu."
 tldr:
   - "Surat permintaan maaf korporasi terasa kaku karena mencampur sapaan akrab ('keluarga besar kami', 'kami mendengar Anda') dengan penyangkalan halus ala hukum ('apabila timbul ketidaknyamanan')."
   - "Fairclough menyebut kehangatan buatan ini sebagai 'personalisasi sintetik'—kedekatan massal yang diproduksi untuk memulihkan citra tanpa mengubah kuasa."
@@ -17,6 +19,8 @@ layerSummary:
   discursive: "Pernyataan krisis ditulis bersama oleh tim humas dan divisi hukum—memadukan gaya empati percakapan dengan bahasa memo yang melindungi perusahaan dari gugatan."
   social: "Empati buatan meredam tekanan publik dan regulator sementara praktik bisnis inti—dari perlindungan data hingga kebijakan harga—tetap berjalan tanpa perubahan."
 faqs:
+  - question: "Apakah surat permintaan maaf korporasi di halaman ini kutipan dari perusahaan nyata?"
+    answer: "Bukan. Teks ini adalah contoh komposit ilustratif, bukan kutipan dari perusahaan tertentu. Contoh ini merangkum pola linguistik yang berulang pada banyak pernyataan krisis PR agar metode Fairclough mudah dipelajari tanpa menuding satu merek. Untuk analisis teks nyata yang terdokumentasi, lihat studi kasus Memo PHK Google 2023."
   - question: "Apa itu personalisasi sintetik dalam permintaan maaf korporasi?"
     answer: "Diciptakan Norman Fairclough dalam Language and Power (1989), personalisasi sintetik adalah simulasi keakraban personal satu-lawan-satu oleh institusi raksasa kepada jutaan orang—misalnya surel kebocoran data yang menulis 'Kepercayaan Anda adalah segalanya bagi keluarga kami.'"
   - question: "Mengapa PR lebih suka menulis 'mohon maaf atas ketidaknyamanan yang timbul' ketimbang 'kami berbuat salah'?"
@@ -29,6 +33,10 @@ featured: true
 ## Surat Permintaan Maaf yang Sudah Ratusan Kali Kamu Baca
 
 Sebuah platform digital mengalami kebocoran data, maskapai menelantarkan ribuan penumpang, atau aplikasi berlangganan diam-diam menaikkan tarif. Dalam dua belas jam, unggahan berlatar putih bersih muncul di media sosial:
+
+<div class="not-prose my-5 rounded-xl border-2 border-[var(--tldr-border)] bg-[var(--tldr-bg)] p-4 text-sm font-semibold text-[var(--text-primary)]" role="note">
+  Pengungkapan: Contoh komposit ilustratif, bukan kutipan dari perusahaan tertentu.
+</div>
 
 > *"Kepada seluruh sahabat dan komunitas tercinta: Kami mendengar Anda. Kepercayaan Anda adalah prioritas utama kami. Baru-baru ini terjadi kendala layanan tak terduga yang belum memenuhi ekspektasi terbaik Anda. Kami menyampaikan permohonan maaf sebesar-besarnya atas ketidaknyamanan yang mungkin timbul, dan berkomitmen terus bertumbuh bersama ke depannya."*
 

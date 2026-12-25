@@ -47,6 +47,8 @@ Pada Bab 5 dan Bab 6, Fairclough menyajikan daftar periksa linguistik praktis—
 
 Salah satu terobosan paling terkenal dari buku ini adalah **personalisasi sintetik** (*synthetic personalisation*)—kecenderungan lembaga massal menyapa jutaan audiens seakan-akan berbicara secara intim kepada satu individu. Saat aplikasi dompet digital mengirim notifikasi *"Hai sahabat, kami peduli mimpimu!"*, kamu sedang menyaksikan fenomena persis seperti yang dipetakan Fairclough jauh sebelum era algoritma media sosial.
 
-## Cocok untuk Siapa?
+## Catatan Edisi & Cocok untuk Siapa?
 
-Mulailah dari *Language and Power* (atau edisi revisi ke-2 dan ke-3 terbitan Routledge) jika kamu mencari pengantar paling ramah pemula dari Fairclough. Dibanding *Discourse and Social Change* (1992), buku ini lebih banyak membedah contoh transkrip konkret dan memuat daftar pertanyaan analisis yang bisa langsung dipakai untuk tugas kuliah atau riset media.
+Ringkasan dan kotak sitasi di halaman ini merujuk pada **edisi pertama tahun 1989 terbitan Longman** (*Language and Power*, Longman, 1989). Routledge kemudian menerbitkan edisi revisi ke-2 (2001) dan ke-3 (2015) dengan kata pengantar tambahan serta penomoran halaman berbeda; jika Anda memakai cetakan Routledge yang lebih baru, sesuaikan tahun, nomor edisi, dan penerbit pada daftar pustaka Anda.
+
+Mulailah dari *Language and Power* jika kamu mencari pengantar paling ramah pemula dari Fairclough. Dibanding *Discourse and Social Change* (1992), buku ini lebih banyak membedah contoh transkrip konkret dan memuat daftar pertanyaan analisis yang bisa langsung dipakai untuk tugas kuliah atau riset media.

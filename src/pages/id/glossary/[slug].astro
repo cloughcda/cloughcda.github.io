@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import AcademicDeepDive from '../../../components/AcademicDeepDive.astro';
+import ThreeDModelInteractive from '../../../components/ThreeDModelInteractive.astro';
 import {
   getCollectionAlternatePaths,
   getCollectionPath,
@@ -36,6 +37,7 @@ const seoTitle = getDetailSeoTitle(
 );
 
 const relatedEntries = entry.data.relatedTerms
+  .filter((slug) => slug !== entry.data.slugId)
   .map((slug) => allTerms.find((t) => t.data.lang === lang && t.data.slugId === slug))
   .filter((item): item is (typeof allTerms)[number] => Boolean(item));
 
@@ -101,6 +103,17 @@ const termSchema = {
     <div class="cda-prose prose dark:prose-invert max-w-none">
       <Content />
     </div>
+
+    {entry.data.slugId === 'three-dimensional-model' && (
+      <section class="cda-card my-8 p-5 sm:p-6">
+        <h2 class="font-[var(--font-display)] text-xl font-bold text-[var(--text-primary)]">
+          Diagram Interaktif Lapisan Konsentris
+        </h2>
+        <div class="mt-4">
+          <ThreeDModelInteractive lang={lang} compact={true} instanceId="glossary-3d-id" />
+        </div>
+      </section>
+    )}
 
     <AcademicDeepDive
       lang={lang}

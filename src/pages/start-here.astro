@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import TldrCard from '../components/TldrCard.astro';
+import CdaMicroQuiz from '../components/CdaMicroQuiz.astro';
 import {
   SITE_URL,
   getCollectionPath,
@@ -239,6 +240,9 @@ const jsonLd = [
         </a>
       </div>
     </section>
+
+    <!-- Interactive 3-Question Micro-Quiz (P2.3) -->
+    <CdaMicroQuiz lang={lang} instanceId="start-here-quiz-en" />
 
     <!-- FAQs -->
     <section class="mt-14 border-t border-[var(--border)] pt-10">

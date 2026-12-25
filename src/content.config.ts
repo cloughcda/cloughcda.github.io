@@ -33,6 +33,24 @@ const caseStudies = defineCollection({
     updatedDate: z.coerce.date().optional(),
     readTimeMinutes: z.number(),
     category: z.enum(['Media', 'Corporate PR', 'Social Media', 'Politics']),
+    sourceType: z.enum(['composite', 'sourced']).default('composite'),
+    disclosureNote: z.string().optional(),
+    sourceMeta: z
+      .object({
+        eventDate: z.string(),
+        method: z.string(),
+        sources: z
+          .array(
+            z.object({
+              label: z.string(),
+              outlet: z.string(),
+              date: z.string(),
+              url: z.string().url(),
+            })
+          )
+          .min(1),
+      })
+      .optional(),
     tldr: z.array(z.string()).length(3),
     layerSummary: z.object({
       text: z.string(),

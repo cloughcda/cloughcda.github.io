@@ -21,7 +21,8 @@ export type StaticRouteKey =
   | 'fairclough'
   | 'books'
   | 'case-studies'
-  | 'glossary';
+  | 'glossary'
+  | 'about';
 
 export type CollectionRouteKey = 'books' | 'case-studies' | 'glossary';
 
@@ -33,6 +34,7 @@ export const STATIC_ROUTES: Record<StaticRouteKey, Record<Lang, string>> = {
   books: { en: '/books/', id: '/id/books/' },
   'case-studies': { en: '/case-studies/', id: '/id/case-studies/' },
   glossary: { en: '/glossary/', id: '/id/glossary/' },
+  about: { en: '/about/', id: '/id/about/' },
 };
 
 export function ensureTrailingSlash(pathname: string): string {
@@ -117,6 +119,14 @@ const DETAIL_SEO_TITLES: Record<CollectionRouteKey, Record<string, Record<Lang, 
     'corporate-apology-synthetic-personalisation': {
       en: 'Why Corporate Apologies Sound Fake: CDA Study | CloughCDA',
       id: 'Permintaan Maaf Korporasi Palsu: Analisis AWK | CloughCDA',
+    },
+    'indonesian-ruu-pilkada-headline-framing': {
+      en: 'ANTARA vs Kompas: RUU Pilkada CDA Case Study | CloughCDA',
+      id: 'ANTARA vs Kompas: Pembingkaian RUU Pilkada AWK | CloughCDA',
+    },
+    'google-2023-layoff-memo-cda': {
+      en: 'Google’s 2023 Layoff Memo: Fairclough CDA Study | CloughCDA',
+      id: 'Memo PHK Google 2023: Bedah AWK 3D Fairclough | CloughCDA',
     },
   },
   glossary: {

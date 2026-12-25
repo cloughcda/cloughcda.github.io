@@ -8,6 +8,8 @@ pubDate: 2026-12-20
 updatedDate: 2026-12-25
 readTimeMinutes: 5
 category: Media
+sourceType: composite
+disclosureNote: "Illustrative paired-headline comparison constructed to demonstrate Fairclough’s grammar concepts. For real, dated Indonesian news headlines, see our ANTARA vs. Kompas case study."
 tldr:
   - "Switching one sentence from active voice to agentless passive voice can erase who caused harm while remaining 100% factually 'accurate'."
   - "Nominalisation—turning an action verb like 'cut' or 'struck' into an abstract noun like 'reduction' or 'collision'—makes human decisions look like weather events."

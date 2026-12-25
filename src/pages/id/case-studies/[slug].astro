@@ -25,6 +25,7 @@ export async function getStaticPaths() {
 const { entry, allStudies } = Astro.props;
 const lang = 'id' as const;
 const ui = UI[lang];
+const isSourced = entry.data.sourceType === 'sourced';
 const { Content } = await render(entry);
 const { enPath, idPath } = getCollectionAlternatePaths(
   'case-studies',
@@ -104,7 +105,17 @@ const jsonLd = [
 
     <header class="max-w-3xl">
       <div class="flex flex-wrap items-center gap-2 text-xs">
-        <span class="rounded-md bg-[var(--accent-soft)] px-2.5 py-0.5 font-[var(--font-mono)] font-semibold text-[var(--accent)]">
+        <span
+          class:list={[
+            'rounded-md px-2.5 py-0.5 font-[var(--font-mono)] font-semibold',
+            isSourced
+              ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+              : 'border border-[var(--tldr-border)] bg-[var(--tldr-bg)] text-[var(--tldr-text)]',
+          ]}
+        >
+          {isSourced ? ui.caseStudyUi.sourcedBadge : ui.caseStudyUi.compositeBadge}
+        </span>
+        <span class="rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-0.5 font-[var(--font-mono)] font-semibold text-[var(--text-secondary)]">
           {ui.categories[entry.data.category]}
         </span>
         <time datetime={pubIso} class="text-[var(--text-secondary)]">
@@ -118,6 +129,64 @@ const jsonLd = [
         {entry.data.description}
       </p>
     </header>
+
+    {entry.data.disclosureNote && (
+      <div
+        role="note"
+        class="mt-6 rounded-xl border-2 border-[var(--tldr-border)] bg-[var(--tldr-bg)] p-4 text-sm font-medium text-[var(--text-primary)]"
+      >
+        <span class="font-[var(--font-mono)] text-xs font-bold text-[var(--tldr-text)]">
+          Catatan Redaksi ·
+        </span>{' '}
+        {entry.data.disclosureNote}
+      </div>
+    )}
+
+    {entry.data.sourceMeta && (
+      <section
+        aria-label={ui.caseStudyUi.sourceBlockHeading}
+        class="cda-card mt-6 p-5 sm:p-6"
+      >
+        <p class="font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
+          {ui.caseStudyUi.sourceBlockHeading}
+        </p>
+        <dl class="mt-3 grid gap-3 text-xs sm:grid-cols-2">
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-3">
+            <dt class="font-[var(--font-mono)] font-semibold text-[var(--text-primary)]">
+              {ui.caseStudyUi.eventDateLabel}
+            </dt>
+            <dd class="mt-1 text-[var(--text-secondary)]">{entry.data.sourceMeta.eventDate}</dd>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-3">
+            <dt class="font-[var(--font-mono)] font-semibold text-[var(--text-primary)]">
+              {ui.caseStudyUi.methodLabel}
+            </dt>
+            <dd class="mt-1 text-[var(--text-secondary)]">{entry.data.sourceMeta.method}</dd>
+          </div>
+        </dl>
+        <div class="mt-4">
+          <p class="font-[var(--font-mono)] text-xs font-semibold text-[var(--text-primary)]">
+            {ui.caseStudyUi.referencesLabel}
+          </p>
+          <ul class="mt-2 space-y-1.5 text-xs text-[var(--text-secondary)]">
+            {entry.data.sourceMeta.sources.map((src) => (
+              <li class="flex flex-wrap items-baseline gap-x-2">
+                <span class="font-semibold text-[var(--text-primary)]">{src.outlet}</span>
+                <span>({src.date}):</span>
+                <a
+                  href={src.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[var(--accent)] underline underline-offset-2 hover:text-[var(--accent-hover)]"
+                >
+                  {src.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
 
     <TldrCard
       lang={lang}

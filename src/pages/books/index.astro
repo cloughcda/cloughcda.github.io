@@ -8,8 +8,10 @@ import {
   getStaticPath,
   toAbsoluteUrl,
 } from '../../i18n/routes';
+import { UI } from '../../i18n/ui';
 
 const lang = 'en' as const;
+const ui = UI[lang];
 const { enPath, idPath } = getStaticAlternatePaths('books');
 const title = 'Essential Norman Fairclough Books & Citations | CloughCDA';
 const description =
@@ -54,7 +56,7 @@ const collectionSchema = {
         Essential Norman Fairclough Books
       </h1>
       <p class="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
-        Each book guide pairs a 60-second plain-English summary with key conceptual takeaways, verified Goodreads and Google Scholar links, and one-click APA 7th / MLA 9th citations.
+        Each book guide pairs a 60-second plain-English summary with key conceptual takeaways, community book listings on Goodreads, Google Scholar links, and one-click APA 7th / MLA 9th citations.
       </p>
     </header>
 
@@ -62,7 +64,7 @@ const collectionSchema = {
     <div
       class="mt-7 flex flex-wrap items-center gap-2"
       role="group"
-      aria-label="Filter books by publication year"
+      aria-label={ui.booksUi.filterAriaLabel}
       data-filter-group="books-en"
     >
       <button
@@ -71,7 +73,7 @@ const collectionSchema = {
         aria-pressed="true"
         class="rounded-full bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-white cursor-pointer"
       >
-        All ({books.length})
+        {ui.booksUi.allLabel} ({books.length})
       </button>
       {years.map((yr) => (
         <button
@@ -127,7 +129,7 @@ const collectionSchema = {
               href={getCollectionPath('books', book.data.slugId, lang)}
               class="text-sm font-semibold text-[var(--accent)] hover:underline"
             >
-              Read summary & citations
+              {ui.booksUi.readSummaryCta}
             </a>
             <a
               href={book.data.goodreadsUrl}
@@ -135,7 +137,7 @@ const collectionSchema = {
               rel="noopener noreferrer"
               class="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             >
-              Goodreads
+              Goodreads ({ui.booksUi.goodreadsListingLabel})
             </a>
           </div>
         </article>

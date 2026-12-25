@@ -8,6 +8,8 @@ pubDate: 2026-12-20
 updatedDate: 2026-12-25
 readTimeMinutes: 5
 category: Media
+sourceType: composite
+disclosureNote: "Perbandingan judul ilustratif yang disusun untuk memperagakan konsep tata bahasa Fairclough. Untuk perbandingan judul berita nyata bertanggal, lihat studi kasus ANTARA vs. Kompas."
 tldr:
   - "Mengubah satu kalimat dari bentuk aktif menjadi pasif tanpa pelaku bisa menghapus siapa penyebab kerugian, padahal beritanya tetap terasa 'faktual'."
   - "Nominalisasi—mengubah kata kerja tindakan seperti 'memecat' atau 'menabrak' menjadi kata benda abstrak seperti 'efisiensi' atau 'insiden'—membuat keputusan manusia tampak seperti bencana alam."

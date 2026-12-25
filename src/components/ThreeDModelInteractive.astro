@@ -24,19 +24,31 @@ const content: Record<
   Lang,
   {
     tablistLabel: string;
+    diagramAriaLabel: string;
     hint: string;
     focusLabel: string;
     questionsLabel: string;
     exampleLabel: string;
+    diagramLabels: {
+      social: string;
+      discursive: string;
+      text: string;
+    };
     layers: LayerContent[];
   }
 > = {
   en: {
-    tablistLabel: 'Fairclough Three-Dimensional CDA Model layers',
-    hint: 'Select any concentric layer to inspect what to look for.',
+    tablistLabel: 'Fairclough Three-Dimensional CDA Model layers (1 to 3)',
+    diagramAriaLabel: 'Nested concentric diagram of Fairclough Three-Dimensional CDA Model',
+    hint: 'Select Layer 1, 2, or 3 below (or click a nested box) to inspect each analytical dimension.',
     focusLabel: 'Core Focus',
     questionsLabel: '3 Questions to Ask',
     exampleLabel: 'Real-World Example',
+    diagramLabels: {
+      social: '3. Social Practice (Outer · Explanation)',
+      discursive: '2. Discursive Practice (Middle · Interpretation)',
+      text: '1. Text (Inner · Description)',
+    },
     layers: [
       {
         id: 'text',
@@ -52,7 +64,7 @@ const content: Record<
           'What certainty markers ("must", "clearly", "allegedly") signal authority or hesitation?',
         ],
         realExample:
-          'Writing "Mistakes were made during restructuring" deletes the executives who fired 400 workers.',
+          'Writing "Mistakes were made during restructuring" deletes the executives who cut 400 jobs.',
       },
       {
         id: 'discursive',
@@ -68,7 +80,7 @@ const content: Record<
           'How do different audiences (algorithms, editors, readers) share or remix this message?',
         ],
         realExample:
-          'A press release written by a PR agency gets copied almost verbatim into five news feeds within an hour.',
+          'A corporate memo emailed to staff is posted simultaneously on a public blog to reassure investors.',
       },
       {
         id: 'social',
@@ -89,11 +101,17 @@ const content: Record<
     ],
   },
   id: {
-    tablistLabel: 'Lapisan Model Tiga Dimensi AWK Norman Fairclough',
-    hint: 'Pilih salah satu lapisan konsentris untuk melihat fokus analisisnya.',
+    tablistLabel: 'Lapisan Model Tiga Dimensi AWK Norman Fairclough (1 sampai 3)',
+    diagramAriaLabel: 'Diagram konsentris bersarang Model Tiga Dimensi AWK Norman Fairclough',
+    hint: 'Pilih Lapisan 1, 2, atau 3 di bawah (atau klik kotak konsentris) untuk memeriksa setiap dimensi analisis.',
     focusLabel: 'Fokus Utama',
     questionsLabel: '3 Pertanyaan Kunci',
     exampleLabel: 'Contoh Nyata',
+    diagramLabels: {
+      social: '3. Praktik Sosial (Luar · Eksplanasi)',
+      discursive: '2. Praktik Diskursif (Tengah · Interpretasi)',
+      text: '1. Teks (Inti · Deskripsi)',
+    },
     layers: [
       {
         id: 'text',
@@ -125,7 +143,7 @@ const content: Record<
           'Bagaimana audiens dan algoritma media menyebarkan, memotong, atau memaknai ulang pesan ini?',
         ],
         realExample:
-          'Siaran pers agensi PR disalin hampir utuh oleh lima portal berita dalam waktu kurang dari satu jam.',
+          'Memo internal PHK yang dikirim ke karyawan sekaligus diunggah ke blog publik perusahaan untuk menenangkan investor.',
       },
       {
         id: 'social',
@@ -148,108 +166,134 @@ const content: Record<
 };
 
 const t = content[lang];
-const textLayer = t.layers[0];
-const discursiveLayer = t.layers[1];
-const socialLayer = t.layers[2];
 ---
 
-<div
-  class="cda-3d-widget"
-  data-cda-3d={instanceId}
->
+<div class="cda-3d-widget" data-cda-3d={instanceId}>
   <p class="mb-4 text-xs font-medium text-[var(--text-secondary)]">
     {t.hint}
   </p>
 
   <div class:list={['grid gap-6', compact ? 'lg:grid-cols-12' : 'lg:grid-cols-12 items-start']}>
-    <!-- Concentric nested visual diagram (accessible non-nested sibling tabs positioned concentrically) -->
-    <div class:list={[compact ? 'lg:col-span-6' : 'lg:col-span-5']}>
+    <!-- Left column: Visual nested concentric SVG diagram + 1 -> 2 -> 3 ordered tabs -->
+    <div class:list={[compact ? 'lg:col-span-6' : 'lg:col-span-5', 'space-y-4']}>
+      <!-- True Nested Concentric Boxes Diagram (interactive visual synced with 1 -> 2 -> 3 tabs) -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4">
+        <svg
+          viewBox="0 0 420 236"
+          width="420"
+          height="236"
+          role="img"
+          aria-label={t.diagramAriaLabel}
+          class="h-auto w-full select-none"
+        >
+          <!-- Layer 3: Outer Box (Social Practice) -->
+          <g data-cda-ring="social" class="cursor-pointer transition-opacity">
+            <rect
+              x="4"
+              y="4"
+              width="412"
+              height="228"
+              rx="18"
+              class="fill-[var(--surface)] stroke-[var(--border)]"
+              stroke-width="2"
+              data-ring-rect="social"
+            />
+            <text
+              x="20"
+              y="28"
+              class="fill-[var(--text-secondary)] font-[var(--font-mono)] text-[11px] font-semibold"
+              data-ring-label="social"
+            >
+              {t.diagramLabels.social}
+            </text>
+          </g>
+
+          <!-- Layer 2: Middle Box (Discursive Practice) -->
+          <g data-cda-ring="discursive" class="cursor-pointer transition-opacity">
+            <rect
+              x="28"
+              y="46"
+              width="364"
+              height="168"
+              rx="14"
+              class="fill-[var(--surface)] stroke-[var(--border)]"
+              stroke-width="2"
+              data-ring-rect="discursive"
+            />
+            <text
+              x="44"
+              y="70"
+              class="fill-[var(--text-secondary)] font-[var(--font-mono)] text-[11px] font-semibold"
+              data-ring-label="discursive"
+            >
+              {t.diagramLabels.discursive}
+            </text>
+          </g>
+
+          <!-- Layer 1: Inner Core Box (Text — active by default) -->
+          <g data-cda-ring="text" class="cursor-pointer transition-opacity">
+            <rect
+              x="56"
+              y="90"
+              width="308"
+              height="104"
+              rx="12"
+              class="fill-[var(--accent-soft)] stroke-[var(--accent)]"
+              stroke-width="2.5"
+              data-ring-rect="text"
+            />
+            <text
+              x="210"
+              y="136"
+              text-anchor="middle"
+              class="fill-[var(--accent)] font-[var(--font-mono)] text-[12px] font-bold"
+              data-ring-label="text"
+            >
+              {t.diagramLabels.text}
+            </text>
+            <text
+              x="210"
+              y="160"
+              text-anchor="middle"
+              class="fill-[var(--text-secondary)] font-[var(--font-sans)] text-[11px]"
+            >
+              {t.layers[0].shortTag}
+            </text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Accessible Tabs in Logical 1 -> 2 -> 3 Order -->
       <div
         role="tablist"
         aria-label={t.tablistLabel}
-        class="relative rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-3 sm:p-4"
+        class="flex flex-col gap-2"
       >
-        <div class="relative flex flex-col gap-2.5">
-          <!-- Layer 3 Outer Frame Header Tab -->
+        {t.layers.map((layer, idx) => (
           <button
             type="button"
             role="tab"
-            id={`${instanceId}-tab-social`}
-            aria-controls={`${instanceId}-panel-social`}
-            aria-selected="false"
-            tabindex="-1"
-            data-cda-tab="social"
+            id={`${instanceId}-tab-${layer.id}`}
+            aria-controls={`${instanceId}-panel-${layer.id}`}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            tabindex={idx === 0 ? 0 : -1}
+            data-cda-tab={layer.id}
             class="cda-layer-btn group w-full rounded-xl border-2 border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-left transition-colors hover:border-[var(--accent)] aria-selected:border-[var(--accent)] aria-selected:bg-[var(--accent-soft)] cursor-pointer"
           >
             <div class="flex items-center justify-between gap-2">
               <span class="font-[var(--font-mono)] text-[11px] font-medium text-[var(--text-secondary)] group-aria-selected:font-semibold group-aria-selected:text-[var(--accent)]">
-                {socialLayer.number}
+                {layer.number}
               </span>
               <span class="rounded-md bg-[var(--bg)] px-2 py-0.5 font-[var(--font-mono)] text-[11px] text-[var(--text-secondary)] group-aria-selected:bg-[var(--accent)] group-aria-selected:font-semibold group-aria-selected:text-white">
-                {socialLayer.stage}
+                {layer.stage}
               </span>
             </div>
             <div class="mt-1 font-[var(--font-display)] text-sm font-bold text-[var(--text-primary)]">
-              3. {socialLayer.name}
+              {idx + 1}. {layer.name}
             </div>
-            <div class="text-xs text-[var(--text-secondary)]">{socialLayer.shortTag}</div>
+            <div class="text-xs text-[var(--text-secondary)]">{layer.shortTag}</div>
           </button>
-
-          <!-- Nested indentation showing concentric enclosure visually -->
-          <div class="ml-3 border-l-2 border-dashed border-[var(--accent)]/40 pl-3 sm:ml-5 sm:pl-4 flex flex-col gap-2.5">
-            <!-- Layer 2 Middle Frame Tab -->
-            <button
-              type="button"
-              role="tab"
-              id={`${instanceId}-tab-discursive`}
-              aria-controls={`${instanceId}-panel-discursive`}
-              aria-selected="false"
-              tabindex="-1"
-              data-cda-tab="discursive"
-              class="cda-layer-btn group w-full rounded-xl border-2 border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-left transition-colors hover:border-[var(--accent)] aria-selected:border-[var(--accent)] aria-selected:bg-[var(--accent-soft)] cursor-pointer"
-            >
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-[var(--font-mono)] text-[11px] font-medium text-[var(--text-secondary)] group-aria-selected:font-semibold group-aria-selected:text-[var(--accent)]">
-                  {discursiveLayer.number}
-                </span>
-                <span class="rounded-md bg-[var(--bg)] px-2 py-0.5 font-[var(--font-mono)] text-[11px] text-[var(--text-secondary)] group-aria-selected:bg-[var(--accent)] group-aria-selected:font-semibold group-aria-selected:text-white">
-                  {discursiveLayer.stage}
-                </span>
-              </div>
-              <div class="mt-1 font-[var(--font-display)] text-sm font-bold text-[var(--text-primary)]">
-                2. {discursiveLayer.name}
-              </div>
-              <div class="text-xs text-[var(--text-secondary)]">{discursiveLayer.shortTag}</div>
-            </button>
-
-            <div class="ml-3 border-l-2 border-dashed border-[var(--accent)]/65 pl-3 sm:ml-5 sm:pl-4">
-              <!-- Layer 1 Inner Core Tab (default selected) -->
-              <button
-                type="button"
-                role="tab"
-                id={`${instanceId}-tab-text`}
-                aria-controls={`${instanceId}-panel-text`}
-                aria-selected="true"
-                tabindex="0"
-                data-cda-tab="text"
-                class="cda-layer-btn group w-full rounded-xl border-2 border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-left transition-colors hover:border-[var(--accent)] aria-selected:border-[var(--accent)] aria-selected:bg-[var(--accent-soft)] cursor-pointer"
-              >
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-[var(--font-mono)] text-[11px] font-medium text-[var(--text-secondary)] group-aria-selected:font-semibold group-aria-selected:text-[var(--accent)]">
-                    {textLayer.number}
-                  </span>
-                  <span class="rounded-md bg-[var(--bg)] px-2 py-0.5 font-[var(--font-mono)] text-[11px] text-[var(--text-secondary)] group-aria-selected:bg-[var(--accent)] group-aria-selected:font-semibold group-aria-selected:text-white">
-                    {textLayer.stage}
-                  </span>
-                </div>
-                <div class="mt-1 font-[var(--font-display)] text-sm font-bold text-[var(--text-primary)]">
-                  1. {textLayer.name}
-                </div>
-                <div class="text-xs text-[var(--text-secondary)]">{textLayer.shortTag}</div>
-              </button>
-            </div>
-          </div>
-        </div>
+        ))}
       </div>
     </div>
 
@@ -324,11 +368,7 @@ const socialLayer = t.layers[2];
 
       const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-cda-tab]'));
       const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-cda-panel]'));
-      // Logical reading order for keyboard arrows: Layer 1 -> Layer 2 -> Layer 3
-      const order = ['text', 'discursive', 'social'];
-      const orderedTabs = order
-        .map((key) => tabs.find((tab) => tab.dataset.cdaTab === key))
-        .filter((el): el is HTMLButtonElement => Boolean(el));
+      const rings = Array.from(root.querySelectorAll<SVGGElement>('[data-cda-ring]'));
 
       const activate = (targetKey: string, focusTab = false) => {
         tabs.forEach((tab) => {
@@ -343,32 +383,53 @@ const socialLayer = t.layers[2];
         panels.forEach((panel) => {
           panel.hidden = panel.dataset.cdaPanel !== targetKey;
         });
+
+        rings.forEach((ring) => {
+          const key = ring.dataset.cdaRing;
+          const isSelected = key === targetKey;
+          const rect = ring.querySelector<SVGRectElement>('[data-ring-rect]');
+          const label = ring.querySelector<SVGTextElement>('[data-ring-label]');
+          if (rect) {
+            rect.setAttribute('stroke-width', isSelected ? '2.5' : '2');
+            rect.style.fill = isSelected ? 'var(--accent-soft)' : 'var(--surface)';
+            rect.style.stroke = isSelected ? 'var(--accent)' : 'var(--border)';
+          }
+          if (label) {
+            label.style.fill = isSelected ? 'var(--accent)' : 'var(--text-secondary)';
+          }
+        });
       };
 
-      tabs.forEach((tab) => {
+      tabs.forEach((tab, idx) => {
         tab.addEventListener('click', () => {
           const key = tab.dataset.cdaTab;
           if (key) activate(key);
         });
 
         tab.addEventListener('keydown', (e) => {
-          const currentIndex = orderedTabs.indexOf(tab);
-          if (currentIndex === -1) return;
           let nextIndex: number | null = null;
           if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-            nextIndex = (currentIndex + 1) % orderedTabs.length;
+            nextIndex = (idx + 1) % tabs.length;
           } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-            nextIndex = (currentIndex - 1 + orderedTabs.length) % orderedTabs.length;
+            nextIndex = (idx - 1 + tabs.length) % tabs.length;
           } else if (e.key === 'Home') {
             nextIndex = 0;
           } else if (e.key === 'End') {
-            nextIndex = orderedTabs.length - 1;
+            nextIndex = tabs.length - 1;
           }
           if (nextIndex !== null) {
             e.preventDefault();
-            const nextKey = orderedTabs[nextIndex].dataset.cdaTab;
+            const nextKey = tabs[nextIndex].dataset.cdaTab;
             if (nextKey) activate(nextKey, true);
           }
+        });
+      });
+
+      rings.forEach((ring) => {
+        ring.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const key = ring.dataset.cdaRing;
+          if (key) activate(key);
         });
       });
     });

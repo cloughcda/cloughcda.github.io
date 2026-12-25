@@ -47,6 +47,8 @@ In Chapter 5 and Chapter 6, Fairclough lays out his famous hands-on analytical c
 
 Perhaps the book’s most quotable breakthrough is **synthetic personalisation**—the compensatory tendency of mass institutions to address crowds as unique individuals. When an automated banking email opens with *"Hey there! We care about your dreams,"* you are seeing the exact phenomenon Fairclough diagnosed decades before social media algorithms perfected it.
 
-## Who Should Read It First?
+## Edition Note & Who Should Read It First
 
-Start with *Language and Power* (or its updated 2nd/3rd editions published by Routledge) if you want Fairclough’s most accessible, step-by-step introduction. Compared to *Discourse and Social Change* (1992), it stays closer to concrete everyday transcripts and includes practical analysis questions you can immediately apply to headlines, ads, and workplace memos.
+The summary and citation block on this page correspond to Norman Fairclough’s **1989 first edition published by Longman** (*Language and Power*, Longman, 1989). Routledge later published revised 2nd (2001) and 3rd (2015) editions with new prefaces and updated pagination; if you are reading a later Routledge printing, adjust the year, edition number, and publisher in your bibliography accordingly.
+
+Start with *Language and Power* if you want Fairclough’s most accessible, step-by-step introduction. Compared to *Discourse and Social Change* (1992), it stays closer to concrete everyday transcripts and includes practical analysis questions you can immediately apply to headlines, ads, and workplace memos.

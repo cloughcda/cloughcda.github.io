@@ -44,11 +44,29 @@ export interface UILexicon {
   };
   footer: {
     about: string;
+    aboutLink: string;
     exploreHeading: string;
     referencesHeading: string;
+    goodreadsLabel: string;
     languagesHeading: string;
-    verifiedNote: string;
+    externalNote: string;
     copyright: string;
+  };
+  booksUi: {
+    filterAriaLabel: string;
+    allLabel: string;
+    readTimeSuffix: string;
+    readSummaryCta: string;
+    goodreadsListingLabel: string;
+    studyCompanionNote: string;
+  };
+  caseStudyUi: {
+    compositeBadge: string;
+    sourcedBadge: string;
+    sourceBlockHeading: string;
+    eventDateLabel: string;
+    methodLabel: string;
+    referencesLabel: string;
   };
   filters: {
     all: string;
@@ -104,11 +122,30 @@ export const UI: Record<Lang, UILexicon> = {
     footer: {
       about:
         'An independent bilingual knowledge hub decoding Norman Fairclough’s Critical Discourse Analysis for fast learners, students, and researchers.',
+      aboutLink: 'About & Editorial Note',
       exploreHeading: 'Explore',
-      referencesHeading: 'Authoritative Profiles',
+      referencesHeading: 'External Links',
+      goodreadsLabel: 'Goodreads — Community book listings',
       languagesHeading: 'Language Editions',
-      verifiedNote: 'External academic links open in a new tab.',
-      copyright: 'CloughCDA · Educational Knowledge Hub on Norman Fairclough’s CDA.',
+      externalNote: 'External links open in a new tab.',
+      copyright: 'CloughCDA · Independent Educational Study Companion on Fairclough’s CDA.',
+    },
+    booksUi: {
+      filterAriaLabel: 'Filter books by publication year',
+      allLabel: 'All',
+      readTimeSuffix: 'min read',
+      readSummaryCta: 'Read summary & citations',
+      goodreadsListingLabel: 'Community book listings',
+      studyCompanionNote:
+        'Study companion note: This guide summarizes the first edition cited above. Always verify exact page numbers and edition details against your own copy before submitting formal academic citations.',
+    },
+    caseStudyUi: {
+      compositeBadge: 'Illustrative Composite',
+      sourcedBadge: 'Sourced Real-World Case',
+      sourceBlockHeading: 'Primary Source, Date & Method',
+      eventDateLabel: 'Event / Publication Date',
+      methodLabel: 'Analytical Method',
+      referencesLabel: 'Primary References',
     },
     filters: {
       all: 'All',
@@ -167,11 +204,30 @@ export const UI: Record<Lang, UILexicon> = {
     footer: {
       about:
         'Pusat pengetahuan dwibahasa independen yang membedah Analisis Wacana Kritis Norman Fairclough untuk pembaca sibuk, mahasiswa, dan peneliti.',
+      aboutLink: 'Tentang & Catatan Redaksi',
       exploreHeading: 'Jelajahi',
-      referencesHeading: 'Profil Otoritatif',
+      referencesHeading: 'Tautan Eksternal',
+      goodreadsLabel: 'Goodreads — Daftar buku komunitas',
       languagesHeading: 'Edisi Bahasa',
-      verifiedNote: 'Tautan akademis eksternal terbuka di tab baru.',
-      copyright: 'CloughCDA · Pusat Pengetahuan Edukatif tentang AWK Norman Fairclough.',
+      externalNote: 'Tautan eksternal terbuka di tab baru.',
+      copyright: 'CloughCDA · Pendamping Belajar Independen AWK Norman Fairclough.',
+    },
+    booksUi: {
+      filterAriaLabel: 'Saring buku berdasarkan tahun terbit',
+      allLabel: 'Semua',
+      readTimeSuffix: 'menit baca',
+      readSummaryCta: 'Baca ringkasan & sitasi',
+      goodreadsListingLabel: 'Daftar buku komunitas',
+      studyCompanionNote:
+        'Catatan pendamping belajar: Ringkasan ini merujuk edisi pertama pada kotak sitasi di atas. Selalu periksa nomor halaman dan rincian edisi sesuai buku pegangan Anda sebelum menyusun sitasi akademik resmi.',
+    },
+    caseStudyUi: {
+      compositeBadge: 'Contoh Komposit Ilustratif',
+      sourcedBadge: 'Studi Kasus Bersumber Nyata',
+      sourceBlockHeading: 'Sumber Primer, Tanggal & Metode',
+      eventDateLabel: 'Tanggal Peristiwa / Terbit',
+      methodLabel: 'Metode Analisis',
+      referencesLabel: 'Rujukan Primer',
     },
     filters: {
       all: 'Semua',
