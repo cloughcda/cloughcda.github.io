@@ -1,0 +1,135 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import AcademicDeepDive from '../../../components/AcademicDeepDive.astro';
+import {
+  getCollectionAlternatePaths,
+  getCollectionPath,
+  getDetailSeoTitle,
+  getStaticPath,
+  toAbsoluteUrl,
+} from '../../../i18n/routes';
+
+export async function getStaticPaths() {
+  const allTerms = await getCollection('glossary');
+  const idTerms = allTerms.filter((entry) => entry.data.lang === 'id');
+  return idTerms.map((entry) => ({
+    params: { slug: entry.data.slugId },
+    props: { entry, allTerms },
+  }));
+}
+
+const { entry, allTerms } = Astro.props;
+const lang = 'id' as const;
+const { Content } = await render(entry);
+const { enPath, idPath } = getCollectionAlternatePaths(
+  'glossary',
+  entry.data.translationKey,
+  allTerms
+);
+const seoTitle = getDetailSeoTitle(
+  'glossary',
+  entry.data.translationKey,
+  entry.data.term,
+  lang
+);
+
+const relatedEntries = entry.data.relatedTerms
+  .map((slug) => allTerms.find((t) => t.data.lang === lang && t.data.slugId === slug))
+  .filter((item): item is (typeof allTerms)[number] => Boolean(item));
+
+const termSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTerm',
+  name: entry.data.term,
+  description: entry.data.oneLiner,
+  url: toAbsoluteUrl(idPath),
+  inDefinedTermSet: toAbsoluteUrl(getStaticPath('glossary', lang)),
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={seoTitle}
+  description={entry.data.description}
+  canonicalPath={idPath}
+  enPath={enPath}
+  idPath={idPath}
+  ogType="article"
+  jsonLd={termSchema}
+>
+  <article class="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
+    <Breadcrumbs
+      lang={lang}
+      items={[
+        { label: 'Beranda', href: getStaticPath('home', lang) },
+        { label: 'Glosarium', href: getStaticPath('glossary', lang) },
+        { label: entry.data.term, href: idPath },
+      ]}
+    />
+
+    <header class="max-w-3xl">
+      <p class="font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
+        Istilah Glosarium AWK
+      </p>
+      <h1 class="mt-2 font-[var(--font-display)] text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+        {entry.data.term}
+      </h1>
+    </header>
+
+    <div class="my-8 grid gap-4 md:grid-cols-2">
+      <section class="cda-tldr p-5">
+        <p class="font-[var(--font-mono)] text-xs font-semibold text-[var(--tldr-text)]">
+          Definisi Singkat
+        </p>
+        <p class="mt-2 text-base font-medium leading-relaxed text-[var(--text-primary)]">
+          {entry.data.oneLiner}
+        </p>
+      </section>
+
+      <section class="cda-card p-5">
+        <p class="font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
+          Contoh Sehari-hari
+        </p>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+          {entry.data.everydayExample}
+        </p>
+      </section>
+    </div>
+
+    <div class="cda-prose prose dark:prose-invert max-w-none">
+      <Content />
+    </div>
+
+    <AcademicDeepDive
+      lang={lang}
+      title={`Konteks Ilmiah: ${entry.data.term}`}
+    >
+      <p>{entry.data.academicNote}</p>
+    </AcademicDeepDive>
+
+    {relatedEntries.length > 0 && (
+      <section class="mt-12 border-t border-[var(--border)] pt-8">
+        <h2 class="font-[var(--font-display)] text-xl font-bold text-[var(--text-primary)]">
+          Istilah Terkait
+        </h2>
+        <div class="mt-4 grid gap-4 sm:grid-cols-3">
+          {relatedEntries.map((rel) => (
+            <a
+              href={getCollectionPath('glossary', rel.data.slugId, lang)}
+              class="cda-card block p-4 transition-colors hover:border-[var(--accent)]"
+            >
+              <h3 class="font-[var(--font-display)] text-sm font-bold text-[var(--text-primary)]">
+                {rel.data.term}
+              </h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                {rel.data.oneLiner}
+              </p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+</BaseLayout>

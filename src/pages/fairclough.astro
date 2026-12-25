@@ -1,0 +1,259 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import {
+  FAIRCLOUGH_SAME_AS,
+  FAIRCLOUGH_URLS,
+  getCollectionPath,
+  getStaticAlternatePaths,
+  getStaticPath,
+  toAbsoluteUrl,
+} from '../i18n/routes';
+
+const lang = 'en' as const;
+const { enPath, idPath } = getStaticAlternatePaths('fairclough');
+const title = 'Norman Fairclough Biography, Lineage & Profile | CloughCDA';
+const description =
+  'Explore Norman Fairclough’s academic timeline at Lancaster University, linguistic and social theory roots, and verified academic profile links.';
+
+const timeline = [
+  {
+    period: '1967–2004',
+    title: 'Lancaster University Career',
+    detail:
+      'Joined Lancaster University’s Department of Linguistics and English Language, rising to Professor of Language in Social Life and building one of the world’s leading centers for discourse research.',
+  },
+  {
+    period: 'Late 1980s',
+    title: 'Founding Critical Discourse Analysis (CDA)',
+    detail:
+      'Published Language and Power (1989), establishing a disciplined analytical bridge between functional linguistics and critical social inquiry alongside European CDA pioneers.',
+  },
+  {
+    period: '1992–2003',
+    title: 'Formalizing the 3D Model & Social Research Toolkit',
+    detail:
+      'Authored Discourse and Social Change (1992), Media Discourse (1995), New Labour, New Language? (2000), and Analysing Discourse (2003), cited tens of thousands of times worldwide.',
+  },
+  {
+    period: '2004–Present',
+    title: 'Emeritus Status & International Honors',
+    detail:
+      'Named Emeritus Professor of Linguistics at Lancaster University and awarded honorary doctorates by the University of Jyväskylä (Finland) and Aalborg University (Denmark).',
+  },
+];
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Norman Fairclough',
+  url: toAbsoluteUrl(enPath),
+  jobTitle: 'Emeritus Professor of Linguistics',
+  affiliation: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Lancaster University',
+  },
+  knowsAbout: [
+    'Critical Discourse Analysis',
+    'Sociolinguistics',
+    'Systemic Functional Linguistics',
+    'Media Discourse',
+  ],
+  sameAs: FAIRCLOUGH_SAME_AS,
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  canonicalPath={enPath}
+  enPath={enPath}
+  idPath={idPath}
+  ogType="profile"
+  jsonLd={personSchema}
+>
+  <article class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
+    <Breadcrumbs
+      lang={lang}
+      items={[
+        { label: 'Home', href: getStaticPath('home', lang) },
+        { label: 'Norman Fairclough', href: enPath },
+      ]}
+    />
+
+    <header class="max-w-3xl">
+      <p class="font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
+        Emeritus Professor of Linguistics · Lancaster University
+      </p>
+      <h1 class="mt-2 font-[var(--font-display)] text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+        Norman Fairclough: Biography & Intellectual Lineage
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+        Born in 1941, British linguist Norman Fairclough transformed how scholars and everyday readers examine politics, journalism, corporate language, and globalization—proving that social power leaves unmistakable footprints inside grammar.
+      </p>
+    </header>
+
+    <!-- Verified Authoritative External Profile Cards -->
+    <section class="mt-10">
+      <h2 class="font-[var(--font-display)] text-xl font-bold text-[var(--text-primary)]">
+        Verified Authoritative External Profiles
+      </h2>
+      <div class="mt-4 grid gap-4 md:grid-cols-3">
+        <a
+          href={FAIRCLOUGH_URLS.wikipedia}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="cda-card group block p-5 transition-colors hover:border-[var(--accent)]"
+        >
+          <div class="flex items-center justify-between">
+            <span class="font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
+              Encyclopedia
+            </span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-[var(--text-secondary)] group-hover:text-[var(--accent)]" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" x2="21" y1="14" y2="3"></line>
+            </svg>
+          </div>
+          <h3 class="mt-2 font-[var(--font-display)] text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--accent)]">
+            Wikipedia — Norman Fairclough
+          </h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+            Biographical overview, academic appointments, honorary doctorates, and complete bibliography.
+          </p>
+        </a>
+
+        <a
+          href={FAIRCLOUGH_URLS.goodreads}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="cda-card group block p-5 transition-colors hover:border-[var(--accent)]"
+        >
+          <div class="flex items-center justify-between">
+            <span class="font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
+              Book Catalog
+            </span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-[var(--text-secondary)] group-hover:text-[var(--accent)]" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" x2="21" y1="14" y2="3"></line>
+            </svg>
+          </div>
+          <h3 class="mt-2 font-[var(--font-display)] text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--accent)]">
+            Goodreads — Author Shelf
+          </h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+            Published editions, reader reviews, and bibliographic listings of Fairclough’s monographs.
+          </p>
+        </a>
+
+        <a
+          href={FAIRCLOUGH_URLS.googleScholar}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="cda-card group block p-5 transition-colors hover:border-[var(--accent)]"
+        >
+          <div class="flex items-center justify-between">
+            <span class="font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
+              Citation Index
+            </span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-[var(--text-secondary)] group-hover:text-[var(--accent)]" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" x2="21" y1="14" y2="3"></line>
+            </svg>
+          </div>
+          <h3 class="mt-2 font-[var(--font-display)] text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--accent)]">
+            Google Scholar — Citations
+          </h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+            Verified scholarly citation metrics, co-authored papers, and top-cited CDA publications.
+          </p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Career Timeline -->
+    <section class="mt-12">
+      <h2 class="font-[var(--font-display)] text-2xl font-bold text-[var(--text-primary)]">
+        Scannable Career Timeline
+      </h2>
+      <ol class="mt-5 space-y-4 border-l-2 border-[var(--border)] pl-5">
+        {timeline.map((item) => (
+          <li class="cda-card relative p-5">
+            <span class="font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
+              {item.period}
+            </span>
+            <h3 class="mt-1 font-[var(--font-display)] text-base font-bold text-[var(--text-primary)]">
+              {item.title}
+            </h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+              {item.detail}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- Intellectual Lineage Cards -->
+    <section class="mt-12">
+      <h2 class="font-[var(--font-display)] text-2xl font-bold text-[var(--text-primary)]">
+        Intellectual Lineage: Two Traditions Fused Into One
+      </h2>
+      <div class="mt-5 grid gap-5 md:grid-cols-2">
+        <div class="cda-card p-6">
+          <span class="rounded-md bg-[var(--accent-soft)] px-2.5 py-0.5 font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
+            Linguistics Roots
+          </span>
+          <h3 class="mt-3 font-[var(--font-display)] text-lg font-bold text-[var(--text-primary)]">
+            Grammar as Social Meaning
+          </h3>
+          <ul class="mt-3 space-y-3 text-sm text-[var(--text-secondary)]">
+            <li>
+              <strong class="text-[var(--text-primary)]">M.A.K. Halliday:</strong> Systemic Functional Linguistics (SFL) gave Fairclough concrete tools to connect syntax, transitivity, and modality directly to social functions.
+            </li>
+            <li>
+              <strong class="text-[var(--text-primary)]">Mikhail Bakhtin:</strong> Dialogism and heteroglossia inspired Fairclough’s account of intertextuality—showing every utterance echoes, answers, or suppresses earlier voices.
+            </li>
+          </ul>
+        </div>
+
+        <div class="cda-card p-6">
+          <span class="rounded-md bg-[var(--accent-soft)] px-2.5 py-0.5 font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
+            Social Theory Roots
+          </span>
+          <h3 class="mt-3 font-[var(--font-display)] text-lg font-bold text-[var(--text-primary)]">
+            Power, Ideology & Consent
+          </h3>
+          <ul class="mt-3 space-y-3 text-sm text-[var(--text-secondary)]">
+            <li>
+              <strong class="text-[var(--text-primary)]">Antonio Gramsci:</strong> Hegemony explains how leadership wins everyday consent through "common sense" rather than force alone.
+            </li>
+            <li>
+              <strong class="text-[var(--text-primary)]">Michel Foucault:</strong> Orders of discourse and institutional knowledge/power regimes shaped Layer 2 and Layer 3.
+            </li>
+            <li>
+              <strong class="text-[var(--text-primary)]">Louis Althusser & Pierre Bourdieu:</strong> Ideological interpellation and linguistic capital clarified how language assigns social authority and inequality.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a
+          href={getCollectionPath('books', 'language-and-power', lang)}
+          class="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-hover)]"
+        >
+          Read Language and Power (1989) Guide
+        </a>
+        <a
+          href={getStaticPath('books', lang)}
+          class="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--accent)]"
+        >
+          Browse All 4 Core Books
+        </a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

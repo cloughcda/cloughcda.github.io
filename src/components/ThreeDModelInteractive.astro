@@ -1,0 +1,378 @@
+---
+import type { Lang } from '../i18n/routes';
+
+export interface Props {
+  lang: Lang;
+  compact?: boolean;
+  instanceId?: string;
+}
+
+const { lang, compact = false, instanceId = 'cda-3d' } = Astro.props;
+
+interface LayerContent {
+  id: 'text' | 'discursive' | 'social';
+  number: string;
+  name: string;
+  stage: string;
+  shortTag: string;
+  coreFocus: string;
+  questions: [string, string, string];
+  realExample: string;
+}
+
+const content: Record<
+  Lang,
+  {
+    tablistLabel: string;
+    hint: string;
+    focusLabel: string;
+    questionsLabel: string;
+    exampleLabel: string;
+    layers: LayerContent[];
+  }
+> = {
+  en: {
+    tablistLabel: 'Fairclough Three-Dimensional CDA Model layers',
+    hint: 'Select any concentric layer to inspect what to look for.',
+    focusLabel: 'Core Focus',
+    questionsLabel: '3 Questions to Ask',
+    exampleLabel: 'Real-World Example',
+    layers: [
+      {
+        id: 'text',
+        number: 'Layer 1 · Inner',
+        name: 'Text',
+        stage: 'Description',
+        shortTag: 'Grammar, wording & framing',
+        coreFocus:
+          'Close linguistic inspection of the actual words, sentence structures, metaphors, passive voice, nominalisation, and tone on the page or screen.',
+        questions: [
+          'Who is named as the active doer—and who disappears behind passive verbs or abstract nouns?',
+          'Which loaded adjectives, metaphors, or pronouns ("we" vs. "they") frame the reader’s feelings?',
+          'What certainty markers ("must", "clearly", "allegedly") signal authority or hesitation?',
+        ],
+        realExample:
+          'Writing "Mistakes were made during restructuring" deletes the executives who fired 400 workers.',
+      },
+      {
+        id: 'discursive',
+        number: 'Layer 2 · Middle',
+        name: 'Discursive Practice',
+        stage: 'Interpretation',
+        shortTag: 'Production, distribution & consumption',
+        coreFocus:
+          'How the text was authored, edited, circulated, and interpreted—plus which genres and other voices (intertextuality) it borrows or excludes.',
+        questions: [
+          'Who produced and funded this text, and what institutional routine shaped its format?',
+          'Whose voices are directly quoted as experts, and whose perspectives are summarized or absent?',
+          'How do different audiences (algorithms, editors, readers) share or remix this message?',
+        ],
+        realExample:
+          'A press release written by a PR agency gets copied almost verbatim into five news feeds within an hour.',
+      },
+      {
+        id: 'social',
+        number: 'Layer 3 · Outer',
+        name: 'Social Practice',
+        stage: 'Explanation',
+        shortTag: 'Power, ideology & hegemony',
+        coreFocus:
+          'The broader economic, political, and cultural power structures that make this way of speaking seem "normal"—and whether the text reinforces or challenges inequality.',
+        questions: [
+          'Which groups benefit financially or politically if audiences accept this framing as common sense?',
+          'What unspoken ideological assumption does the text treat as natural or inevitable?',
+          'Does this discourse preserve the status quo (hegemony) or open space for social change?',
+        ],
+        realExample:
+          'Framing gig-economy precarity as "entrepreneurial flexibility" normalizes unstable labor without benefits.',
+      },
+    ],
+  },
+  id: {
+    tablistLabel: 'Lapisan Model Tiga Dimensi AWK Norman Fairclough',
+    hint: 'Pilih salah satu lapisan konsentris untuk melihat fokus analisisnya.',
+    focusLabel: 'Fokus Utama',
+    questionsLabel: '3 Pertanyaan Kunci',
+    exampleLabel: 'Contoh Nyata',
+    layers: [
+      {
+        id: 'text',
+        number: 'Lapisan 1 · Inti',
+        name: 'Teks',
+        stage: 'Deskripsi',
+        shortTag: 'Tata bahasa, diksi & pembingkaian',
+        coreFocus:
+          'Pemeriksaan linguistik rinci terhadap pilihan kata, struktur kalimat, metafora, kalimat pasif, nominalisasi, serta nada tulisan atau ucapan.',
+        questions: [
+          'Siapa yang disebut sebagai pelaku aktif—dan siapa yang menghilang di balik kata kerja pasif atau kata benda abstrak?',
+          'Kata sifat bermuatan nilai, metafora, atau kata ganti ("kita" vs "mereka") apa yang mengarahkan emosi pembaca?',
+          'Penanda kepastian apa ("harus", "jelas", "diduga") yang membangun kesan otoritas atau keraguan?',
+        ],
+        realExample:
+          'Kalimat "Terjadi penyesuaian tenaga kerja" menghapus peran manajemen yang memberhentikan 400 karyawan.',
+      },
+      {
+        id: 'discursive',
+        number: 'Lapisan 2 · Tengah',
+        name: 'Praktik Diskursif',
+        stage: 'Interpretasi',
+        shortTag: 'Produksi, distribusi & konsumsi',
+        coreFocus:
+          'Bagaimana teks diproduksi, disunting, disebarkan, dan ditafsirkan—termasuk genre serta suara lain (intertekstualitas) yang dikutip atau diabaikan.',
+        questions: [
+          'Siapa yang menulis dan mendanai teks ini, serta rutinitas redaksi atau lembaga apa yang membentuk formatnya?',
+          'Suara siapa yang dikutip langsung sebagai pakar, dan perspektif siapa yang dipinggirkan?',
+          'Bagaimana audiens dan algoritma media menyebarkan, memotong, atau memaknai ulang pesan ini?',
+        ],
+        realExample:
+          'Siaran pers agensi PR disalin hampir utuh oleh lima portal berita dalam waktu kurang dari satu jam.',
+      },
+      {
+        id: 'social',
+        number: 'Lapisan 3 · Luar',
+        name: 'Praktik Sosial',
+        stage: 'Eksplanasi',
+        shortTag: 'Kuasa, ideologi & hegemoni',
+        coreFocus:
+          'Struktur kuasa ekonomi, politik, dan budaya yang membuat cara berbahasa tertentu terasa "wajar"—serta apakah teks memperkuat atau menggugat ketimpangan.',
+        questions: [
+          'Kelompok mana yang diuntungkan secara ekonomi atau politik jika audiens menganggap bingkai ini sebagai akal sehat?',
+          'Asumsi ideologis tak terucap apa yang diperlakukan seolah alami atau tak terhindarkan?',
+          'Apakah wacana ini mempertahankan status quo (hegemoni) atau membuka ruang perubahan sosial?',
+        ],
+        realExample:
+          'Menyebut kerja serabutan tanpa jaminan sosial sebagai "fleksibilitas mitra" menormalkan kerentanan pekerja.',
+      },
+    ],
+  },
+};
+
+const t = content[lang];
+const textLayer = t.layers[0];
+const discursiveLayer = t.layers[1];
+const socialLayer = t.layers[2];
+---
+
+<div
+  class="cda-3d-widget"
+  data-cda-3d={instanceId}
+>
+  <p class="mb-4 text-xs font-medium text-[var(--text-secondary)]">
+    {t.hint}
+  </p>
+
+  <div class:list={['grid gap-6', compact ? 'lg:grid-cols-12' : 'lg:grid-cols-12 items-start']}>
+    <!-- Concentric nested visual diagram (accessible non-nested sibling tabs positioned concentrically) -->
+    <div class:list={[compact ? 'lg:col-span-6' : 'lg:col-span-5']}>
+      <div
+        role="tablist"
+        aria-label={t.tablistLabel}
+        class="relative rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-3 sm:p-4"
+      >
+        <div class="relative flex flex-col gap-2.5">
+          <!-- Layer 3 Outer Frame Header Tab -->
+          <button
+            type="button"
+            role="tab"
+            id={`${instanceId}-tab-social`}
+            aria-controls={`${instanceId}-panel-social`}
+            aria-selected="false"
+            tabindex="-1"
+            data-cda-tab="social"
+            class="cda-layer-btn group w-full rounded-xl border-2 border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-left transition-colors hover:border-[var(--accent)] aria-selected:border-[var(--accent)] aria-selected:bg-[var(--accent-soft)] cursor-pointer"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-[var(--font-mono)] text-[11px] font-medium text-[var(--text-secondary)] group-aria-selected:font-semibold group-aria-selected:text-[var(--accent)]">
+                {socialLayer.number}
+              </span>
+              <span class="rounded-md bg-[var(--bg)] px-2 py-0.5 font-[var(--font-mono)] text-[11px] text-[var(--text-secondary)] group-aria-selected:bg-[var(--accent)] group-aria-selected:font-semibold group-aria-selected:text-white">
+                {socialLayer.stage}
+              </span>
+            </div>
+            <div class="mt-1 font-[var(--font-display)] text-sm font-bold text-[var(--text-primary)]">
+              3. {socialLayer.name}
+            </div>
+            <div class="text-xs text-[var(--text-secondary)]">{socialLayer.shortTag}</div>
+          </button>
+
+          <!-- Nested indentation showing concentric enclosure visually -->
+          <div class="ml-3 border-l-2 border-dashed border-[var(--accent)]/40 pl-3 sm:ml-5 sm:pl-4 flex flex-col gap-2.5">
+            <!-- Layer 2 Middle Frame Tab -->
+            <button
+              type="button"
+              role="tab"
+              id={`${instanceId}-tab-discursive`}
+              aria-controls={`${instanceId}-panel-discursive`}
+              aria-selected="false"
+              tabindex="-1"
+              data-cda-tab="discursive"
+              class="cda-layer-btn group w-full rounded-xl border-2 border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-left transition-colors hover:border-[var(--accent)] aria-selected:border-[var(--accent)] aria-selected:bg-[var(--accent-soft)] cursor-pointer"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-[var(--font-mono)] text-[11px] font-medium text-[var(--text-secondary)] group-aria-selected:font-semibold group-aria-selected:text-[var(--accent)]">
+                  {discursiveLayer.number}
+                </span>
+                <span class="rounded-md bg-[var(--bg)] px-2 py-0.5 font-[var(--font-mono)] text-[11px] text-[var(--text-secondary)] group-aria-selected:bg-[var(--accent)] group-aria-selected:font-semibold group-aria-selected:text-white">
+                  {discursiveLayer.stage}
+                </span>
+              </div>
+              <div class="mt-1 font-[var(--font-display)] text-sm font-bold text-[var(--text-primary)]">
+                2. {discursiveLayer.name}
+              </div>
+              <div class="text-xs text-[var(--text-secondary)]">{discursiveLayer.shortTag}</div>
+            </button>
+
+            <div class="ml-3 border-l-2 border-dashed border-[var(--accent)]/65 pl-3 sm:ml-5 sm:pl-4">
+              <!-- Layer 1 Inner Core Tab (default selected) -->
+              <button
+                type="button"
+                role="tab"
+                id={`${instanceId}-tab-text`}
+                aria-controls={`${instanceId}-panel-text`}
+                aria-selected="true"
+                tabindex="0"
+                data-cda-tab="text"
+                class="cda-layer-btn group w-full rounded-xl border-2 border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-left transition-colors hover:border-[var(--accent)] aria-selected:border-[var(--accent)] aria-selected:bg-[var(--accent-soft)] cursor-pointer"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-[var(--font-mono)] text-[11px] font-medium text-[var(--text-secondary)] group-aria-selected:font-semibold group-aria-selected:text-[var(--accent)]">
+                    {textLayer.number}
+                  </span>
+                  <span class="rounded-md bg-[var(--bg)] px-2 py-0.5 font-[var(--font-mono)] text-[11px] text-[var(--text-secondary)] group-aria-selected:bg-[var(--accent)] group-aria-selected:font-semibold group-aria-selected:text-white">
+                    {textLayer.stage}
+                  </span>
+                </div>
+                <div class="mt-1 font-[var(--font-display)] text-sm font-bold text-[var(--text-primary)]">
+                  1. {textLayer.name}
+                </div>
+                <div class="text-xs text-[var(--text-secondary)]">{textLayer.shortTag}</div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Breakdown Panel -->
+    <div class:list={[compact ? 'lg:col-span-6' : 'lg:col-span-7']}>
+      {t.layers.map((layer, index) => (
+        <div
+          role="tabpanel"
+          id={`${instanceId}-panel-${layer.id}`}
+          aria-labelledby={`${instanceId}-tab-${layer.id}`}
+          data-cda-panel={layer.id}
+          hidden={index !== 0}
+          class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+            <div>
+              <span class="font-[var(--font-mono)] text-xs font-medium text-[var(--accent)]">
+                {layer.number}
+              </span>
+              <p class="mt-0.5 font-[var(--font-display)] text-lg font-bold text-[var(--text-primary)]">
+                {layer.name} — {layer.stage}
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-4 space-y-4">
+            <div>
+              <p class="font-[var(--font-mono)] text-xs font-semibold text-[var(--text-primary)]">
+                {t.focusLabel}
+              </p>
+              <p class="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">
+                {layer.coreFocus}
+              </p>
+            </div>
+
+            <div>
+              <p class="font-[var(--font-mono)] text-xs font-semibold text-[var(--text-primary)]">
+                {t.questionsLabel}
+              </p>
+              <ol class="mt-1.5 space-y-1.5 text-sm text-[var(--text-secondary)]">
+                {layer.questions.map((q, qIndex) => (
+                  <li class="flex items-start gap-2">
+                    <span class="mt-0.5 font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
+                      {qIndex + 1}.
+                    </span>
+                    <span>{q}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3.5">
+              <p class="font-[var(--font-mono)] text-[11px] font-semibold text-[var(--accent)]">
+                {t.exampleLabel}
+              </p>
+              <p class="mt-1 text-sm text-[var(--text-primary)]">
+                {layer.realExample}
+              </p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  function initThreeDWidgets() {
+    document.querySelectorAll<HTMLElement>('[data-cda-3d]').forEach((root) => {
+      if (root.dataset.bound === 'true') return;
+      root.dataset.bound = 'true';
+
+      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-cda-tab]'));
+      const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-cda-panel]'));
+      // Logical reading order for keyboard arrows: Layer 1 -> Layer 2 -> Layer 3
+      const order = ['text', 'discursive', 'social'];
+      const orderedTabs = order
+        .map((key) => tabs.find((tab) => tab.dataset.cdaTab === key))
+        .filter((el): el is HTMLButtonElement => Boolean(el));
+
+      const activate = (targetKey: string, focusTab = false) => {
+        tabs.forEach((tab) => {
+          const isSelected = tab.dataset.cdaTab === targetKey;
+          tab.setAttribute('aria-selected', String(isSelected));
+          tab.tabIndex = isSelected ? 0 : -1;
+          if (isSelected && focusTab) {
+            tab.focus();
+          }
+        });
+
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.cdaPanel !== targetKey;
+        });
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const key = tab.dataset.cdaTab;
+          if (key) activate(key);
+        });
+
+        tab.addEventListener('keydown', (e) => {
+          const currentIndex = orderedTabs.indexOf(tab);
+          if (currentIndex === -1) return;
+          let nextIndex: number | null = null;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+            nextIndex = (currentIndex + 1) % orderedTabs.length;
+          } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+            nextIndex = (currentIndex - 1 + orderedTabs.length) % orderedTabs.length;
+          } else if (e.key === 'Home') {
+            nextIndex = 0;
+          } else if (e.key === 'End') {
+            nextIndex = orderedTabs.length - 1;
+          }
+          if (nextIndex !== null) {
+            e.preventDefault();
+            const nextKey = orderedTabs[nextIndex].dataset.cdaTab;
+            if (nextKey) activate(nextKey, true);
+          }
+        });
+      });
+    });
+  }
+
+  initThreeDWidgets();
+</script>

@@ -1,0 +1,84 @@
+---
+import '../styles/global.css';
+import type { Lang } from '../i18n/routes';
+import { UI } from '../i18n/ui';
+import SEOHead from '../components/SEOHead.astro';
+import JsonLd from '../components/JsonLd.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SearchModal from '../components/SearchModal.astro';
+import ReadingProgress from '../components/ReadingProgress.astro';
+
+export interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  canonicalPath: string;
+  enPath: string;
+  idPath: string;
+  ogType?: 'website' | 'article' | 'book' | 'profile';
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  showProgress?: boolean;
+  noindex?: boolean;
+}
+
+const {
+  lang,
+  title,
+  description,
+  canonicalPath,
+  enPath,
+  idPath,
+  ogType = 'website',
+  jsonLd,
+  showProgress = false,
+  noindex = false,
+} = Astro.props;
+
+const ui = UI[lang];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <SEOHead
+      lang={lang}
+      title={title}
+      description={description}
+      canonicalPath={canonicalPath}
+      enPath={enPath}
+      idPath={idPath}
+      ogType={ogType}
+      noindex={noindex}
+    />
+    {jsonLd && <JsonLd data={jsonLd} />}
+  </head>
+  <body>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      {ui.skipToContent}
+    </a>
+
+    {showProgress && <ReadingProgress />}
+
+    <Header
+      lang={lang}
+      currentPath={canonicalPath}
+      enPath={enPath}
+      idPath={idPath}
+    />
+
+    <main
+      id="main-content"
+      class="flex-1"
+      {...(noindex ? {} : { 'data-pagefind-body': '' })}
+    >
+      <slot />
+    </main>
+
+    <Footer lang={lang} enPath={enPath} idPath={idPath} />
+    <SearchModal lang={lang} />
+  </body>
+</html>

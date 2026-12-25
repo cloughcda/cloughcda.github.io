@@ -1,0 +1,247 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import TldrCard from '../../components/TldrCard.astro';
+import ThreeDModelInteractive from '../../components/ThreeDModelInteractive.astro';
+import AcademicDeepDive from '../../components/AcademicDeepDive.astro';
+import {
+  SITE_URL,
+  getCollectionPath,
+  getStaticAlternatePaths,
+  getStaticPath,
+  toAbsoluteUrl,
+} from '../../i18n/routes';
+
+const lang = 'id' as const;
+const { enPath, idPath } = getStaticAlternatePaths('framework');
+const title = 'Model Tiga Dimensi AWK Norman Fairclough 3D | CloughCDA';
+const description =
+  'Kuasai Model Tiga Dimensi AWK Fairclough—Teks, Praktik Diskursif, dan Praktik Sosial—dengan diagram interaktif, daftar periksa 5 menit, dan FAQ.';
+
+const checklist = [
+  {
+    stage: 'Lapisan 1 · Teks (Deskripsi)',
+    checks: [
+      'Tandai semua kalimat pasif dan periksa apakah pelaku tindakan (agen) sengaja dihilangkan.',
+      'Cari nominalisasi—kata kerja tindakan yang diubah menjadi kata benda statis ("penyesuaian", "insiden", "gesekan").',
+      'Catat kata sifat bermuatan nilai, metafora, dan penanda kepastian ("wajib", "jelas", "diduga").',
+    ],
+  },
+  {
+    stage: 'Lapisan 2 · Praktik Diskursif (Interpretasi)',
+    checks: [
+      'Kenali genrenya (rilis pers, berita cepat, memo HRD, konten pendek) serta pencampuran antar-genre.',
+      'Hitung suara siapa yang mendapat kutipan langsung dibanding parafrasa skeptis atau diabaikan (intertekstualitas).',
+      'Cermati jalur distribusi—pemotongan judul oleh algoritma, waktu publikasi, atau prosedur persetujuan lembaga.',
+    ],
+  },
+  {
+    stage: 'Lapisan 3 · Praktik Sosial (Eksplanasi)',
+    checks: [
+      'Sebutkan asumsi tak terucap yang diperlakukan seolah "akal sehat" (efisiensi pasar, kesalahan individu, otoritas).',
+      'Tanyakan kelompok ekonomi, politik, atau budaya mana yang diuntungkan jika bingkai ini diterima begitu saja.',
+      'Simpulkan apakah teks ini memperkuat hegemoni status quo atau membuka ruang wacana tandingan.',
+    ],
+  },
+];
+
+const faqs = [
+  {
+    question: 'Mengapa tiga dimensi Fairclough digambar sebagai kotak konsentris, bukan langkah terpisah?',
+    answer:
+      'Karena bahasa tidak pernah berdiri di ruang hampa. Teks (Lapisan 1) selalu diproduksi dan dibaca melalui rutinitas diskursif (Lapisan 2) yang berada di dalam struktur kekuasaan ekonomi dan politik masyarakat (Lapisan 3).',
+  },
+  {
+    question: 'Dari lapisan mana sebaiknya saya mulai saat menyusun analisis skripsi atau esai?',
+    answer:
+      'Sebagian besar peneliti memulai dari dalam ke luar: mengumpulkan bukti linguistik konkret di Lapisan 1 (Teks), melacak produksi serta kutipan narasumber di Lapisan 2 (Praktik Diskursif), lalu menjelaskan implikasi ideologisnya di Lapisan 3 (Praktik Sosial).',
+  },
+  {
+    question: 'Apa perbedaan antara Deskripsi, Interpretasi, dan Eksplanasi?',
+    answer:
+      'Deskripsi mencatat fitur bahasa yang tampak di teks; Interpretasi menelaah proses kognitif dan kelembagaan dalam produksi serta konsumsi teks; Eksplanasi mengaitkan pola tersebut dengan relasi kekuasaan dan pergulatan ideologi.',
+  },
+  {
+    question: 'Apakah Model 3D Fairclough cocok untuk konten media sosial, video pendek, atau teks AI?',
+    answer:
+      'Sangat cocok. Meski awalnya Fairclough meneliti koran, siaran TV, dan dokumen resmi, Model 3D dapat langsung diterapkan pada takarir media sosial, algoritma distribusi (Lapisan 2), dan kuasa platform digital (Lapisan 3).',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Panduan Model Tiga Dimensi AWK Norman Fairclough',
+    description,
+    datePublished: '2026-12-20',
+    dateModified: '2026-12-25',
+    inLanguage: 'id',
+    mainEntityOfPage: toAbsoluteUrl(idPath),
+    author: {
+      '@type': 'Organization',
+      name: 'Redaksi CloughCDA',
+      url: `${SITE_URL}/id/`,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'CloughCDA',
+      url: `${SITE_URL}/id/`,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  canonicalPath={idPath}
+  enPath={enPath}
+  idPath={idPath}
+  ogType="article"
+  jsonLd={jsonLd}
+  showProgress={true}
+>
+  <article class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
+    <Breadcrumbs
+      lang={lang}
+      items={[
+        { label: 'Beranda', href: getStaticPath('home', lang) },
+        { label: 'Model 3D', href: idPath },
+      ]}
+    />
+
+    <header class="max-w-3xl">
+      <h1 class="font-[var(--font-display)] text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+        Model Tiga Dimensi AWK Norman Fairclough
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+        Dirumuskan secara lengkap dalam <em>Discourse and Social Change</em> (1992), diagram tiga lapisan bersarang Fairclough menghubungkan tata bahasa mikro secara langsung dengan rutinitas media dan struktur kuasa makro.
+      </p>
+    </header>
+
+    <TldrCard
+      lang={lang}
+      readTimeMinutes={5}
+      bullets={[
+        'Lapisan 1 (Teks — Deskripsi) membedah pilihan kata, kalimat pasif, metafora, nominalisasi, dan nada teks.',
+        'Lapisan 2 (Praktik Diskursif — Interpretasi) menjembatani kata dan masyarakat lewat cara teks ditulis, dikutip, dan diedarkan.',
+        'Lapisan 3 (Praktik Sosial — Eksplanasi) menyingkap bagaimana wacana mempertahankan atau menggugat ideologi dan hegemoni.',
+      ]}
+      jumpHref="#deep-dive"
+      jumpLabel="Buka Pendalaman Akademis"
+    />
+
+    <!-- Full Interactive 3D Model -->
+    <section class="cda-card p-6 sm:p-8">
+      <h2 class="font-[var(--font-display)] text-2xl font-bold text-[var(--text-primary)]">
+        Jelajahi Tiga Lapisan Konsentris
+      </h2>
+      <p class="mt-1.5 text-sm text-[var(--text-secondary)]">
+        Klik atau gunakan tombol panah keyboard untuk berpindah antara Lapisan 1 (Inti), Lapisan 2 (Tengah), dan Lapisan 3 (Luar).
+      </p>
+      <div class="mt-5">
+        <ThreeDModelInteractive lang={lang} instanceId="framework-3d-id" />
+      </div>
+    </section>
+
+    <!-- 5-Minute CDA Analysis Checklist -->
+    <section id="checklist" class="mt-12 scroll-mt-24">
+      <h2 class="font-[var(--font-display)] text-2xl font-bold text-[var(--text-primary)]">
+        Daftar Periksa Analisis AWK 5 Menit
+      </h2>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+        Simpan sembilan pertanyaan cepat ini di samping artikel berita, naskah kebijakan, atau pidato saat mengkode data penelitian maupun menulis makalah:
+      </p>
+
+      <div class="mt-5 grid gap-5 md:grid-cols-3">
+        {checklist.map((block) => (
+          <div class="cda-card p-5">
+            <h3 class="font-[var(--font-display)] text-base font-bold text-[var(--text-primary)]">
+              {block.stage}
+            </h3>
+            <ul class="mt-3.5 space-y-2.5 text-sm text-[var(--text-secondary)]">
+              {block.checks.map((item) => (
+                <li class="flex items-start gap-2">
+                  <span
+                    aria-hidden="true"
+                    class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                  ></span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Academic Deep Dive Accordion -->
+    <AcademicDeepDive
+      lang={lang}
+      id="deep-dive"
+      title="Bagaimana Fairclough Memadukan LSF Halliday dengan Foucault dan Gramsci"
+    >
+      <p>
+        Fairclough merancang Model Tiga Dimensi untuk menjembatani jurang lama antara <strong>linguistik murni</strong> dan <strong>teori sosial kritis</strong>.
+      </p>
+      <p>
+        Dari <strong>Linguistik Sistemik Fungsional (LSF) M.A.K. Halliday</strong>, Fairclough mengambil prinsip bahwa tata bahasa adalah sistem pilihan bermakna yang serentak menjalankan tiga metafungsi: <em>ideasional</em> (merepresentasikan peristiwa dan pelaku), <em>interpersonal</em> (membangun identitas dan relasi), serta <em>tekstual</em> (mengatur penonjolan informasi). Prinsip inilah motor penggerak <strong>Lapisan 1 (Teks)</strong>.
+      </p>
+      <p>
+        Dari <strong>Michel Foucault</strong>, ia mengadopsi gagasan <em>tatanan wacana (orders of discourse)</em>—aturan historis yang menentukan pengetahuan apa yang dianggap sah di dalam lembaga seperti medis, hukum, dan pers. Namun karena Foucault jarang menganalisis klausa secara rinci, Fairclough membumikannya lewat pencampuran genre dan intertekstualitas pada <strong>Lapisan 2 (Praktik Diskursif)</strong>.
+      </p>
+      <p>
+        Terakhir, dari <strong>teori hegemoni Antonio Gramsci</strong> (bersama pandangan ideologi Louis Althusser), Fairclough memperoleh lensa dinamis untuk <strong>Lapisan 3 (Praktik Sosial)</strong>: kuasa tidak pernah mutlak atau beku. Kelompok dominan harus terus memenangkan persetujuan publik lewat bahasa, sehingga kritik wacana dapat menyingkap naturalisasi ideologi dan membuka peluang perubahan sosial.
+      </p>
+      <p>
+        Rujukan utama:
+        <a
+          href={getCollectionPath('books', 'discourse-and-social-change', lang)}
+          class="font-semibold text-[var(--accent)] hover:underline"
+        >
+          Discourse and Social Change (1992)
+        </a>
+        dan
+        <a
+          href={getCollectionPath('books', 'analysing-discourse', lang)}
+          class="font-semibold text-[var(--accent)] hover:underline"
+        >
+          Analysing Discourse (2003)
+        </a>.
+      </p>
+    </AcademicDeepDive>
+
+    <!-- 4 FAQs -->
+    <section class="mt-14 border-t border-[var(--border)] pt-10">
+      <h2 class="font-[var(--font-display)] text-2xl font-bold text-[var(--text-primary)]">
+        Pertanyaan yang Sering Diajukan
+      </h2>
+      <div class="mt-5 grid gap-4 md:grid-cols-2">
+        {faqs.map((faq) => (
+          <div class="cda-card p-5">
+            <h3 class="font-[var(--font-display)] text-base font-bold text-[var(--text-primary)]">
+              {faq.question}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              {faq.answer}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </article>
+</BaseLayout>

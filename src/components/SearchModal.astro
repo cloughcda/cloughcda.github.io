@@ -1,0 +1,183 @@
+---
+import { UI } from '../i18n/ui';
+import type { Lang } from '../i18n/routes';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ui = UI[lang];
+---
+
+<div
+  id="cda-search-modal"
+  data-pagefind-ignore
+  data-lang={lang}
+  data-placeholder={ui.searchPlaceholder}
+  data-dev-notice={ui.searchDevNotice}
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="cda-search-title"
+  hidden
+  class="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/60 p-4 pt-16 backdrop-blur-xs sm:pt-24"
+>
+  <div
+    data-search-backdrop
+    class="fixed inset-0"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative z-10 w-full max-w-2xl overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-xl">
+    <div class="flex items-center justify-between border-b border-[var(--border)] px-5 py-3.5">
+      <div class="flex items-center gap-2">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="text-[var(--accent)]"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <p id="cda-search-title" class="font-[var(--font-display)] text-sm font-bold text-[var(--text-primary)]">
+          {ui.searchTitle}
+        </p>
+      </div>
+
+      <button
+        type="button"
+        data-search-close
+        aria-label={ui.searchClose}
+        class="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--bg)] px-2 py-1 font-[var(--font-mono)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+      >
+        Esc
+      </button>
+    </div>
+
+    <div class="max-h-[70vh] overflow-y-auto p-5">
+      <div id="cda-pagefind-root"></div>
+      <div
+        id="cda-search-dev-note"
+        hidden
+        class="rounded-xl border border-[var(--tldr-border)] bg-[var(--tldr-bg)] p-4 text-sm text-[var(--text-primary)]"
+      >
+        {ui.searchDevNotice}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  declare global {
+    interface Window {
+      PagefindUI?: new (options: Record<string, unknown>) => unknown;
+    }
+  }
+
+  function initSearchModal() {
+    const modal = document.getElementById('cda-search-modal');
+    if (!modal || modal.dataset.bound === 'true') return;
+    modal.dataset.bound = 'true';
+
+    const rootEl = document.getElementById('cda-pagefind-root');
+    const devNote = document.getElementById('cda-search-dev-note');
+    const backdrop = modal.querySelector('[data-search-backdrop]');
+    const closeBtn = modal.querySelector('[data-search-close]');
+    const placeholder = modal.dataset.placeholder ?? 'Search...';
+    let initialized = false;
+    let loading = false;
+    let lastFocused: HTMLElement | null = null;
+
+    const loadPagefind = async () => {
+      if (initialized || loading) return;
+      loading = true;
+      try {
+        if (!document.querySelector('link[href="/pagefind/pagefind-ui.css"]')) {
+          const link = document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = '/pagefind/pagefind-ui.css';
+          document.head.appendChild(link);
+        }
+        await new Promise<void>((resolve, reject) => {
+          if (window.PagefindUI) {
+            resolve();
+            return;
+          }
+          const script = document.createElement('script');
+          script.src = '/pagefind/pagefind-ui.js';
+          script.async = true;
+          script.onload = () => resolve();
+          script.onerror = () => reject(new Error('Pagefind bundle unavailable'));
+          document.head.appendChild(script);
+        });
+
+        if (window.PagefindUI && rootEl) {
+          rootEl.innerHTML = '';
+          new window.PagefindUI({
+            element: '#cda-pagefind-root',
+            showSubResults: true,
+            showImages: false,
+            resetStyles: false,
+            translations: {
+              placeholder,
+            },
+          });
+          initialized = true;
+          if (devNote) devNote.hidden = true;
+        }
+      } catch {
+        if (devNote) devNote.hidden = false;
+      } finally {
+        loading = false;
+        const input = modal.querySelector<HTMLInputElement>('.pagefind-ui__search-input');
+        input?.focus();
+      }
+    };
+
+    const openModal = () => {
+      lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      void loadPagefind();
+      window.setTimeout(() => {
+        const input = modal.querySelector<HTMLInputElement>('.pagefind-ui__search-input');
+        input?.focus();
+      }, 60);
+    };
+
+    const closeModal = () => {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+      lastFocused?.focus();
+    };
+
+    document.querySelectorAll<HTMLElement>('[data-search-open]').forEach((btn) => {
+      btn.addEventListener('click', openModal);
+    });
+
+    backdrop?.addEventListener('click', closeModal);
+    closeBtn?.addEventListener('click', closeModal);
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (modal.hidden) {
+          openModal();
+        } else {
+          closeModal();
+        }
+      } else if (e.key === 'Escape' && !modal.hidden) {
+        closeModal();
+      }
+    });
+  }
+
+  initSearchModal();
+</script>

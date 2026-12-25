@@ -1,0 +1,262 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import TldrCard from '../../components/TldrCard.astro';
+import {
+  SITE_URL,
+  getCollectionPath,
+  getStaticAlternatePaths,
+  getStaticPath,
+  toAbsoluteUrl,
+} from '../../i18n/routes';
+
+const lang = 'id' as const;
+const { enPath, idPath } = getStaticAlternatePaths('start-here');
+const title = 'Mulai AWK dalam 3 Menit: Panduan untuk Pemula | CloughCDA';
+const description =
+  'Baru mengenal Analisis Wacana Kritis Norman Fairclough? Pelajari AWK dalam 3 menit lewat perbandingan judul berita, panduan 3 langkah, dan FAQ.';
+
+const faqs = [
+  {
+    question: 'Apa itu Analisis Wacana Kritis (AWK) dalam satu kalimat?',
+    answer:
+      'Analisis Wacana Kritis adalah metode untuk menelaah bagaimana pilihan kata, tata bahasa, dan rutinitas penyampaian teks sehari-hari membangun, menyamarkan, atau menggugat relasi kuasa di masyarakat.',
+  },
+  {
+    question: 'Apakah saya harus lulusan linguistik untuk memakai AWK Norman Fairclough?',
+    answer:
+      'Tidak. Meskipun Fairclough mengadaptasi linguistik fungsional Halliday, kamu tetap bisa mendeteksi pola inti AWK—seperti kalimat pasif, kata benda abstrak, bias kutipan, dan bahasa PR yang sok akrab—dengan pertanyaan sederhana.',
+  },
+  {
+    question: 'Apa bedanya AWK dengan cek fakta (fact-checking) biasa?',
+    answer:
+      'Cek fakta menguji apakah sebuah klaim benar atau bohong. AWK membedah bagaimana dua kalimat yang sama-sama faktual bisa membingkai satu peristiwa secara bertolak belakang untuk melindungi atau menyalahkan pihak tertentu.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Analisis Wacana Kritis dalam 3 Menit: Panduan untuk Pemula',
+    description,
+    datePublished: '2026-12-20',
+    dateModified: '2026-12-25',
+    inLanguage: 'id',
+    mainEntityOfPage: toAbsoluteUrl(idPath),
+    author: {
+      '@type': 'Organization',
+      name: 'Redaksi CloughCDA',
+      url: `${SITE_URL}/id/`,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'CloughCDA',
+      url: `${SITE_URL}/id/`,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  canonicalPath={idPath}
+  enPath={enPath}
+  idPath={idPath}
+  ogType="article"
+  jsonLd={jsonLd}
+  showProgress={true}
+>
+  <article class="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
+    <Breadcrumbs
+      lang={lang}
+      items={[
+        { label: 'Beranda', href: getStaticPath('home', lang) },
+        { label: 'Mulai di Sini', href: idPath },
+      ]}
+    />
+
+    <header class="max-w-3xl">
+      <h1 class="font-[var(--font-display)] text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+        Analisis Wacana Kritis dalam 3 Menit
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+        Bahasa tidak pernah sepenuhnya netral. Setiap judul berita, memo kantor, dan takarir media sosial diam-diam menentukan siapa yang tampak bertanggung jawab dan apa yang terasa seperti "akal sehat". Ini inti metode Norman Fairclough tanpa tembok jargon akademik.
+      </p>
+    </header>
+
+    <TldrCard
+      lang={lang}
+      readTimeMinutes={3}
+      bullets={[
+        'AWK menelaah bagaimana bahasa sehari-hari membentuk kekuasaan—bukan sekadar memeriksa benar atau salahnya fakta.',
+        'Dua judul berita yang 100% faktual tentang peristiwa yang sama bisa memindahkan beban kesalahan hanya lewat perubahan tata bahasa.',
+        'Lensa tiga langkah Fairclough (Teks -> Produksi -> Masyarakat) bisa langsung diterapkan ke berita, pidato, atau rilis korporasi.',
+      ]}
+      jumpHref="#example"
+      jumpLabel="Lihat perbandingan judul"
+    />
+
+    <!-- Side-by-side headline comparison -->
+    <section id="example" class="mt-10 scroll-mt-24">
+      <h2 class="font-[var(--font-display)] text-2xl font-bold text-[var(--text-primary)]">
+        Peristiwa Sama, Dua Judul: Lihat Tata Bahasa Menggeser Tanggung Jawab
+      </h2>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+        Bayangkan sebuah pengelola pabrik membuang limbah cair tanpa olahan ke sungai setelah menunda perbaikan instalasi selama setahun. Bandingkan dua judul yang sama-sama faktual:
+      </p>
+
+      <div class="mt-5 grid gap-4 md:grid-cols-2">
+        <div class="cda-card p-5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-md bg-[var(--accent-soft)] px-2.5 py-0.5 font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
+              Judul A · Pelaku Aktif
+            </span>
+          </div>
+          <p class="mt-4 font-[var(--font-display)] text-lg font-bold leading-snug text-[var(--text-primary)]">
+            “Pengelola Pabrik Kimia Buang Limbah Beracun ke Sungai Usai Tunda Perbaikan”
+          </p>
+          <ul class="mt-4 space-y-2 border-t border-[var(--border)] pt-3 text-xs text-[var(--text-secondary)]">
+            <li>
+              <code class="font-[var(--font-mono)] text-[var(--accent)]">Subjek = Pengelola Pabrik</code> — menyebut pengambil keputusan secara tegas.
+            </li>
+            <li>
+              <code class="font-[var(--font-mono)] text-[var(--accent)]">Verba = Buang</code> — menunjukkan tindakan manusia yang dapat dicegah.
+            </li>
+            <li>
+              <strong class="text-[var(--text-primary)]">Kesan pembaca:</strong> Mendorong tuntutan sanksi dan akuntabilitas.
+            </li>
+          </ul>
+        </div>
+
+        <div class="cda-card p-5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-md border border-[var(--tldr-border)] bg-[var(--tldr-bg)] px-2.5 py-0.5 font-[var(--font-mono)] text-xs font-semibold text-[var(--tldr-text)]">
+              Judul B · Pelaku Dihapus
+            </span>
+          </div>
+          <p class="mt-4 font-[var(--font-display)] text-lg font-bold leading-snug text-[var(--text-primary)]">
+            “Peningkatan Kadar Kimia Terdeteksi Pascainsiden Aliran Industri”
+          </p>
+          <ul class="mt-4 space-y-2 border-t border-[var(--border)] pt-3 text-xs text-[var(--text-secondary)]">
+            <li>
+              <code class="font-[var(--font-mono)] text-[var(--tldr-text)]">Penghapusan Agen</code> — perusahaan lenyap sepenuhnya dari kalimat.
+            </li>
+            <li>
+              <code class="font-[var(--font-mono)] text-[var(--tldr-text)]">Nominalisasi</code> — “Insiden Aliran” terdengar seperti peristiwa alam.
+            </li>
+            <li>
+              <strong class="text-[var(--text-primary)]">Kesan pembaca:</strong> Terasa teknis, jauh, dan seolah tak ada yang bersalah.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="mt-4 text-sm text-[var(--text-secondary)]">
+        Ingin melihat bedah lebih dalam? Baca
+        <a
+          href={getCollectionPath('case-studies', 'passive-voice-news-headlines', lang)}
+          class="font-semibold text-[var(--accent)] hover:underline"
+        >
+          Studi Kasus Kalimat Pasif dalam Judul Berita
+        </a>.
+      </p>
+    </section>
+
+    <!-- 3-Step Quick Starter Guide -->
+    <section class="mt-12">
+      <h2 class="font-[var(--font-display)] text-2xl font-bold text-[var(--text-primary)]">
+        Rutinitas 3 Langkah Memulai AWK
+      </h2>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+        Metode Norman Fairclough menghubungkan petunjuk bahasa kecil dengan kekuatan sosial besar lewat tiga langkah berulang:
+      </p>
+
+      <div class="mt-5 grid gap-4 md:grid-cols-3">
+        <div class="cda-card p-5">
+          <span class="font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
+            Langkah 01 · Teks
+          </span>
+          <h3 class="mt-2 font-[var(--font-display)] text-base font-bold text-[var(--text-primary)]">
+            Periksa pilihan bahasanya
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+            Tandai kalimat pasif, kata benda abstrak ("penyesuaian", "insiden"), kata sifat emosional, serta kata ganti strategis ("kita", "komunitas kami").
+          </p>
+        </div>
+
+        <div class="cda-card p-5">
+          <span class="font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
+            Langkah 02 · Praktik Diskursif
+          </span>
+          <h3 class="mt-2 font-[var(--font-display)] text-base font-bold text-[var(--text-primary)]">
+            Lacak proses produksinya
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+            Tanyakan siapa penulis sumber awalnya (agensi PR? rilis aparat?), suara siapa yang dikutip langsung, dan perspektif siapa yang absen.
+          </p>
+        </div>
+
+        <div class="cda-card p-5">
+          <span class="font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
+            Langkah 03 · Praktik Sosial
+          </span>
+          <h3 class="mt-2 font-[var(--font-display)] text-base font-bold text-[var(--text-primary)]">
+            Hubungkan ke struktur kuasa
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+            Tanyakan siapa yang diuntungkan jika publik menerima bingkai ini sebagai akal sehat—dan formulasi bahasa apa yang akan membuka ketimpangannya.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a
+          href={getStaticPath('framework', lang)}
+          class="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-hover)]"
+        >
+          Coba Diagram Interaktif Model 3D
+        </a>
+        <a
+          href={getStaticPath('glossary', lang)}
+          class="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--accent)]"
+        >
+          Jelajahi Glosarium Inti
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="mt-14 border-t border-[var(--border)] pt-10">
+      <h2 class="font-[var(--font-display)] text-2xl font-bold text-[var(--text-primary)]">
+        Pertanyaan yang Sering Diajukan
+      </h2>
+      <div class="mt-5 space-y-4">
+        {faqs.map((faq) => (
+          <div class="cda-card p-5">
+            <h3 class="font-[var(--font-display)] text-base font-bold text-[var(--text-primary)]">
+              {faq.question}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              {faq.answer}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </article>
+</BaseLayout>

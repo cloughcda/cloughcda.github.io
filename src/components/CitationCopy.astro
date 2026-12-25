@@ -1,0 +1,155 @@
+---
+import { UI } from '../i18n/ui';
+import type { Lang } from '../i18n/routes';
+
+export interface Props {
+  lang: Lang;
+  apa: string;
+  mla: string;
+  instanceId?: string;
+}
+
+const { lang, apa, mla, instanceId = 'cite' } = Astro.props;
+const ui = UI[lang];
+---
+
+<section
+  aria-label={ui.citation.heading}
+  data-citation-widget={instanceId}
+  data-copy-label={ui.citation.copy}
+  data-copied-label={ui.citation.copied}
+  class="cda-card my-8 p-5 sm:p-6"
+>
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <p class="font-[var(--font-display)] text-sm font-bold text-[var(--text-primary)]">
+        {ui.citation.heading}
+      </p>
+      <div
+        role="tablist"
+        aria-label={ui.citation.heading}
+        class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--bg)] p-0.5 text-xs font-medium"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-cite-tab="apa"
+          class="rounded-md bg-[var(--accent)] px-2.5 py-1 font-semibold text-white cursor-pointer"
+        >
+          {ui.citation.apaLabel}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-cite-tab="mla"
+          class="rounded-md px-2.5 py-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+        >
+          {ui.citation.mlaLabel}
+        </button>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      data-cite-copy
+      class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
+    >
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+      </svg>
+      <span data-cite-copy-text>{ui.citation.copy}</span>
+    </button>
+  </div>
+
+  <div class="mt-4 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4">
+    <p
+      role="tabpanel"
+      data-cite-panel="apa"
+      class="font-[var(--font-mono)] text-xs leading-relaxed text-[var(--text-primary)] sm:text-[13px]"
+    >
+      {apa}
+    </p>
+    <p
+      role="tabpanel"
+      data-cite-panel="mla"
+      hidden
+      class="font-[var(--font-mono)] text-xs leading-relaxed text-[var(--text-primary)] sm:text-[13px]"
+    >
+      {mla}
+    </p>
+  </div>
+  <span class="sr-only" aria-live="polite" data-cite-status></span>
+</section>
+
+<script>
+  function initCitationWidgets() {
+    document.querySelectorAll<HTMLElement>('[data-citation-widget]').forEach((root) => {
+      if (root.dataset.bound === 'true') return;
+      root.dataset.bound = 'true';
+
+      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-cite-tab]'));
+      const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-cite-panel]'));
+      const copyBtn = root.querySelector<HTMLButtonElement>('[data-cite-copy]');
+      const copyText = root.querySelector<HTMLElement>('[data-cite-copy-text]');
+      const statusEl = root.querySelector<HTMLElement>('[data-cite-status]');
+      const copyLabel = root.dataset.copyLabel ?? 'Copy Citation';
+      const copiedLabel = root.dataset.copiedLabel ?? 'Copied!';
+      let activeFormat = 'apa';
+      let resetTimer: number | undefined;
+
+      const setFormat = (format: string) => {
+        activeFormat = format;
+        tabs.forEach((tab) => {
+          const selected = tab.dataset.citeTab === format;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.classList.toggle('bg-[var(--accent)]', selected);
+          tab.classList.toggle('text-white', selected);
+          tab.classList.toggle('font-semibold', selected);
+          tab.classList.toggle('text-[var(--text-secondary)]', !selected);
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.citePanel !== format;
+        });
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          if (tab.dataset.citeTab) setFormat(tab.dataset.citeTab);
+        });
+      });
+
+      copyBtn?.addEventListener('click', async () => {
+        const activePanel = panels.find((p) => p.dataset.citePanel === activeFormat);
+        const text = activePanel?.textContent?.trim() ?? '';
+        if (!text) return;
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          return;
+        }
+        if (copyText) copyText.textContent = copiedLabel;
+        if (statusEl) statusEl.textContent = copiedLabel;
+        if (resetTimer) window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => {
+          if (copyText) copyText.textContent = copyLabel;
+          if (statusEl) statusEl.textContent = '';
+        }, 2000);
+      });
+    });
+  }
+
+  initCitationWidgets();
+</script>

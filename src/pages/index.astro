@@ -1,0 +1,341 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ThreeDModelInteractive from '../components/ThreeDModelInteractive.astro';
+import {
+  FAIRCLOUGH_URLS,
+  SITE_URL,
+  getCollectionPath,
+  getStaticAlternatePaths,
+  getStaticPath,
+} from '../i18n/routes';
+
+const lang = 'en' as const;
+const { enPath, idPath } = getStaticAlternatePaths('home');
+const title = 'Critical Discourse Analysis Made Clear in 3 Min | CloughCDA';
+const description =
+  'Decode Norman Fairclough’s Critical Discourse Analysis in 3 minutes. Explore the interactive 3D Model, real media case studies, books, and glossary.';
+
+const allBooks = (await getCollection('books', ({ data }) => data.lang === lang)).sort(
+  (a, b) => a.data.year - b.data.year
+);
+const allCaseStudies = (
+  await getCollection('caseStudies', ({ data }) => data.lang === lang)
+).sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const latestCaseStudy = allCaseStudies[0];
+const glossaryPreview = (
+  await getCollection('glossary', ({ data }) => data.lang === lang)
+).slice(0, 3);
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'CloughCDA',
+  url: `${SITE_URL}/`,
+  inLanguage: 'en',
+  description,
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  canonicalPath={enPath}
+  enPath={enPath}
+  idPath={idPath}
+  jsonLd={websiteSchema}
+>
+  <!-- Editorial Hero -->
+  <section class="border-b border-[var(--border)] bg-[var(--surface)]">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+      <div class="max-w-3xl">
+        <p class="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-[var(--font-mono)] text-xs font-medium text-[var(--accent)]">
+          <span>Norman Fairclough · Critical Discourse Analysis</span>
+        </p>
+        <h1 class="mt-5 font-[var(--font-display)] text-3xl font-extrabold leading-tight tracking-tight text-[var(--text-primary)] sm:text-5xl">
+          Critical Discourse Analysis, decoded in 3 minutes.
+        </h1>
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+          Spot how headlines hide blame, why corporate apologies sound rehearsed, and how everyday grammar quietly shapes power—using Norman Fairclough’s Three-Dimensional Model, without wading through dense academic jargon.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href={getStaticPath('start-here', lang)}
+            class="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-hover)]"
+          >
+            <span>Start in 3 Minutes</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+          <a
+            href={getStaticPath('framework', lang)}
+            class="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-5 py-3 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+          >
+            Explore 3D Model
+          </a>
+          <button
+            type="button"
+            data-search-open
+            class="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text-primary)] cursor-pointer"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <span>Quick Search</span>
+            <kbd class="rounded border border-[var(--border)] bg-[var(--bg)] px-1.5 py-0.5 font-[var(--font-mono)] text-[11px]">
+              Ctrl K
+            </kbd>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Knowledge Hub Grid -->
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="grid gap-6 lg:grid-cols-12">
+      <!-- Card 1: Interactive 3D Model Teaser -->
+      <div class="cda-card p-6 sm:p-8 lg:col-span-12">
+        <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 class="font-[var(--font-display)] text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
+              Interactive Fairclough Three-Dimensional Model
+            </h2>
+            <p class="mt-1 text-sm text-[var(--text-secondary)]">
+              Every message works across three nested dimensions at once. Click any box to see what CDA looks for.
+            </p>
+          </div>
+          <a
+            href={getStaticPath('framework', lang)}
+            class="text-sm font-semibold text-[var(--accent)] hover:underline"
+          >
+            Full framework & checklist
+          </a>
+        </div>
+        <ThreeDModelInteractive lang={lang} compact={true} instanceId="home-3d" />
+      </div>
+
+      <!-- Card 2: Featured Latest Case Study -->
+      {latestCaseStudy && (
+        <article class="cda-card flex flex-col justify-between p-6 lg:col-span-7">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded-md bg-[var(--accent-soft)] px-2.5 py-0.5 font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
+                Latest Case Study
+              </span>
+              <span class="rounded-md border border-[var(--border)] px-2.5 py-0.5 font-[var(--font-mono)] text-xs text-[var(--text-secondary)]">
+                {latestCaseStudy.data.category}
+              </span>
+              <span class="text-xs text-[var(--text-secondary)]">
+                {latestCaseStudy.data.readTimeMinutes} min read
+              </span>
+            </div>
+
+            <h2 class="mt-4 font-[var(--font-display)] text-xl font-bold leading-snug text-[var(--text-primary)] sm:text-2xl">
+              <a
+                href={getCollectionPath('case-studies', latestCaseStudy.data.slugId, lang)}
+                class="hover:text-[var(--accent)]"
+              >
+                {latestCaseStudy.data.title}
+              </a>
+            </h2>
+            <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+              {latestCaseStudy.data.description}
+            </p>
+
+            <div class="mt-5 grid gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 text-xs sm:grid-cols-3">
+              <div>
+                <p class="font-[var(--font-mono)] font-semibold text-[var(--accent)]">1. Text</p>
+                <p class="mt-1 text-[var(--text-secondary)]">{latestCaseStudy.data.layerSummary.text}</p>
+              </div>
+              <div>
+                <p class="font-[var(--font-mono)] font-semibold text-[var(--accent)]">2. Discursive</p>
+                <p class="mt-1 text-[var(--text-secondary)]">{latestCaseStudy.data.layerSummary.discursive}</p>
+              </div>
+              <div>
+                <p class="font-[var(--font-mono)] font-semibold text-[var(--accent)]">3. Social</p>
+                <p class="mt-1 text-[var(--text-secondary)]">{latestCaseStudy.data.layerSummary.social}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
+            <a
+              href={getCollectionPath('case-studies', latestCaseStudy.data.slugId, lang)}
+              class="text-sm font-semibold text-[var(--accent)] hover:underline"
+            >
+              Read full breakdown
+            </a>
+            <a
+              href={getStaticPath('case-studies', lang)}
+              class="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            >
+              View all {allCaseStudies.length} case studies
+            </a>
+          </div>
+        </article>
+      )}
+
+      <!-- Card 3: Norman Fairclough Quick Profile -->
+      <section class="cda-card flex flex-col justify-between p-6 lg:col-span-5">
+        <div>
+          <span class="rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-0.5 font-[var(--font-mono)] text-xs font-medium text-[var(--text-secondary)]">
+            Founder of CDA
+          </span>
+          <h2 class="mt-4 font-[var(--font-display)] text-xl font-bold text-[var(--text-primary)]">
+            Norman Fairclough
+          </h2>
+          <p class="mt-1 text-xs font-medium text-[var(--accent)]">
+            Emeritus Professor of Linguistics, Lancaster University
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+            Pioneered Critical Discourse Analysis in the late 1980s, uniting Halliday’s functional grammar with Gramsci and Foucault to expose how everyday language sustains or transforms social power.
+          </p>
+
+          <div class="mt-5 space-y-2">
+            <p class="font-[var(--font-mono)] text-xs font-semibold text-[var(--text-primary)]">
+              Verified Authoritative Profiles
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <a
+                href={FAIRCLOUGH_URLS.wikipedia}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              >
+                <span>Wikipedia</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" x2="21" y1="14" y2="3"></line>
+                </svg>
+              </a>
+              <a
+                href={FAIRCLOUGH_URLS.goodreads}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              >
+                <span>Goodreads</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" x2="21" y1="14" y2="3"></line>
+                </svg>
+              </a>
+              <a
+                href={FAIRCLOUGH_URLS.googleScholar}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              >
+                <span>Google Scholar</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" x2="21" y1="14" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 border-t border-[var(--border)] pt-4">
+          <a
+            href={getStaticPath('fairclough', lang)}
+            class="text-sm font-semibold text-[var(--accent)] hover:underline"
+          >
+            Career timeline & intellectual lineage
+          </a>
+        </div>
+      </section>
+
+      <!-- Card 4: Essential Books Shelf Preview (Top 4) -->
+      <section class="cda-card p-6 lg:col-span-7">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 class="font-[var(--font-display)] text-xl font-bold text-[var(--text-primary)]">
+              Essential Fairclough Books
+            </h2>
+            <p class="mt-1 text-sm text-[var(--text-secondary)]">
+              Four landmark volumes with 60-second takeaways and copyable APA/MLA citations.
+            </p>
+          </div>
+          <a
+            href={getStaticPath('books', lang)}
+            class="text-sm font-semibold text-[var(--accent)] hover:underline"
+          >
+            All books
+          </a>
+        </div>
+
+        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+          {allBooks.slice(0, 4).map((book) => (
+            <a
+              href={getCollectionPath('books', book.data.slugId, lang)}
+              class="group rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 transition-colors hover:border-[var(--accent)]"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
+                  {book.data.year}
+                </span>
+                <span class="text-xs text-[var(--text-secondary)]">
+                  {book.data.readTimeMinutes} min
+                </span>
+              </div>
+              <h3 class="mt-2 font-[var(--font-display)] text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent)]">
+                {book.data.title}
+              </h3>
+              <p class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                {book.data.tldr[0]}
+              </p>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- Card 5: 3 Bite-Sized Glossary Cards -->
+      <section class="cda-card flex flex-col justify-between p-6 lg:col-span-5">
+        <div>
+          <div class="flex items-end justify-between gap-2">
+            <div>
+              <h2 class="font-[var(--font-display)] text-xl font-bold text-[var(--text-primary)]">
+                Bite-Sized Glossary
+              </h2>
+              <p class="mt-1 text-sm text-[var(--text-secondary)]">
+                Core CDA concepts in plain English.
+              </p>
+            </div>
+            <a
+              href={getStaticPath('glossary', lang)}
+              class="text-sm font-semibold text-[var(--accent)] hover:underline"
+            >
+              All terms
+            </a>
+          </div>
+
+          <div class="mt-5 space-y-3">
+            {glossaryPreview.map((entry) => (
+              <a
+                href={getCollectionPath('glossary', entry.data.slugId, lang)}
+                class="block rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3.5 transition-colors hover:border-[var(--accent)]"
+              >
+                <h3 class="font-[var(--font-display)] text-sm font-bold text-[var(--text-primary)]">
+                  {entry.data.term}
+                </h3>
+                <p class="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                  {entry.data.oneLiner}
+                </p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+</BaseLayout>

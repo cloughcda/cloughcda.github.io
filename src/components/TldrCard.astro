@@ -1,0 +1,80 @@
+---
+import { UI } from '../i18n/ui';
+import type { Lang } from '../i18n/routes';
+
+export interface Props {
+  lang: Lang;
+  readTimeMinutes: number;
+  bullets: string[];
+  jumpHref?: string;
+  jumpLabel?: string;
+}
+
+const { lang, readTimeMinutes, bullets, jumpHref, jumpLabel } = Astro.props;
+const ui = UI[lang];
+---
+
+<section
+  aria-label={ui.tldr.badge}
+  class="cda-tldr my-8 p-5 sm:p-6"
+>
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5">
+      <span class="inline-flex items-center rounded-md bg-[var(--tldr-border)] px-2.5 py-0.5 font-[var(--font-mono)] text-xs font-semibold text-white dark:text-[#0B0F19]">
+        {ui.tldr.badge}
+      </span>
+      <span class="inline-flex items-center gap-1 rounded-md border border-[var(--tldr-border)]/40 bg-[var(--surface)]/70 px-2.5 py-0.5 font-[var(--font-mono)] text-xs font-medium text-[var(--tldr-text)]">
+        <svg
+          width="13"
+          height="13"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        {readTimeMinutes} {ui.tldr.readTimeSuffix}
+      </span>
+    </div>
+
+    {jumpHref && (
+      <a
+        href={jumpHref}
+        class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--tldr-text)] underline decoration-[var(--tldr-border)]/60 underline-offset-4 hover:decoration-[var(--tldr-border)]"
+      >
+        <span>{jumpLabel ?? ui.tldr.jumpDefault}</span>
+        <svg
+          width="13"
+          height="13"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 5v14"></path>
+          <path d="m19 12-7 7-7-7"></path>
+        </svg>
+      </a>
+    )}
+  </div>
+
+  <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-[var(--text-primary)] sm:text-[0.95rem]">
+    {bullets.map((item) => (
+      <li class="flex items-start gap-2.5">
+        <span
+          aria-hidden="true"
+          class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--tldr-border)]"
+        ></span>
+        <span>{item}</span>
+      </li>
+    ))}
+  </ul>
+</section>

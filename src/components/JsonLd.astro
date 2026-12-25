@@ -1,0 +1,15 @@
+---
+export interface Props {
+  data: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { data } = Astro.props;
+const items = Array.isArray(data) ? data : [data];
+const serialized = items.map((item) =>
+  JSON.stringify(item).replace(/<\//g, '<\\/')
+);
+---
+
+{serialized.map((json) => (
+  <script type="application/ld+json" set:html={json} />
+))}

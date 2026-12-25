@@ -1,0 +1,59 @@
+---
+import { UI } from '../i18n/ui';
+import type { Lang } from '../i18n/routes';
+
+export interface Props {
+  lang: Lang;
+  enPath: string;
+  idPath: string;
+}
+
+const { lang, enPath, idPath } = Astro.props;
+const targetLang: Lang = lang === 'en' ? 'id' : 'en';
+const alternateUrl = targetLang === 'id' ? idPath : enPath;
+const label = UI[lang].langSwitchLabel;
+---
+
+<div
+  class="inline-flex h-9 items-center rounded-lg border border-[var(--border)] bg-[var(--surface)] p-0.5 text-xs font-medium"
+  role="group"
+  aria-label={lang === 'en' ? 'Language selector' : 'Pemilih bahasa'}
+>
+  {lang === 'en' ? (
+    <>
+      <span
+        aria-current="true"
+        class="inline-flex h-full items-center rounded-md bg-[var(--accent)] px-2.5 text-white font-semibold"
+      >
+        EN
+      </span>
+      <a
+        href={alternateUrl}
+        hreflang="id"
+        lang="id"
+        aria-label={label}
+        class="inline-flex h-full items-center rounded-md px-2.5 text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+      >
+        ID
+      </a>
+    </>
+  ) : (
+    <>
+      <a
+        href={alternateUrl}
+        hreflang="en"
+        lang="en"
+        aria-label={label}
+        class="inline-flex h-full items-center rounded-md px-2.5 text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+      >
+        EN
+      </a>
+      <span
+        aria-current="true"
+        class="inline-flex h-full items-center rounded-md bg-[var(--accent)] px-2.5 text-white font-semibold"
+      >
+        ID
+      </span>
+    </>
+  )}
+</div>

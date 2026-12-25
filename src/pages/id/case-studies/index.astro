@@ -1,0 +1,165 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import {
+  getCollectionPath,
+  getStaticAlternatePaths,
+  getStaticPath,
+  toAbsoluteUrl,
+} from '../../../i18n/routes';
+import { UI } from '../../../i18n/ui';
+
+const lang = 'id' as const;
+const ui = UI[lang];
+const { enPath, idPath } = getStaticAlternatePaths('case-studies');
+const title = 'Studi Kasus Nyata Analisis Wacana Kritis AWK | CloughCDA';
+const description =
+  'Lihat penerapan Model Tiga Dimensi AWK Fairclough pada judul berita aktual dan permintaan maaf korporasi—lengkap dengan bedah tiga lapisan dan FAQ.';
+
+const studies = (
+  await getCollection('caseStudies', ({ data }) => data.lang === lang)
+).sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+
+const categories = Array.from(new Set(studies.map((s) => s.data.category)));
+
+const collectionSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Studi Kasus Analisis Wacana Kritis',
+  url: toAbsoluteUrl(idPath),
+  inLanguage: 'id',
+  description,
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  canonicalPath={idPath}
+  enPath={enPath}
+  idPath={idPath}
+  jsonLd={collectionSchema}
+>
+  <section class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
+    <Breadcrumbs
+      lang={lang}
+      items={[
+        { label: 'Beranda', href: getStaticPath('home', lang) },
+        { label: 'Studi Kasus', href: idPath },
+      ]}
+    />
+
+    <header class="max-w-3xl">
+      <h1 class="font-[var(--font-display)] text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+        Studi Kasus Nyata AWK
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
+        Saksikan Model Tiga Dimensi Norman Fairclough membedah teks sehari-hari—mulai judul berita berkalimat pasif hingga klarifikasi krisis korporasi yang viral.
+      </p>
+    </header>
+
+    <div
+      class="mt-7 flex flex-wrap items-center gap-2"
+      role="group"
+      aria-label="Saring studi kasus berdasarkan kategori"
+      data-filter-group="cases-id"
+    >
+      <button
+        type="button"
+        data-filter="all"
+        aria-pressed="true"
+        class="rounded-full bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-white cursor-pointer"
+      >
+        Semua ({studies.length})
+      </button>
+      {categories.map((cat) => (
+        <button
+          type="button"
+          data-filter={cat}
+          aria-pressed="false"
+          class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)] cursor-pointer"
+        >
+          {ui.categories[cat]}
+        </button>
+      ))}
+    </div>
+
+    <div class="mt-6 grid gap-6 md:grid-cols-2" data-filter-grid="cases-id">
+      {studies.map((study) => (
+        <article
+          data-filter-item={study.data.category}
+          class="cda-card flex flex-col justify-between p-6"
+        >
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded-md bg-[var(--accent-soft)] px-2.5 py-0.5 font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
+                {ui.categories[study.data.category]}
+              </span>
+              <span class="text-xs text-[var(--text-secondary)]">
+                {study.data.readTimeMinutes} menit baca
+              </span>
+            </div>
+
+            <h2 class="mt-3 font-[var(--font-display)] text-xl font-bold leading-snug text-[var(--text-primary)]">
+              <a
+                href={getCollectionPath('case-studies', study.data.slugId, lang)}
+                class="hover:text-[var(--accent)]"
+              >
+                {study.data.title}
+              </a>
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              {study.data.description}
+            </p>
+
+            <dl class="mt-4 space-y-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3.5 text-xs">
+              <div>
+                <dt class="font-[var(--font-mono)] font-semibold text-[var(--accent)]">Lapisan 1 · Teks</dt>
+                <dd class="mt-0.5 text-[var(--text-secondary)]">{study.data.layerSummary.text}</dd>
+              </div>
+              <div>
+                <dt class="font-[var(--font-mono)] font-semibold text-[var(--accent)]">Lapisan 3 · Sosial</dt>
+                <dd class="mt-0.5 text-[var(--text-secondary)]">{study.data.layerSummary.social}</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="mt-6 border-t border-[var(--border)] pt-4">
+            <a
+              href={getCollectionPath('case-studies', study.data.slugId, lang)}
+              class="text-sm font-semibold text-[var(--accent)] hover:underline"
+            >
+              Baca analisis 3 lapisan lengkap
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const group = document.querySelector('[data-filter-group="cases-id"]');
+  const grid = document.querySelector('[data-filter-grid="cases-id"]');
+  if (group && grid) {
+    const buttons = Array.from(group.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const items = Array.from(grid.querySelectorAll<HTMLElement>('[data-filter-item]'));
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.filter ?? 'all';
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', String(active));
+          b.className = active
+            ? 'rounded-full bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-white cursor-pointer'
+            : 'rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)] cursor-pointer';
+        });
+        items.forEach((item) => {
+          item.hidden = val !== 'all' && item.dataset.filterItem !== val;
+        });
+      });
+    });
+  }
+</script>
