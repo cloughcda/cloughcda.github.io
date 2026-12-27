@@ -21,7 +21,12 @@ const books = (await getCollection('books', ({ data }) => data.lang === lang)).s
   (a, b) => a.data.year - b.data.year
 );
 
-const years = Array.from(new Set(books.map((b) => String(b.data.year))));
+const readingRole: Record<string, string> = {
+  'language-and-power': '1 · Start Here',
+  'discourse-and-social-change': '2 · Core 3D Model',
+  'media-discourse': '3 · Media Focus',
+  'analysing-discourse': '4 · Research Toolkit',
+};
 
 const collectionSchema = {
   '@context': 'https://schema.org',
@@ -56,49 +61,26 @@ const collectionSchema = {
         Essential Norman Fairclough Books
       </h1>
       <p class="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
-        Each book guide pairs a 60-second plain-English summary with key conceptual takeaways, community book listings on Goodreads, Google Scholar links, and one-click APA 7th / MLA 9th citations.
+        Ordered chronologically as a recommended reading path—pairing a 60-second plain-English summary with key conceptual takeaways, Goodreads listings, Google Scholar links, and one-click APA 7th / MLA 9th citations.
       </p>
     </header>
 
-    <!-- Client-side filter pills -->
-    <div
-      class="mt-7 flex flex-wrap items-center gap-2"
-      role="group"
-      aria-label={ui.booksUi.filterAriaLabel}
-      data-filter-group="books-en"
-    >
-      <button
-        type="button"
-        data-filter="all"
-        aria-pressed="true"
-        class="rounded-full bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-white cursor-pointer"
-      >
-        {ui.booksUi.allLabel} ({books.length})
-      </button>
-      {years.map((yr) => (
-        <button
-          type="button"
-          data-filter={yr}
-          aria-pressed="false"
-          class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)] cursor-pointer"
-        >
-          {yr}
-        </button>
-      ))}
-    </div>
-
-    <div class="mt-6 grid gap-5 md:grid-cols-2" data-filter-grid="books-en">
+    <div class="mt-8 grid gap-5 md:grid-cols-2">
       {books.map((book) => (
-        <article
-          data-filter-item={String(book.data.year)}
-          class="cda-card flex flex-col justify-between p-6"
-        >
+        <article class="cda-card flex flex-col justify-between p-6">
           <div>
-            <div class="flex items-center justify-between gap-2">
-              <span class="rounded-md bg-[var(--accent-soft)] px-2.5 py-0.5 font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
-                {book.data.year}
-              </span>
-              <span class="text-xs text-[var(--text-secondary)]">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-md bg-[var(--accent-soft)] px-2.5 py-0.5 font-[var(--font-mono)] text-xs font-semibold tabular-nums text-[var(--accent)]">
+                  {book.data.year}
+                </span>
+                {readingRole[book.data.slugId] && (
+                  <span class="rounded-md border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 font-[var(--font-mono)] text-[11px] font-medium tabular-nums text-[var(--text-secondary)]">
+                    {readingRole[book.data.slugId]}
+                  </span>
+                )}
+              </div>
+              <span class="text-xs tabular-nums text-[var(--text-secondary)]">
                 {book.data.readTimeMinutes} min read
               </span>
             </div>
@@ -124,7 +106,7 @@ const collectionSchema = {
             </div>
           </div>
 
-          <div class="mt-6 flex items-center justify-between border-t border-[var(--border)] pt-4">
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-[var(--border)] pt-4">
             <a
               href={getCollectionPath('books', book.data.slugId, lang)}
               class="text-sm font-semibold text-[var(--accent)] hover:underline"
@@ -137,7 +119,7 @@ const collectionSchema = {
               rel="noopener noreferrer"
               class="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             >
-              Goodreads ({ui.booksUi.goodreadsListingLabel})
+              Goodreads ({ui.booksUi.goodreadsListingLabel})<span class="sr-only"> ({ui.externalNewTab})</span>
             </a>
           </div>
         </article>
@@ -145,27 +127,3 @@ const collectionSchema = {
     </div>
   </section>
 </BaseLayout>
-
-<script>
-  const group = document.querySelector('[data-filter-group="books-en"]');
-  const grid = document.querySelector('[data-filter-grid="books-en"]');
-  if (group && grid) {
-    const buttons = Array.from(group.querySelectorAll<HTMLButtonElement>('[data-filter]'));
-    const items = Array.from(grid.querySelectorAll<HTMLElement>('[data-filter-item]'));
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const val = btn.dataset.filter ?? 'all';
-        buttons.forEach((b) => {
-          const active = b === btn;
-          b.setAttribute('aria-pressed', String(active));
-          b.className = active
-            ? 'rounded-full bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-white cursor-pointer'
-            : 'rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)] cursor-pointer';
-        });
-        items.forEach((item) => {
-          item.hidden = val !== 'all' && item.dataset.filterItem !== val;
-        });
-      });
-    });
-  }
-</script>
