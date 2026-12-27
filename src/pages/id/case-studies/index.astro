@@ -63,7 +63,19 @@ const collectionSchema = {
       </p>
     </header>
 
-    <div class="mt-8 grid gap-6 md:grid-cols-2">
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-xs text-[var(--text-secondary)]">
+      <p>
+        Setiap kasus diberi label tegas: <strong class="text-[var(--text-primary)]">{ui.caseStudyUi.sourcedBadge}</strong> (arsip publik bertanggal) atau <strong class="text-[var(--text-primary)]">{ui.caseStudyUi.compositeBadge}</strong>.
+      </p>
+      <a
+        href={getStaticPath('about', lang)}
+        class="shrink-0 font-semibold text-[var(--accent)] hover:underline"
+      >
+        Baca kebijakan redaksi
+      </a>
+    </div>
+
+    <div class="mt-6 grid gap-6 md:grid-cols-2">
       {studies.map((study) => {
         const isSourced = study.data.sourceType === 'sourced';
         return (
@@ -85,7 +97,7 @@ const collectionSchema = {
                     {ui.categories[study.data.category]}
                   </span>
                 </div>
-                <span class="text-xs text-[var(--text-secondary)]">
+                <span class="text-xs tabular-nums text-[var(--text-secondary)]">
                   {study.data.readTimeMinutes} menit baca
                 </span>
               </div>

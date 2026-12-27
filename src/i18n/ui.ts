@@ -12,8 +12,13 @@ export interface UILexicon {
   searchTitle: string;
   searchClose: string;
   searchDevNotice: string;
+  searchSuggestionsHeading: string;
+  searchZeroHint: string;
+  searchSuggestions: string[];
   themeToggleLabel: string;
   langSwitchLabel: string;
+  languageLabel: string;
+  externalNewTab: string;
   nav: {
     startHere: string;
     framework: string;
@@ -83,14 +88,19 @@ export const UI: Record<Lang, UILexicon> = {
     navLabel: 'Primary navigation',
     mobileMenuLabel: 'Toggle navigation menu',
     searchButton: 'Search',
-    searchShortcutLabel: 'Open search (Ctrl+K)',
+    searchShortcutLabel: 'Search (Ctrl+K)',
     searchPlaceholder: 'Search concepts, books, case studies...',
     searchTitle: 'Search CloughCDA',
     searchClose: 'Close search',
     searchDevNotice:
       'Search index is generated during production builds. Run npm run build and npm run preview to query Pagefind locally.',
+    searchSuggestionsHeading: 'Popular topics',
+    searchZeroHint: 'Try one of these topics instead:',
+    searchSuggestions: ['hegemony', 'intertextuality', 'RUU Pilkada', 'Google layoff', 'Language and Power'],
     themeToggleLabel: 'Toggle light and dark theme',
-    langSwitchLabel: 'Switch language to Bahasa Indonesia',
+    langSwitchLabel: 'ID — Switch language to Bahasa Indonesia',
+    languageLabel: 'Language',
+    externalNewTab: 'opens in a new tab',
     nav: {
       startHere: 'Start Here',
       framework: '3D Model',
@@ -165,14 +175,19 @@ export const UI: Record<Lang, UILexicon> = {
     navLabel: 'Navigasi utama',
     mobileMenuLabel: 'Buka atau tutup menu navigasi',
     searchButton: 'Cari',
-    searchShortcutLabel: 'Buka pencarian (Ctrl+K)',
+    searchShortcutLabel: 'Cari (Ctrl+K)',
     searchPlaceholder: 'Cari konsep, buku, studi kasus...',
     searchTitle: 'Cari di CloughCDA',
     searchClose: 'Tutup pencarian',
     searchDevNotice:
       'Indeks pencarian dibuat saat build produksi. Jalankan npm run build lalu npm run preview untuk mencoba Pagefind secara lokal.',
+    searchSuggestionsHeading: 'Topik populer',
+    searchZeroHint: 'Coba salah satu topik berikut:',
+    searchSuggestions: ['hegemoni', 'intertekstualitas', 'RUU Pilkada', 'PHK Google', 'Language and Power'],
     themeToggleLabel: 'Ganti tema terang atau gelap',
-    langSwitchLabel: 'Ganti bahasa ke English',
+    langSwitchLabel: 'EN — Ganti bahasa ke English',
+    languageLabel: 'Bahasa',
+    externalNewTab: 'terbuka di tab baru',
     nav: {
       startHere: 'Mulai di Sini',
       framework: 'Model 3D',

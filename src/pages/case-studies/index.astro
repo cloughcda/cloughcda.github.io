@@ -64,7 +64,19 @@ const collectionSchema = {
       </p>
     </header>
 
-    <div class="mt-8 grid gap-6 md:grid-cols-2">
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-xs text-[var(--text-secondary)]">
+      <p>
+        Every case is explicitly tagged as either a <strong class="text-[var(--text-primary)]">{ui.caseStudyUi.sourcedBadge}</strong> (dated public archive) or an <strong class="text-[var(--text-primary)]">{ui.caseStudyUi.compositeBadge}</strong>.
+      </p>
+      <a
+        href={getStaticPath('about', lang)}
+        class="shrink-0 font-semibold text-[var(--accent)] hover:underline"
+      >
+        Read editorial rubric
+      </a>
+    </div>
+
+    <div class="mt-6 grid gap-6 md:grid-cols-2">
       {studies.map((study) => {
         const isSourced = study.data.sourceType === 'sourced';
         return (
@@ -86,7 +98,7 @@ const collectionSchema = {
                     {study.data.category}
                   </span>
                 </div>
-                <span class="text-xs text-[var(--text-secondary)]">
+                <span class="text-xs tabular-nums text-[var(--text-secondary)]">
                   {study.data.readTimeMinutes} min read
                 </span>
               </div>

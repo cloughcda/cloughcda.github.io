@@ -136,9 +136,9 @@ const bookSchema = {
           href={entry.data.goodreadsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-hover)]"
+          class="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--accent-solid)] px-4 py-2 text-sm font-semibold text-[var(--accent-on-solid)] hover:bg-[var(--accent-solid-hover)]"
         >
-          <span>Goodreads — {ui.booksUi.goodreadsListingLabel}</span>
+          <span>Goodreads — {ui.booksUi.goodreadsListingLabel}<span class="sr-only"> (terbuka di tab baru)</span></span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
             <polyline points="15 3 21 3 21 9"></polyline>
@@ -149,9 +149,9 @@ const bookSchema = {
           href={entry.data.scholarUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-2 text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--accent)]"
+          class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[var(--border-control)] bg-[var(--bg)] px-4 py-2 text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--accent)]"
         >
-          <span>Cari Sitasi di Google Scholar</span>
+          <span>Cari Sitasi di Google Scholar<span class="sr-only"> (terbuka di tab baru)</span></span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
             <polyline points="15 3 21 3 21 9"></polyline>
@@ -171,7 +171,7 @@ const bookSchema = {
             href={getCollectionPath('books', book.data.slugId, lang)}
             class="cda-card block p-4 transition-colors hover:border-[var(--accent)]"
           >
-            <span class="font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
+            <span class="font-[var(--font-mono)] text-xs font-semibold tabular-nums text-[var(--accent)]">
               {book.data.year}
             </span>
             <h3 class="mt-1 font-[var(--font-display)] text-sm font-bold text-[var(--text-primary)]">
