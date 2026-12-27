@@ -1,0 +1,617 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import TldrCard from '../../components/TldrCard.astro';
+import AcademicDeepDive from '../../components/AcademicDeepDive.astro';
+import {
+  SITE_URL,
+  getCollectionPath,
+  getStaticAlternatePaths,
+  getStaticPath,
+  toAbsoluteUrl,
+} from '../../i18n/routes';
+
+const lang = 'en' as const;
+const { enPath, idPath } = getStaticAlternatePaths('method');
+const title = 'Fairclough CDA Research Method & Evolution | CloughCDA';
+const description =
+  'Design a thesis-ready Fairclough CDA study: 6-step method, original-language rule, evolution from 3D Model to dialectical-relational, and 6 limits.';
+
+const jumpLinks = [
+  { href: '#study-design', label: '6-Step Study Design' },
+  { href: '#evolution', label: '4-Paper Evolution' },
+  { href: '#dialectical', label: 'Dialectical-Relational' },
+  { href: '#misreadings', label: '4 Misreadings' },
+  { href: '#limitations', label: '6 Limitations' },
+];
+
+const sixSteps = [
+  {
+    step: '01',
+    title: 'Define a transdisciplinary object of research',
+    detail:
+      'Never take a fuzzy topic (like “transition” or “branding”) at face value. Combine sociology, media studies, or political economy with CDA to turn it into a sharp question—such as how a key idea emerges, dominates, travels, or gets put into practice.',
+  },
+  {
+    step: '02',
+    title: 'Sample purposefully—not found quotes',
+    detail:
+      'Avoid grabbing dramatic excerpts like found art (objets trouvés). First map the institution, its competing groups or order of discourse, and key tension points, then explain why your selected texts sit at those junctions.',
+  },
+  {
+    step: '03',
+    title: 'Match data and methods to the question',
+    detail:
+      'Use historical chains of texts to trace origins, cross-country comparisons to study traveling policies, and ethnographic fieldwork (interviews, observation) to verify whether new buzzwords changed daily work.',
+  },
+  {
+    step: '04',
+    title: 'Apply both interdiscursive and linguistic lenses',
+    detail:
+      'Check which genres, discourses, and styles are mixed or absent, then inspect grammar, pronouns, passives, modality, argument flow, visuals, and omissions. Fairclough favours Halliday’s SFL, though he notes any sound linguistic tool can be drawn on.',
+  },
+  {
+    step: '05',
+    title: 'Analyse texts in their original language',
+    detail:
+      'Whenever possible, examine primary texts in the language they were written or spoken in. Running fine-grained grammar analysis solely on a researcher’s translation risks distorting exact wording, mood, and tone.',
+  },
+  {
+    step: '06',
+    title: 'Connect back to power, history, and awareness',
+    detail:
+      'Tie observable textual patterns back to authority, identity, naturalisation, resistance, and historical change. Treat findings as contributions to public debate and critical language awareness—not detached trivia.',
+  },
+];
+
+const evolutionStages = [
+  {
+    paper: 'Critical and Descriptive Goals in Discourse Analysis',
+    dateNote: 'Early paper · cites works through 1983 (year unprinted in source excerpt)',
+    umbrella: 'Talk and discourse tied to institutional norms',
+    unit: 'Ideological-discursive formations (IDFs) — simplified 1-to-1 ideology/talk link',
+    model: 'Micro-to-macro via the institution as “pivot” + denaturalisation',
+    critique: 'Ideology critique (exposing hidden common sense and opacity)',
+  },
+  {
+    paper: 'Discourse and Text: Linguistic and Intertextual Analysis',
+    dateNote: '1992 · Discourse & Society',
+    umbrella: 'Abstract discourse + “types of discourse”',
+    unit: 'Orders of discourse (genres, discourses, narratives)',
+    model: 'Text (linguistic + intertextual analysis) inside the 3D framework',
+    critique: 'Ideology critique + reading texts as historical barometers',
+  },
+  {
+    paper: 'Critical Discourse Analysis and the Marketization of Public Discourse',
+    dateNote: 'Cited as 1993 · analyses 1967–68 vs. 1993 prospectuses',
+    umbrella: 'Splits discourse (social practice) vs. “a discourse” (one perspective)',
+    unit: 'Orders of discourse (genres + discourses)',
+    model: '3D Model (Text → Discourse Practice → Social Practice) + hegemony',
+    critique: 'Ideology, hegemonic, and promotional/marketisation critique',
+  },
+  {
+    paper: 'Critical Discourse Analysis (later dialectical-relational paper)',
+    dateNote: 'Post-2004 chapter/paper · distinct from the 1995 book collection',
+    umbrella: 'Replaces abstract discourse with semiosis; reserves discourse for representations',
+    unit: 'Orders of discourse (genres + discourses + styles) inside social practices',
+    model: 'Realist, dialectical-relational (6 elements + imaginaries → operationalisation)',
+    critique: 'Separates ideological, rhetorical, and strategic critique',
+  },
+];
+
+const shiftedTerms = [
+  {
+    term: 'Discourse',
+    shift:
+      'Early general talk → split into abstract social practice vs. count-noun perspective → narrowed in later work to ways of representing the world (while semiosis handles the broad umbrella).',
+  },
+  {
+    term: 'Order of discourse',
+    shift:
+      'Grew from genres and discourses (plus narratives in 1992) → explicitly expanded to genres, discourses, and styles (ways of being) inside social practices.',
+  },
+  {
+    term: 'Text',
+    shift:
+      'Moved from written or spoken language produced in one event → widened to the multimodal meaning-making dimension of websites, broadcasts, and meetings.',
+  },
+];
+
+const socialElements = [
+  'Activities',
+  'Social relations',
+  'Objects & instruments',
+  'Time & place',
+  'Social subjects (beliefs & values)',
+  'Semiosis (words, visuals, gesture)',
+];
+
+const operationalisationSteps = [
+  {
+    label: 'Enacted',
+    detail: 'Turned into new actions, routines, and genres—such as replacing top-down briefings with “teamwork” workshops.',
+  },
+  {
+    label: 'Inculcated',
+    detail:
+      'Absorbed into people’s voices, identities, and styles—moving slowly from rhetorical deployment (just using buzzwords for audits) to genuine ownership.',
+  },
+  {
+    label: 'Materialised',
+    detail: 'Built into physical environments, software interfaces, office layouts, grading rubrics, and formal budgets.',
+  },
+];
+
+const critiqueTypes = [
+  {
+    name: 'Ideological critique',
+    focus: 'Asks how meaning-making keeps unequal power relations alive and makes them feel natural.',
+  },
+  {
+    name: 'Rhetorical critique',
+    focus: 'Asks how a specific text persuades, positions, or steers its immediate audience.',
+  },
+  {
+    name: 'Strategic critique',
+    focus: 'Asks how discourses fit inside groups’ plans to steer society during major transitions.',
+  },
+];
+
+const misreadings = [
+  {
+    myth: '“CDA reads speakers’ private minds”',
+    reality:
+      'Ideologies are embedded in institutional roles, not equated with private beliefs. A staff member can enact a biased institutional script that clashes with their personal views. Compare how a probation file labels a boy “incorrigible” and “delinquent” when another group could frame the same acts as “irrepressible” spirit.',
+  },
+  {
+    myth: '“Language is everything in society”',
+    reality:
+      'Fairclough rejects extreme constructionism. Physical and institutional reality pushes back: forcing staff to fill out managerial appraisal forms does not guarantee they internalise or believe managerial ideology.',
+  },
+  {
+    myth: '“CDA just hunts for ‘bad words’”',
+    reality:
+      'Counting loaded adjectives misses half the method. CDA connects clause grammar, turn-taking, layout, interdiscursive genre mixing (such as a nurse practitioner blending medical checks with caring counseling), and what was deliberately left out.',
+  },
+  {
+    myth: '“CDA is passive academic labeling”',
+    reality:
+      'Naming power patterns is only step one. Fairclough ties critique to practical resistance and language awareness—helping everyday people imagine alternatives instead of choosing solely between stiff tradition and commercial sales talk.',
+  },
+];
+
+const limitations = [
+  {
+    title: '1. Early 1-to-1 IDF simplification',
+    detail:
+      'Fairclough’s early assumption that each institutional group (IDF) pairs neatly with one ideology was later revised as a simplifying assumption; real texts routinely mix competing discourses.',
+  },
+  {
+    title: '2. Slippery categories & analyst bias',
+    detail:
+      'Deciding where one “genre” ends and a “discourse” begins depends partly on the analyst’s experience, perspective, and strategic focus—so label boundaries must be justified transparently.',
+  },
+  {
+    title: '3. Text analysis alone cannot prove lived change',
+    detail:
+      'Small case selections (such as four university examples) are not statistically representative. Without ethnographic fieldwork, researchers cannot tell genuine cultural change from “form without content.”',
+  },
+  {
+    title: '4. The translation trap',
+    detail:
+      'Analysing an English translation of a foreign-language speech strips away crucial grammatical nuances, hedges, and cultural connotations—making original-language inspection essential.',
+  },
+  {
+    title: '5. Awkwardness of stretching the word “text”',
+    detail:
+      'Fairclough himself notes that calling meetings, websites, or videos “texts” feels clumsy because readers naturally picture written pages—one reason he highlights semiosis alongside it.',
+  },
+  {
+    title: '6. Uneven rigor on silences & absences',
+    detail:
+      'Most analyses focus on words present on the page. Showing systematically what was excluded or unsaid remains harder to justify and demands comparative corpora or institutional context.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'Is the 9-item worksheet on the 3D Model page Fairclough’s official fixed checklist?',
+    answer:
+      'No. Fairclough explicitly notes there is no universal, fixed list of grammar features required for every study. The 5-minute worksheet is a starter heuristic for learners; formal research selects features driven by its specific research object.',
+  },
+  {
+    question: 'Can I cite translated Indonesian or English excerpts in a thesis using Fairclough’s CDA?',
+    answer:
+      'Always run your linguistic analysis on the original-language source text first (for example, the original Indonesian headline or official memo). Include English glosses only as reader aids while keeping analytical claims anchored to original wording.',
+  },
+  {
+    question: 'Why does Fairclough’s later paper titled “Critical Discourse Analysis” differ from his 1995 book?',
+    answer:
+      'Fairclough published a well-known book collection titled Critical Discourse Analysis (1995) and later wrote a dialectical-relational chapter/paper sharing the same title (citing works through 2004). Verify the exact publication venue and year in your library catalogue before citing.',
+  },
+  {
+    question: 'Do I have to combine CDA with interviews or ethnography?',
+    answer:
+      'Not for every small text-focused paper, but if your thesis claims that a policy, brand slogan, or managerial buzzword actually changed how people think or behave, textual analysis alone is insufficient—pair it with ethnography or reception data.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Fairclough CDA Research Method, Framework Evolution & Limitations',
+    description,
+    datePublished: '2026-12-27',
+    dateModified: '2026-12-27',
+    inLanguage: 'en',
+    mainEntityOfPage: toAbsoluteUrl(enPath),
+    author: {
+      '@type': 'Organization',
+      name: 'CloughCDA Editorial',
+      url: `${SITE_URL}/`,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'CloughCDA',
+      url: `${SITE_URL}/`,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  canonicalPath={enPath}
+  enPath={enPath}
+  idPath={idPath}
+  ogType="article"
+  jsonLd={jsonLd}
+  showProgress={true}
+>
+  <article class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
+    <Breadcrumbs
+      lang={lang}
+      items={[
+        { label: 'Home', href: getStaticPath('home', lang) },
+        { label: '3D Model', href: getStaticPath('framework', lang) },
+        { label: 'Research Method', href: enPath },
+      ]}
+    />
+
+    <header class="max-w-3xl">
+      <p class="font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
+        Thesis &amp; Researcher Guide
+      </p>
+      <h1 class="mt-2 font-[var(--font-display)] text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+        Research Method, Evolution &amp; Limits in Fairclough’s CDA
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+        Moving past the 5-minute starter checklist? Here is how to design a defensible CDA study, track how Fairclough’s concepts shifted beyond the 1992 3D Model, and state the method’s limits honestly.
+      </p>
+    </header>
+
+    <TldrCard
+      lang={lang}
+      readTimeMinutes={8}
+      bullets={[
+        'Design studies around a transdisciplinary research object, purposeful sampling, and dual interdiscursive + linguistic analysis—always on original-language texts.',
+        'Fairclough’s framework evolved from early IDFs → the 1992 3D Model → Marketisation (1993) → a post-2004 dialectical-relational model built on semiosis and styles.',
+        'Texts alone cannot prove lived belief change; flag sample limits, analyst bias, and the difference between rhetorical deployment and real ownership.',
+      ]}
+      jumpHref="#study-design"
+      jumpLabel="Jump to 6-step method"
+    />
+
+    <!-- Quick in-page navigation -->
+    <nav
+      aria-label="Sections on this page"
+      class="mt-6 flex flex-wrap gap-2"
+    >
+      {jumpLinks.map((link) => (
+        <a
+          href={link.href}
+          class="inline-flex min-h-[40px] items-center rounded-full border border-[var(--border-control)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] sm:min-h-[36px]"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- 1. 6-Step Study Design -->
+    <section id="study-design" class="mt-12 scroll-mt-24">
+      <h2 class="font-[var(--font-display)] text-2xl font-bold text-[var(--text-primary)]">
+        6-Step Fairclough CDA Study Design
+      </h2>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+        Unlike a rigid formula, Fairclough’s methodology adapts to your research question. Follow these six guardrails to keep your thesis or paper grounded and transparent:
+      </p>
+
+      <ol class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {sixSteps.map((item) => (
+          <li class="cda-card p-5">
+            <span class="font-[var(--font-mono)] text-xs font-semibold tabular-nums text-[var(--accent)]">
+              Step {item.step}
+            </span>
+            <h3 class="mt-2 font-[var(--font-display)] text-base font-bold text-[var(--text-primary)]">
+              {item.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              {item.detail}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- 2. 4-Paper Evolution -->
+    <section id="evolution" class="mt-14 scroll-mt-24 border-t border-[var(--border)] pt-10">
+      <h2 class="font-[var(--font-display)] text-2xl font-bold text-[var(--text-primary)]">
+        How Fairclough’s Framework Evolved Across Four Core Papers
+      </h2>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+        Many introductory guides freeze Fairclough in 1992. Across four foundational papers, his terminology, grouping units, and types of critique sharpened dramatically:
+      </p>
+
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        {evolutionStages.map((stage, idx) => (
+          <article class="cda-card p-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded-md bg-[var(--accent-soft)] px-2.5 py-0.5 font-[var(--font-mono)] text-xs font-semibold tabular-nums text-[var(--accent)]">
+                Phase {idx + 1}
+              </span>
+              <span class="font-[var(--font-mono)] text-xs text-[var(--text-secondary)]">
+                {stage.dateNote}
+              </span>
+            </div>
+            <h3 class="mt-3 font-[var(--font-display)] text-base font-bold leading-snug text-[var(--text-primary)]">
+              {stage.paper}
+            </h3>
+            <dl class="mt-4 space-y-2.5 border-t border-[var(--border)] pt-3.5 text-xs">
+              <div>
+                <dt class="font-[var(--font-mono)] font-semibold text-[var(--text-primary)]">Umbrella term</dt>
+                <dd class="mt-0.5 leading-relaxed text-[var(--text-secondary)]">{stage.umbrella}</dd>
+              </div>
+              <div>
+                <dt class="font-[var(--font-mono)] font-semibold text-[var(--text-primary)]">Grouping unit</dt>
+                <dd class="mt-0.5 leading-relaxed text-[var(--text-secondary)]">{stage.unit}</dd>
+              </div>
+              <div>
+                <dt class="font-[var(--font-mono)] font-semibold text-[var(--text-primary)]">Analytical model</dt>
+                <dd class="mt-0.5 leading-relaxed text-[var(--text-secondary)]">{stage.model}</dd>
+              </div>
+              <div>
+                <dt class="font-[var(--font-mono)] font-semibold text-[var(--text-primary)]">Main critique</dt>
+                <dd class="mt-0.5 leading-relaxed text-[var(--text-secondary)]">{stage.critique}</dd>
+              </div>
+            </dl>
+          </article>
+        ))}
+      </div>
+
+      <!-- Apparent Convergence warning -->
+      <div class="cda-tldr mt-6 p-5 sm:p-6">
+        <p class="font-[var(--font-mono)] text-xs font-semibold text-[var(--tldr-text)]">
+          Citation Trap · Same Word, Shifted Meaning
+        </p>
+        <h3 class="mt-1.5 font-[var(--font-display)] text-lg font-bold text-[var(--text-primary)]">
+          Avoid mixing definitions across decades (Apparent Convergence)
+        </h3>
+        <dl class="mt-4 grid gap-4 md:grid-cols-3">
+          {shiftedTerms.map((item) => (
+            <div class="rounded-xl border border-[var(--tldr-border)] bg-[var(--surface)] p-4 text-xs">
+              <dt class="font-[var(--font-mono)] font-bold text-[var(--text-primary)]">{item.term}</dt>
+              <dd class="mt-1.5 leading-relaxed text-[var(--text-secondary)]">{item.shift}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="mt-4 text-xs leading-relaxed text-[var(--text-secondary)]">
+          <strong class="text-[var(--text-primary)]">What stayed constant:</strong> connecting close text analysis to social power and history, viewing dominance as unstable and open to contest, and grounding language analysis in multifunctional grammar.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. Dialectical-Relational Upgrade -->
+    <section id="dialectical" class="mt-14 scroll-mt-24 border-t border-[var(--border)] pt-10">
+      <h2 class="font-[var(--font-display)] text-2xl font-bold text-[var(--text-primary)]">
+        The Dialectical-Relational Upgrade
+      </h2>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+        To examine macro shifts such as globalisation and the “knowledge-based economy,” Fairclough situates <a href={getCollectionPath('glossary', 'semiosis', lang)} class="font-semibold text-[var(--accent)] hover:underline">semiosis</a> inside stable <strong>social practices</strong> composed of six interconnected elements—each distinct, yet internalising the others:
+      </p>
+
+      <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {socialElements.map((el, i) => (
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm font-medium text-[var(--text-primary)]">
+            <span class="mr-2 font-[var(--font-mono)] text-xs font-semibold tabular-nums text-[var(--accent)]">
+              0{i + 1}
+            </span>
+            {el}
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-6 grid gap-5 lg:grid-cols-2">
+        <div class="cda-card p-6">
+          <p class="font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
+            From Imaginaries to Reality
+          </p>
+          <h3 class="mt-1.5 font-[var(--font-display)] text-lg font-bold text-[var(--text-primary)]">
+            How future visions are operationalised
+          </h3>
+          <p class="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+            Discourses paint <em>imaginaries</em>—pictures of how institutions could or should work (for instance, “the information society”). For an imaginary to stick, it must be operationalised three ways:
+          </p>
+          <dl class="mt-4 space-y-3 text-xs">
+            {operationalisationSteps.map((step) => (
+              <div class="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-3">
+                <dt class="font-[var(--font-mono)] font-semibold text-[var(--text-primary)]">{step.label}</dt>
+                <dd class="mt-1 leading-relaxed text-[var(--text-secondary)]">{step.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div class="cda-card flex flex-col justify-between p-6">
+          <div>
+            <p class="font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
+              Three Types of Critique
+            </p>
+            <h3 class="mt-1.5 font-[var(--font-display)] text-lg font-bold text-[var(--text-primary)]">
+              Match your critique to your research stakes
+            </h3>
+            <dl class="mt-4 space-y-3 text-xs">
+              {critiqueTypes.map((crit) => (
+                <div class="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-3">
+                  <dt class="font-[var(--font-mono)] font-semibold text-[var(--text-primary)]">{crit.name}</dt>
+                  <dd class="mt-1 leading-relaxed text-[var(--text-secondary)]">{crit.focus}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <p class="mt-4 border-t border-[var(--border)] pt-3 text-xs leading-relaxed text-[var(--text-secondary)]">
+            Studying how an umbrella policy travels across borders? Pair this lens with{' '}
+            <a href={getCollectionPath('glossary', 'recontextualisation', lang)} class="font-semibold text-[var(--accent)] hover:underline">recontextualisation</a>
+            {' '}(such as the 2000 EU Lisbon Declaration vs. Romania’s 2002 national strategy).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Common Misreadings -->
+    <section id="misreadings" class="mt-14 scroll-mt-24 border-t border-[var(--border)] pt-10">
+      <h2 class="font-[var(--font-display)] text-2xl font-bold text-[var(--text-primary)]">
+        4 Common Misreadings of Fairclough’s CDA
+      </h2>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+        Defense committees and peer reviewers frequently test whether you misunderstand CDA’s boundaries. Keep these distinctions crisp:
+      </p>
+
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        {misreadings.map((item) => (
+          <div class="cda-card p-5">
+            <h3 class="font-[var(--font-display)] text-base font-bold text-[var(--text-primary)]">
+              {item.myth}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              {item.reality}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 5. Admitted Limitations -->
+    <section id="limitations" class="mt-14 scroll-mt-24 border-t border-[var(--border)] pt-10">
+      <h2 class="font-[var(--font-display)] text-2xl font-bold text-[var(--text-primary)]">
+        6 Methodological Guardrails &amp; Admitted Limitations
+      </h2>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+        Naming limitations directly strengthens academic credibility. Every point below reflects cautions Fairclough himself raises across the four source papers:
+      </p>
+
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        {limitations.map((lim) => (
+          <div class="cda-card p-5">
+            <h3 class="font-[var(--font-display)] text-sm font-bold text-[var(--text-primary)]">
+              {lim.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              {lim.detail}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Citation & Source Transparency Accordion -->
+    <AcademicDeepDive
+      lang={lang}
+      id="source-boundaries"
+      title="Bibliographic Note & Primary Source Verification"
+    >
+      <p>
+        This guide synthesizes four foundational Norman Fairclough papers as a plain-language study companion. For formal academic citations, confirm exact journal volume numbers, publishers, publication years, and page numbers against library copies—especially for:
+      </p>
+      <ul>
+        <li><em>Critical and Descriptive Goals in Discourse Analysis</em> (early paper; internal citations run through 1983).</li>
+        <li><em>Discourse and text: linguistic and intertextual analysis within discourse analysis</em> (1992, <em>Discourse &amp; Society</em>).</li>
+        <li><em>Critical discourse analysis and the marketization of public discourse: the universities</em> (cited as 1993 in Fairclough’s later chapter).</li>
+        <li><em>Critical discourse analysis</em> (later dialectical-relational chapter/paper citing 2003–2004 work—not to be confused with the 1995 book collection of the same title).</li>
+      </ul>
+      <p>
+        Pair these papers with our book guides for{' '}
+        <a href={getCollectionPath('books', 'discourse-and-social-change', lang)} class="font-semibold text-[var(--accent)] hover:underline">
+          Discourse and Social Change (1992)
+        </a>{' '}
+        and{' '}
+        <a href={getCollectionPath('books', 'analysing-discourse', lang)} class="font-semibold text-[var(--accent)] hover:underline">
+          Analysing Discourse (2003)
+        </a>, or review our{' '}
+        <a href={getStaticPath('about', lang)} class="font-semibold text-[var(--accent)] hover:underline">
+          Editorial Transparency Policy
+        </a>.
+      </p>
+    </AcademicDeepDive>
+
+    <!-- FAQs -->
+    <section class="mt-14 border-t border-[var(--border)] pt-10">
+      <h2 class="font-[var(--font-display)] text-2xl font-bold text-[var(--text-primary)]">
+        Researcher FAQs
+      </h2>
+      <div class="mt-5 grid gap-4 md:grid-cols-2">
+        {faqs.map((faq) => (
+          <div class="cda-card p-5">
+            <h3 class="font-[var(--font-display)] text-base font-bold text-[var(--text-primary)]">
+              {faq.question}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              {faq.answer}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Next Step CTA -->
+    <section class="cda-card mt-12 p-6 sm:p-8">
+      <p class="font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
+        Back to Practice
+      </p>
+      <h2 class="mt-2 font-[var(--font-display)] text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
+        Put theory into practice with the interactive tools
+      </h2>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+        Return to the interactive 3D Model and starter worksheet, or keep the 16-term glossary open while coding your corpus.
+      </p>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a
+          href={getStaticPath('framework', lang)}
+          class="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--accent-solid)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-on-solid)] hover:bg-[var(--accent-solid-hover)]"
+        >
+          Open Interactive 3D Model
+        </a>
+        <a
+          href={getStaticPath('glossary', lang)}
+          class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[var(--border-control)] bg-[var(--bg)] px-5 py-2.5 text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+        >
+          Browse 16-Term Glossary
+        </a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

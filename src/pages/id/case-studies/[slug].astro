@@ -42,9 +42,9 @@ const seoTitle = getDetailSeoTitle(
 const pubIso = entry.data.pubDate.toISOString().split('T')[0];
 const modIso = (entry.data.updatedDate ?? entry.data.pubDate).toISOString().split('T')[0];
 
-const otherStudies = allStudies.filter(
-  (s) => s.data.lang === lang && s.data.slugId !== entry.data.slugId
-);
+const otherStudies = allStudies
+  .filter((s) => s.data.lang === lang && s.data.slugId !== entry.data.slugId)
+  .slice(0, 2);
 
 const jsonLd = [
   {

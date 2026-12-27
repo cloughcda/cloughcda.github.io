@@ -42,9 +42,9 @@ const seoTitle = getDetailSeoTitle(
 const pubIso = entry.data.pubDate.toISOString().split('T')[0];
 const modIso = (entry.data.updatedDate ?? entry.data.pubDate).toISOString().split('T')[0];
 
-const otherStudies = allStudies.filter(
-  (s) => s.data.lang === lang && s.data.slugId !== entry.data.slugId
-);
+const otherStudies = allStudies
+  .filter((s) => s.data.lang === lang && s.data.slugId !== entry.data.slugId)
+  .slice(0, 2);
 
 const jsonLd = [
   {
@@ -264,7 +264,7 @@ const jsonLd = [
               class="cda-card block p-5 transition-colors hover:border-[var(--accent)]"
             >
               <span class="font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
-                {study.data.category}
+                {ui.categories[study.data.category]}
               </span>
               <h3 class="mt-1 font-[var(--font-display)] text-base font-bold text-[var(--text-primary)]">
                 {study.data.title}

@@ -122,7 +122,13 @@ const bookSchema = {
         instanceId={`cite-${entry.data.slugId}`}
       />
       <p class="mt-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-xs leading-relaxed text-[var(--text-secondary)]">
-        {ui.booksUi.studyCompanionNote}
+        {ui.booksUi.studyCompanionNote}{' '}
+        <a
+          href={getStaticPath('method', lang)}
+          class="font-semibold text-[var(--accent)] hover:underline"
+        >
+          Compare Fairclough’s evolving framework &amp; research method
+        </a>.
       </p>
     </div>
 

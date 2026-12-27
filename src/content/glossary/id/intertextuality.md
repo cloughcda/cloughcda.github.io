@@ -3,14 +3,16 @@ term: "Intertekstualitas"
 lang: id
 translationKey: intertextuality
 slugId: intertextuality
+group: text-and-discourse
+featured: true
 description: "Pelajari bagaimana intertekstualitas membedah kutipan narasumber, rilis pers daur ulang, dan pembingkaian berita dalam AWK Norman Fairclough."
 oneLiner: "Cara setiap teks meminjam, mengutip, menggemakan, atau memadukan potongan kata dan konvensi dari teks-teks sebelumnya."
 everydayExample: "Berita daring yang menyalin bulat-bulat rilis resmi instansi sambil memarafrasakan keterangan saksi mata dengan kata kerja skeptis 'mengklaim'."
 academicNote: "Diadaptasi Fairclough (1992) dari dialogisme Mikhail Bakhtin dan Julia Kristeva, dibagi menjadi intertekstualitas manifes (kutipan eksplisit) dan interdiskursivitas (perpaduan genre)."
 relatedTerms:
-  - three-dimensional-model
-  - critical-discourse-analysis
-  - technologisation-of-discourse
+  - genre
+  - order-of-discourse
+  - recontextualisation
 ---
 
 ## Tidak Ada Teks yang Lahir dari Kertas Kosong

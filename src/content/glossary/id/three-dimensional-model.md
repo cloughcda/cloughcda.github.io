@@ -3,14 +3,15 @@ term: "Model Tiga Dimensi"
 lang: id
 translationKey: three-dimensional-model
 slugId: three-dimensional-model
+group: core-framework
 description: "Pelajari Model Tiga Dimensi Norman Fairclough—Teks, Praktik Diskursif, dan Praktik Sosial—lengkap dengan contoh analisis praktis sehari-hari."
 oneLiner: "Kerangka berlapis Fairclough yang membedah setiap peristiwa komunikasi sekaligus sebagai Teks, Praktik Diskursif, dan Praktik Sosial."
 everydayExample: "Membedah klarifikasi PR viral dari kalimat pasifnya (Teks), pola penyusunan tim humas-hukum (Diskursif), hingga ketimpangan kuasa konsumen (Sosial)."
 academicNote: "Dirumuskan dalam Discourse and Social Change (1992), model ini memadukan Linguistik Sistemik Fungsional M.A.K. Halliday (mikro) dengan teori wacana Foucault dan hegemoni Gramsci (makro)."
 relatedTerms:
-  - critical-discourse-analysis
+  - order-of-discourse
   - intertextuality
-  - hegemony
+  - semiosis
 ---
 
 ## Tiga Kotak Konsentris dalam Satu Analisis

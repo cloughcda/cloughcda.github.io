@@ -76,6 +76,13 @@ const glossary = defineCollection({
     lang: z.enum(['en', 'id']),
     translationKey: z.string(),
     slugId: z.string(),
+    group: z.enum([
+      'core-framework',
+      'text-and-discourse',
+      'power-and-society',
+      'research-and-change',
+    ]),
+    featured: z.boolean().default(false),
     description: z.string().max(160),
     oneLiner: z.string(),
     everydayExample: z.string(),

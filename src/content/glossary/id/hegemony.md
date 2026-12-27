@@ -3,14 +3,16 @@ term: "Hegemoni"
 lang: id
 translationKey: hegemony
 slugId: hegemony
+group: power-and-society
+featured: true
 description: "Pahami cara Norman Fairclough mengadaptasi konsep hegemoni Antonio Gramsci dalam AWK untuk membongkar persetujuan publik dan ketimpangan kuasa."
 oneLiner: "Kepemimpinan yang dipertahankan terutama dengan meraih persetujuan publik dan membentuk 'akal sehat', bukan semata paksaan fisik."
 everydayExample: "Menyebut lembur tanpa bayaran sebagai 'budaya kerja keras' atau 'dedikasi keluarga' sehingga pekerja sukarela memaksa diri tanpa ancaman langsung."
 academicNote: "Diambil dari pemikir Italia Antonio Gramsci dan diintegrasikan Fairclough dalam Discourse and Social Change (1992), hegemoni memosisikan wacana sebagai arena negosiasi ideologi yang terus bergerak."
 relatedTerms:
-  - critical-discourse-analysis
-  - three-dimensional-model
-  - synthetic-personalisation
+  - ideology
+  - naturalisation
+  - opacity
 ---
 
 ## Kekuasaan Lewat Persetujuan, Bukan Sekadar Paksaan

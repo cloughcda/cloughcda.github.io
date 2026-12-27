@@ -3,14 +3,16 @@ term: "Analisis Wacana Kritis (AWK / CDA)"
 lang: id
 translationKey: critical-discourse-analysis
 slugId: critical-discourse-analysis
+group: core-framework
+featured: true
 description: "Pahami arti Analisis Wacana Kritis (AWK/CDA) dengan bahasa sederhana, lihat contoh nyata media harian, dan kenali metode inti Norman Fairclough."
 oneLiner: "Metode riset yang mengungkap bagaimana bahasa sehari-hari membangun, menyembunyikan, atau menggugat relasi kuasa dan ketimpangan sosial."
 everydayExample: "Mencermati berita yang menjuluki buruh mogok sebagai 'massa perusuh' sambil menyebut manajemen pemecat pegawai sedang 'mengefisienkan operasional'."
 academicNote: "Dipelopori akhir 1980-an oleh Norman Fairclough bersama Ruth Wodak dan Teun van Dijk, AWK memandang wacana sebagai praktik sosial dialektis yang dibentuk sekaligus membentuk struktur masyarakat."
 relatedTerms:
   - three-dimensional-model
-  - hegemony
-  - intertextuality
+  - ideology
+  - naturalisation
 ---
 
 ## Penjelasan Sederhana

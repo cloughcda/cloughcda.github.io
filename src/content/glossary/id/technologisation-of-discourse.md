@@ -3,14 +3,15 @@ term: "Teknologisasi Wacana"
 lang: id
 translationKey: technologisation-of-discourse
 slugId: technologisation-of-discourse
+group: research-and-change
 description: "Jelajahi konsep teknologisasi wacana Fairclough: bagaimana skrip layanan pelanggan, templat HRD, dan pelatihan komunikasi membakukan bahasa."
 oneLiner: "Rekayasa, pembakuan, dan penyeragaman bahasa lembaga secara terencana oleh para pakar untuk mengendalikan perilaku dan citra institusi."
 everydayExample: "Petugas layanan pelanggan wajib membacakan 'skrip empati' kata demi kata sementara supervisor menilai intonasinya memakai rubrik kepatuhan."
-academicNote: "Diperkenalkan dalam Discourse and Social Change (1992) dan diperluas di Critical Discourse Analysis (1995), Fairclough mengaitkannya dengan konsep bio-power Foucault dan manajerialisme modern."
+academicNote: "Diperkenalkan dalam Discourse and Social Change (1992) dan diperluas di buku Critical Discourse Analysis (1995), Fairclough mengaitkannya dengan konsep bio-power Foucault dan manajerialisme modern."
 relatedTerms:
+  - marketisation
+  - conversationalisation
   - synthetic-personalisation
-  - intertextuality
-  - critical-discourse-analysis
 ---
 
 ## Ketika "Komunikasi Efektif" Menjadi Lini Perakitan

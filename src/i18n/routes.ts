@@ -18,6 +18,7 @@ export type StaticRouteKey =
   | 'home'
   | 'start-here'
   | 'framework'
+  | 'method'
   | 'fairclough'
   | 'books'
   | 'case-studies'
@@ -30,6 +31,7 @@ export const STATIC_ROUTES: Record<StaticRouteKey, Record<Lang, string>> = {
   home: { en: '/', id: '/id/' },
   'start-here': { en: '/start-here/', id: '/id/start-here/' },
   framework: { en: '/framework/', id: '/id/framework/' },
+  method: { en: '/framework/method/', id: '/id/framework/method/' },
   fairclough: { en: '/fairclough/', id: '/id/fairclough/' },
   books: { en: '/books/', id: '/id/books/' },
   'case-studies': { en: '/case-studies/', id: '/id/case-studies/' },
@@ -153,6 +155,46 @@ const DETAIL_SEO_TITLES: Record<CollectionRouteKey, Record<string, Record<Lang, 
     'technologisation-of-discourse': {
       en: 'Technologisation of Discourse CDA Definition | CloughCDA',
       id: 'Teknologisasi Wacana: Istilah AWK Fairclough | CloughCDA',
+    },
+    'order-of-discourse': {
+      en: 'Order of Discourse in Fairclough’s CDA | CloughCDA',
+      id: 'Tatanan Wacana (Order of Discourse) AWK | CloughCDA',
+    },
+    semiosis: {
+      en: 'Semiosis in Fairclough’s CDA Explained | CloughCDA',
+      id: 'Semiosis dalam AWK Norman Fairclough | CloughCDA',
+    },
+    genre: {
+      en: 'Genre in Critical Discourse Analysis Guide | CloughCDA',
+      id: 'Genre dalam Analisis Wacana Kritis (AWK) | CloughCDA',
+    },
+    style: {
+      en: 'Style in Fairclough’s CDA: Ways of Being | CloughCDA',
+      id: 'Gaya (Style) dalam AWK Norman Fairclough | CloughCDA',
+    },
+    ideology: {
+      en: 'Ideology in Critical Discourse Analysis | CloughCDA',
+      id: 'Ideologi dalam Analisis Wacana Kritis AWK | CloughCDA',
+    },
+    naturalisation: {
+      en: 'Naturalisation & Common Sense in CDA Guide | CloughCDA',
+      id: 'Naturalisasi & Akal Sehat dalam AWK | CloughCDA',
+    },
+    opacity: {
+      en: 'Opacity in Fairclough’s CDA Explained | CloughCDA',
+      id: 'Opasitas dalam Analisis Wacana Kritis AWK | CloughCDA',
+    },
+    marketisation: {
+      en: 'Marketisation of Public Discourse in CDA | CloughCDA',
+      id: 'Marketisasi Wacana Publik dalam AWK | CloughCDA',
+    },
+    conversationalisation: {
+      en: 'Conversationalisation in Fairclough’s CDA | CloughCDA',
+      id: 'Konversasionalisasi dalam AWK Fairclough | CloughCDA',
+    },
+    recontextualisation: {
+      en: 'Recontextualisation in Fairclough’s CDA | CloughCDA',
+      id: 'Rekontekstualisasi dalam AWK Fairclough | CloughCDA',
     },
   },
 };

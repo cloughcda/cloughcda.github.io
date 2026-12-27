@@ -3,14 +3,15 @@ term: "Technologisation of Discourse"
 lang: en
 translationKey: technologisation-of-discourse
 slugId: technologisation-of-discourse
+group: research-and-change
 description: "Explore Fairclough’s technologisation of discourse: how scripted customer service, HR templates, and communication training standardize speech."
 oneLiner: "The deliberate top-down engineering, scripting, and standardization of institutional language by experts to control behavior and brand image."
 everydayExample: "Call-center workers required to follow word-for-word 'empathy scripts' while managers score their tone on a compliance rubric."
-academicNote: "Introduced in Discourse and Social Change (1992) and expanded in Critical Discourse Analysis (1995), Fairclough links this trend to Foucault’s concept of bio-power and modern managerialism."
+academicNote: "Introduced in Discourse and Social Change (1992) and expanded in the book Critical Discourse Analysis (1995), Fairclough links this trend to Foucault’s concept of bio-power and modern managerialism."
 relatedTerms:
+  - marketisation
+  - conversationalisation
   - synthetic-personalisation
-  - intertextuality
-  - critical-discourse-analysis
 ---
 
 ## When "Good Communication" Becomes an Assembly Line

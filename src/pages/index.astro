@@ -36,9 +36,20 @@ const allCaseStudies = (
   return b.data.pubDate.getTime() - a.data.pubDate.getTime();
 });
 const latestCaseStudy = allCaseStudies[0];
+const featuredGlossaryOrder = [
+  'critical-discourse-analysis',
+  'hegemony',
+  'intertextuality',
+];
 const glossaryPreview = (
-  await getCollection('glossary', ({ data }) => data.lang === lang)
-).slice(0, 3);
+  await getCollection('glossary', ({ data }) => data.lang === lang && data.featured)
+)
+  .sort(
+    (a, b) =>
+      featuredGlossaryOrder.indexOf(a.data.slugId) -
+      featuredGlossaryOrder.indexOf(b.data.slugId)
+  )
+  .slice(0, 3);
 
 const websiteSchema = {
   '@context': 'https://schema.org',
@@ -115,12 +126,20 @@ const websiteSchema = {
               Every message operates across three nested dimensions at once—from exact wording to social power.
             </p>
           </div>
-          <a
-            href={getStaticPath('framework', lang)}
-            class="text-sm font-semibold text-[var(--accent)] hover:underline"
-          >
-            Full framework &amp; checklist
-          </a>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <a
+              href={getStaticPath('framework', lang)}
+              class="text-sm font-semibold text-[var(--accent)] hover:underline"
+            >
+              Full framework &amp; checklist
+            </a>
+            <a
+              href={getStaticPath('method', lang)}
+              class="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] hover:underline"
+            >
+              Research method
+            </a>
+          </div>
         </div>
         <ThreeDModelInteractive lang={lang} compact={true} instanceId="home-3d" />
       </div>

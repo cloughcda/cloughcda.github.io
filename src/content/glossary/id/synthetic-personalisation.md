@@ -3,14 +3,15 @@ term: "Personalisasi Sintetik"
 lang: id
 translationKey: synthetic-personalisation
 slugId: synthetic-personalisation
+group: text-and-discourse
 description: "Kenali konsep personalisasi sintetik dari Fairclough: mengapa bank, aplikasi, dan merek raksasa menyapa jutaan audiens seperti sahabat dekat."
 oneLiner: "Simulasi keakraban personal satu-lawan-satu yang diproduksi massal oleh lembaga besar saat menyapa jutaan orang asing."
 everydayExample: "Notifikasi otomatis aplikasi kepada lima juta pengguna berbunyi: 'Hai sobat! Kami kangen nih, yuk cek promo khusus buat kamu!'"
 academicNote: "Diperkenalkan dalam Language and Power (1989), synthetic personalisation mencerminkan tren konversasionalisasi wacana publik dan komersial di era modern akhir."
 relatedTerms:
-  - technologisation-of-discourse
-  - critical-discourse-analysis
-  - hegemony
+  - conversationalisation
+  - style
+  - marketisation
 ---
 
 ## Mengapa Korporasi Berbicara Seperti Sahabat Dekat?
