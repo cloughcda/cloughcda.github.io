@@ -10,25 +10,19 @@ const { lang } = Astro.props;
 const ui = UI[lang];
 ---
 
-<div
+<dialog
   id="cda-search-modal"
   data-pagefind-ignore
   data-lang={lang}
   data-placeholder={ui.searchPlaceholder}
+  data-input-label={ui.searchTitle}
   data-dev-notice={ui.searchDevNotice}
-  role="dialog"
-  aria-modal="true"
+  data-suggestions-heading={ui.searchSuggestionsHeading}
+  data-zero-hint={ui.searchZeroHint}
   aria-labelledby="cda-search-title"
-  hidden
-  class="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/60 p-4 pt-16 backdrop-blur-xs sm:pt-24"
+  class="mx-auto mt-12 mb-auto w-[calc(100%-2rem)] max-w-2xl overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-0 text-[var(--text-primary)] shadow-2xl sm:mt-20"
 >
-  <div
-    data-search-backdrop
-    class="fixed inset-0"
-    aria-hidden="true"
-  ></div>
-
-  <div class="relative z-10 w-full max-w-2xl overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-xl">
+  <div class="flex max-h-[82dvh] flex-col">
     <div class="flex items-center justify-between border-b border-[var(--border)] px-5 py-3.5">
       <div class="flex items-center gap-2">
         <svg
@@ -55,24 +49,56 @@ const ui = UI[lang];
         type="button"
         data-search-close
         aria-label={ui.searchClose}
-        class="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--bg)] px-2 py-1 font-[var(--font-mono)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+        class="inline-flex min-h-[36px] min-w-[44px] items-center justify-center gap-1 rounded-md border border-[var(--border-control)] bg-[var(--bg)] px-2.5 py-1 font-[var(--font-mono)] text-xs text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)] cursor-pointer"
       >
         Esc
       </button>
     </div>
 
-    <div class="max-h-[70vh] overflow-y-auto p-5">
+    <div class="max-h-[70dvh] overflow-y-auto overscroll-contain p-5">
       <div id="cda-pagefind-root"></div>
+
+      <div
+        id="cda-search-suggestions"
+        class="mt-4 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3.5"
+      >
+        <p
+          data-search-suggestions-label
+          class="font-[var(--font-mono)] text-xs font-semibold text-[var(--text-secondary)]"
+        >
+          {ui.searchSuggestionsHeading}
+        </p>
+        <div class="mt-2.5 flex flex-wrap gap-2">
+          {ui.searchSuggestions.map((term) => (
+            <button
+              type="button"
+              data-search-suggestion={term}
+              class="inline-flex min-h-[36px] items-center rounded-lg border border-[var(--border-control)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
+            >
+              {term}
+            </button>
+          ))}
+        </div>
+      </div>
+
       <div
         id="cda-search-dev-note"
         hidden
-        class="rounded-xl border border-[var(--tldr-border)] bg-[var(--tldr-bg)] p-4 text-sm text-[var(--text-primary)]"
+        class="mt-4 rounded-xl border border-[var(--tldr-border)] bg-[var(--tldr-bg)] p-4 text-sm text-[var(--text-primary)]"
       >
         {ui.searchDevNotice}
       </div>
+
+      <div
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        class="sr-only"
+        data-search-status
+      ></div>
     </div>
   </div>
-</div>
+</dialog>
 
 <script>
   declare global {
@@ -83,17 +109,68 @@ const ui = UI[lang];
 
   function initSearchModal() {
     const modal = document.getElementById('cda-search-modal');
-    if (!modal || modal.dataset.bound === 'true') return;
+    if (!(modal instanceof HTMLDialogElement) || modal.dataset.bound === 'true') return;
     modal.dataset.bound = 'true';
 
     const rootEl = document.getElementById('cda-pagefind-root');
     const devNote = document.getElementById('cda-search-dev-note');
-    const backdrop = modal.querySelector('[data-search-backdrop]');
-    const closeBtn = modal.querySelector('[data-search-close]');
+    const suggestionsBox = document.getElementById('cda-search-suggestions');
+    const suggestionsLabel = modal.querySelector<HTMLElement>('[data-search-suggestions-label]');
+    const statusEl = modal.querySelector<HTMLElement>('[data-search-status]');
+    const closeBtn = modal.querySelector<HTMLButtonElement>('[data-search-close]');
     const placeholder = modal.dataset.placeholder ?? 'Search...';
+    const inputLabel = modal.dataset.inputLabel ?? 'Search CloughCDA';
+    const defaultSuggestionsHeading = modal.dataset.suggestionsHeading ?? 'Popular topics';
+    const zeroHint = modal.dataset.zeroHint ?? 'Try one of these topics instead:';
+
     let initialized = false;
     let loading = false;
     let lastFocused: HTMLElement | null = null;
+    let lastAnnounced = '';
+
+    const enhancePagefindDom = () => {
+      if (!rootEl) return;
+      const input = rootEl.querySelector<HTMLInputElement>('.pagefind-ui__search-input');
+      if (input) {
+        if (!input.id) input.id = 'cda-search-input';
+        if (!input.getAttribute('aria-label')) {
+          input.setAttribute('aria-label', inputLabel);
+        }
+        input.setAttribute('enterkeyhint', 'search');
+        input.setAttribute('autocomplete', 'off');
+      }
+
+      const messageEl = rootEl.querySelector<HTMLElement>('.pagefind-ui__message');
+      const messageText = messageEl?.textContent?.trim() ?? '';
+      if (statusEl && messageText && messageText !== lastAnnounced) {
+        lastAnnounced = messageText;
+        statusEl.textContent = messageText;
+      }
+
+      const query = input?.value.trim() ?? '';
+      const resultCount = rootEl.querySelectorAll('.pagefind-ui__result').length;
+      const isZeroResults = query.length > 0 && resultCount === 0 && messageText.length > 0;
+
+      if (suggestionsBox && suggestionsLabel) {
+        if (query.length === 0) {
+          suggestionsBox.hidden = false;
+          suggestionsLabel.textContent = defaultSuggestionsHeading;
+        } else if (isZeroResults) {
+          suggestionsBox.hidden = false;
+          suggestionsLabel.textContent = zeroHint;
+        } else {
+          suggestionsBox.hidden = true;
+        }
+      }
+    };
+
+    const observer = new MutationObserver(() => {
+      enhancePagefindDom();
+    });
+
+    if (rootEl) {
+      observer.observe(rootEl, { childList: true, subtree: true, characterData: true });
+    }
 
     const loadPagefind = async () => {
       if (initialized || loading) return;
@@ -131,50 +208,86 @@ const ui = UI[lang];
           });
           initialized = true;
           if (devNote) devNote.hidden = true;
+          enhancePagefindDom();
+          const input = rootEl.querySelector<HTMLInputElement>('.pagefind-ui__search-input');
+          input?.addEventListener('input', () => {
+            window.setTimeout(enhancePagefindDom, 80);
+          });
         }
       } catch {
         if (devNote) devNote.hidden = false;
       } finally {
         loading = false;
+        enhancePagefindDom();
         const input = modal.querySelector<HTMLInputElement>('.pagefind-ui__search-input');
         input?.focus();
       }
     };
 
     const openModal = () => {
+      if (modal.open) return;
       lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      modal.hidden = false;
+      modal.showModal();
       document.body.style.overflow = 'hidden';
       void loadPagefind();
       window.setTimeout(() => {
+        enhancePagefindDom();
         const input = modal.querySelector<HTMLInputElement>('.pagefind-ui__search-input');
         input?.focus();
       }, 60);
     };
 
     const closeModal = () => {
-      modal.hidden = true;
+      if (modal.open) {
+        modal.close();
+      }
+    };
+
+    modal.addEventListener('close', () => {
       document.body.style.overflow = '';
       lastFocused?.focus();
-    };
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target !== modal) return;
+      const rect = modal.getBoundingClientRect();
+      const clickedOutside =
+        e.clientX < rect.left ||
+        e.clientX > rect.right ||
+        e.clientY < rect.top ||
+        e.clientY > rect.bottom;
+      if (clickedOutside) {
+        closeModal();
+      }
+    });
 
     document.querySelectorAll<HTMLElement>('[data-search-open]').forEach((btn) => {
       btn.addEventListener('click', openModal);
     });
 
-    backdrop?.addEventListener('click', closeModal);
     closeBtn?.addEventListener('click', closeModal);
+
+    modal.querySelectorAll<HTMLButtonElement>('[data-search-suggestion]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const term = chip.dataset.searchSuggestion ?? '';
+        const input = modal.querySelector<HTMLInputElement>('.pagefind-ui__search-input');
+        if (input && term) {
+          input.value = term;
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          input.focus();
+          window.setTimeout(enhancePagefindDom, 120);
+        }
+      });
+    });
 
     document.addEventListener('keydown', (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        if (modal.hidden) {
+        if (!modal.open) {
           openModal();
         } else {
           closeModal();
         }
-      } else if (e.key === 'Escape' && !modal.hidden) {
-        closeModal();
       }
     });
   }
