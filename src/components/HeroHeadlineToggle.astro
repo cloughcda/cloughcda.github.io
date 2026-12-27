@@ -1,0 +1,261 @@
+---
+import { getStaticPath, type Lang } from '../i18n/routes';
+
+export interface Props {
+  lang: Lang;
+  instanceId?: string;
+}
+
+const { lang, instanceId = 'hero-demo' } = Astro.props;
+
+interface FrameVariant {
+  id: 'active' | 'passive';
+  tabLabel: string;
+  badge: string;
+  badgeTone: 'accent' | 'tldr';
+  headlinePrefix: string;
+  highlightOne: string;
+  headlineMid: string;
+  highlightTwo: string;
+  headlineSuffix: string;
+  layers: { label: string; detail: string }[];
+}
+
+const copy: Record<
+  Lang,
+  {
+    eyebrow: string;
+    tablistLabel: string;
+    ctaLabel: string;
+    variants: [FrameVariant, FrameVariant];
+  }
+> = {
+  en: {
+    eyebrow: 'Live 5-Second CDA Demo · Same Event, Two Frames',
+    tablistLabel: 'Compare active and passive news headline framing',
+    ctaLabel: 'See full 3-minute breakdown',
+    variants: [
+      {
+        id: 'active',
+        tabLabel: 'Active Voice',
+        badge: 'Names Responsibility',
+        badgeTone: 'accent',
+        headlinePrefix: '“',
+        highlightOne: 'Factory Operator',
+        headlineMid: ' ',
+        highlightTwo: 'Dumps',
+        headlineSuffix: ' Untreated Waste Into River”',
+        layers: [
+          { label: '1. Text', detail: 'Active subject + concrete verb spotlight human choice.' },
+          { label: '2. Discursive', detail: 'Investigative accountability framing.' },
+          { label: '3. Social', detail: 'Invites public scrutiny and regulatory enforcement.' },
+        ],
+      },
+      {
+        id: 'passive',
+        tabLabel: 'Passive + Noun',
+        badge: 'Hides Responsibility',
+        badgeTone: 'tldr',
+        headlinePrefix: '“Elevated Chemical Levels ',
+        highlightOne: 'Detected',
+        headlineMid: ' Following ',
+        highlightTwo: 'Runoff Event',
+        headlineSuffix: '”',
+        layers: [
+          { label: '1. Text', detail: 'Agentless passive + abstract noun erase the company.' },
+          { label: '2. Discursive', detail: 'Technical PR phrasing cools reader urgency.' },
+          { label: '3. Social', detail: 'Normalizes harm as distant, nobody’s-fault weather.' },
+        ],
+      },
+    ],
+  },
+  id: {
+    eyebrow: 'Demo AWK 5 Detik · Peristiwa Sama, Dua Bingkai',
+    tablistLabel: 'Bandingkan pembingkaian judul berita aktif dan pasif',
+    ctaLabel: 'Lihat bedah lengkap 3 menit',
+    variants: [
+      {
+        id: 'active',
+        tabLabel: 'Kalimat Aktif',
+        badge: 'Menunjuk Pelaku',
+        badgeTone: 'accent',
+        headlinePrefix: '“',
+        highlightOne: 'Pengelola Pabrik',
+        headlineMid: ' ',
+        highlightTwo: 'Buang',
+        headlineSuffix: ' Limbah Beracun ke Sungai”',
+        layers: [
+          { label: '1. Teks', detail: 'Subjek tegas + verba aktif menyorot keputusan manusia.' },
+          { label: '2. Diskursif', detail: 'Bingkai liputan akuntabilitas publik.' },
+          { label: '3. Sosial', detail: 'Mendorong pengawasan dan penegakan sanksi.' },
+        ],
+      },
+      {
+        id: 'passive',
+        tabLabel: 'Pasif + Nominalisasi',
+        badge: 'Menyamarkan Pelaku',
+        badgeTone: 'tldr',
+        headlinePrefix: '“Peningkatan Kadar Kimia ',
+        highlightOne: 'Terdeteksi',
+        headlineMid: ' Pasca',
+        highlightTwo: 'insiden Aliran',
+        headlineSuffix: '”',
+        layers: [
+          { label: '1. Teks', detail: 'Pasif tanpa pelaku + kata benda abstrak menghapus perusahaan.' },
+          { label: '2. Diskursif', detail: 'Nada rilis teknis meredam urgensi pembaca.' },
+          { label: '3. Sosial', detail: 'Membuat pencemaran terasa seperti kejadian alam tak bertuan.' },
+        ],
+      },
+    ],
+  },
+};
+
+const t = copy[lang];
+---
+
+<aside
+  data-hero-decoder={instanceId}
+  aria-label={t.eyebrow}
+  class="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4 sm:p-5"
+>
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <p class="font-[var(--font-mono)] text-[11px] font-semibold text-[var(--text-secondary)]">
+      {t.eyebrow}
+    </p>
+  </div>
+
+  <div
+    role="tablist"
+    aria-label={t.tablistLabel}
+    class="mt-3 grid grid-cols-2 gap-1.5 rounded-xl border border-[var(--border-control)] bg-[var(--surface)] p-1"
+  >
+    {t.variants.map((variant, idx) => (
+      <button
+        type="button"
+        role="tab"
+        id={`${instanceId}-tab-${variant.id}`}
+        aria-controls={`${instanceId}-panel-${variant.id}`}
+        aria-selected={idx === 0 ? 'true' : 'false'}
+        tabindex={idx === 0 ? 0 : -1}
+        data-decoder-tab={variant.id}
+        class:list={[
+          'min-h-[40px] rounded-lg px-3 py-2 text-xs font-semibold transition-colors cursor-pointer',
+          idx === 0
+            ? 'bg-[var(--accent-solid)] text-[var(--accent-on-solid)]'
+            : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]',
+        ]}
+      >
+        {variant.tabLabel}
+      </button>
+    ))}
+  </div>
+
+  <div class="mt-3.5">
+    {t.variants.map((variant, idx) => (
+      <div
+        role="tabpanel"
+        id={`${instanceId}-panel-${variant.id}`}
+        aria-labelledby={`${instanceId}-tab-${variant.id}`}
+        data-decoder-panel={variant.id}
+        hidden={idx !== 0}
+        class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4"
+      >
+        <span
+          class:list={[
+            'inline-flex items-center rounded-md px-2 py-0.5 font-[var(--font-mono)] text-[11px] font-semibold',
+            variant.badgeTone === 'accent'
+              ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+              : 'bg-[var(--tldr-badge-bg)] text-[var(--tldr-badge-text)]',
+          ]}
+        >
+          {variant.badge}
+        </span>
+
+        <p class="mt-3 font-[var(--font-display)] text-base font-bold leading-snug text-[var(--text-primary)] sm:text-[1.05rem]">
+          {variant.headlinePrefix}
+          <mark
+            class:list={[
+              'rounded px-1 py-0.5 font-bold',
+              variant.badgeTone === 'accent'
+                ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+                : 'bg-[var(--tldr-bg)] text-[var(--tldr-text)] underline decoration-[var(--tldr-border)] underline-offset-2',
+            ]}
+          >{variant.highlightOne}</mark>{variant.headlineMid}<mark
+            class:list={[
+              'rounded px-1 py-0.5 font-bold',
+              variant.badgeTone === 'accent'
+                ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+                : 'bg-[var(--tldr-bg)] text-[var(--tldr-text)] underline decoration-[var(--tldr-border)] underline-offset-2',
+            ]}
+          >{variant.highlightTwo}</mark>{variant.headlineSuffix}
+        </p>
+
+        <dl class="mt-3.5 space-y-1.5 border-t border-[var(--border)] pt-3 text-xs">
+          {variant.layers.map((layer) => (
+            <div class="flex items-baseline gap-2">
+              <dt class="shrink-0 font-[var(--font-mono)] font-semibold tabular-nums text-[var(--accent)]">
+                {layer.label}
+              </dt>
+              <dd class="text-[var(--text-secondary)]">{layer.detail}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    ))}
+  </div>
+
+  <div class="mt-3 flex justify-end">
+    <a
+      href={`${getStaticPath('start-here', lang)}#example`}
+      class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] hover:underline"
+    >
+      <span>{t.ctaLabel}</span>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M5 12h14"></path>
+        <path d="m12 5 7 7-7 7"></path>
+      </svg>
+    </a>
+  </div>
+</aside>
+
+<script>
+  function initHeroDecoders() {
+    document.querySelectorAll<HTMLElement>('[data-hero-decoder]').forEach((root) => {
+      if (root.dataset.bound === 'true') return;
+      root.dataset.bound = 'true';
+
+      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-decoder-tab]'));
+      const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-decoder-panel]'));
+
+      const activate = (id: string, focusTab = false) => {
+        tabs.forEach((tab) => {
+          const selected = tab.dataset.decoderTab === id;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          tab.classList.toggle('bg-[var(--accent-solid)]', selected);
+          tab.classList.toggle('text-[var(--accent-on-solid)]', selected);
+          tab.classList.toggle('text-[var(--text-secondary)]', !selected);
+          if (selected && focusTab) tab.focus();
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.decoderPanel !== id;
+        });
+      };
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => {
+          if (tab.dataset.decoderTab) activate(tab.dataset.decoderTab);
+        });
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const next = tabs[(idx + 1) % tabs.length];
+            if (next.dataset.decoderTab) activate(next.dataset.decoderTab, true);
+          }
+        });
+      });
+    });
+  }
+
+  initHeroDecoders();
+</script>

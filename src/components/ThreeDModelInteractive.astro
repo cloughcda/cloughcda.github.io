@@ -40,7 +40,7 @@ const content: Record<
   en: {
     tablistLabel: 'Fairclough Three-Dimensional CDA Model layers (1 to 3)',
     diagramAriaLabel: 'Nested concentric diagram of Fairclough Three-Dimensional CDA Model',
-    hint: 'Select Layer 1, 2, or 3 below (or click a nested box) to inspect each analytical dimension.',
+    hint: 'Select Layer 1, 2, or 3 below (arrow keys supported) to inspect each analytical dimension.',
     focusLabel: 'Core Focus',
     questionsLabel: '3 Questions to Ask',
     exampleLabel: 'Real-World Example',
@@ -103,7 +103,7 @@ const content: Record<
   id: {
     tablistLabel: 'Lapisan Model Tiga Dimensi AWK Norman Fairclough (1 sampai 3)',
     diagramAriaLabel: 'Diagram konsentris bersarang Model Tiga Dimensi AWK Norman Fairclough',
-    hint: 'Pilih Lapisan 1, 2, atau 3 di bawah (atau klik kotak konsentris) untuk memeriksa setiap dimensi analisis.',
+    hint: 'Pilih Lapisan 1, 2, atau 3 di bawah (mendukung tombol panah) untuk memeriksa setiap dimensi analisis.',
     focusLabel: 'Fokus Utama',
     questionsLabel: '3 Pertanyaan Kunci',
     exampleLabel: 'Contoh Nyata',
@@ -176,14 +176,13 @@ const t = content[lang];
   <div class:list={['grid gap-6', compact ? 'lg:grid-cols-12' : 'lg:grid-cols-12 items-start']}>
     <!-- Left column: Visual nested concentric SVG diagram + 1 -> 2 -> 3 ordered tabs -->
     <div class:list={[compact ? 'lg:col-span-6' : 'lg:col-span-5', 'space-y-4']}>
-      <!-- True Nested Concentric Boxes Diagram (interactive visual synced with 1 -> 2 -> 3 tabs) -->
+      <!-- Visual Concentric Boxes Diagram (hidden from AT; synced with accessible 1 -> 2 -> 3 tabs below) -->
       <div class="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4">
         <svg
           viewBox="0 0 420 236"
           width="420"
           height="236"
-          role="img"
-          aria-label={t.diagramAriaLabel}
+          aria-hidden="true"
           class="h-auto w-full select-none"
         >
           <!-- Layer 3: Outer Box (Social Practice) -->
@@ -278,13 +277,13 @@ const t = content[lang];
             aria-selected={idx === 0 ? 'true' : 'false'}
             tabindex={idx === 0 ? 0 : -1}
             data-cda-tab={layer.id}
-            class="cda-layer-btn group w-full rounded-xl border-2 border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-left transition-colors hover:border-[var(--accent)] aria-selected:border-[var(--accent)] aria-selected:bg-[var(--accent-soft)] cursor-pointer"
+            class="cda-layer-btn group w-full rounded-xl border-2 border-[var(--border-control)] bg-[var(--surface)] px-4 py-3 text-left transition-colors hover:border-[var(--accent)] aria-selected:border-[var(--accent)] aria-selected:bg-[var(--accent-soft)] cursor-pointer"
           >
             <div class="flex items-center justify-between gap-2">
-              <span class="font-[var(--font-mono)] text-[11px] font-medium text-[var(--text-secondary)] group-aria-selected:font-semibold group-aria-selected:text-[var(--accent)]">
+              <span class="font-[var(--font-mono)] text-[11px] font-medium tabular-nums text-[var(--text-secondary)] group-aria-selected:font-semibold group-aria-selected:text-[var(--accent)]">
                 {layer.number}
               </span>
-              <span class="rounded-md bg-[var(--bg)] px-2 py-0.5 font-[var(--font-mono)] text-[11px] text-[var(--text-secondary)] group-aria-selected:bg-[var(--accent)] group-aria-selected:font-semibold group-aria-selected:text-white">
+              <span class="rounded-md bg-[var(--bg)] px-2 py-0.5 font-[var(--font-mono)] text-[11px] text-[var(--text-secondary)] group-aria-selected:bg-[var(--accent-solid)] group-aria-selected:font-semibold group-aria-selected:text-[var(--accent-on-solid)]">
                 {layer.stage}
               </span>
             </div>
@@ -310,7 +309,7 @@ const t = content[lang];
         >
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
             <div>
-              <span class="font-[var(--font-mono)] text-xs font-medium text-[var(--accent)]">
+              <span class="font-[var(--font-mono)] text-xs font-medium tabular-nums text-[var(--accent)]">
                 {layer.number}
               </span>
               <p class="mt-0.5 font-[var(--font-display)] text-lg font-bold text-[var(--text-primary)]">
@@ -336,7 +335,7 @@ const t = content[lang];
               <ol class="mt-1.5 space-y-1.5 text-sm text-[var(--text-secondary)]">
                 {layer.questions.map((q, qIndex) => (
                   <li class="flex items-start gap-2">
-                    <span class="mt-0.5 font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
+                    <span class="mt-0.5 font-[var(--font-mono)] text-xs font-semibold tabular-nums text-[var(--accent)]">
                       {qIndex + 1}.
                     </span>
                     <span>{q}</span>
