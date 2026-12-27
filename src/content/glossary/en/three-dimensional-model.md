@@ -3,14 +3,15 @@ term: "Three-Dimensional Model"
 lang: en
 translationKey: three-dimensional-model
 slugId: three-dimensional-model
+group: core-framework
 description: "Understand Norman Fairclough’s Three-Dimensional Model—Text, Discursive Practice, and Social Practice—with a quick real-world analysis guide."
 oneLiner: "Fairclough’s nested framework analyzing every communicative event as Text, Discursive Practice, and Social Practice simultaneously."
 everydayExample: "Analyzing a viral corporate apology by checking its passive verbs (Text), PR/legal drafting routines (Discursive), and consumer power dynamics (Social)."
 academicNote: "Formalized in Discourse and Social Change (1992), the model integrates M.A.K. Halliday’s Systemic Functional Linguistics (micro) with Foucauldian discourse theory and Gramscian hegemony (macro)."
 relatedTerms:
-  - critical-discourse-analysis
+  - order-of-discourse
   - intertextuality
-  - hegemony
+  - semiosis
 ---
 
 ## Three Nested Boxes, One Unified Analysis

@@ -3,14 +3,16 @@ term: "Critical Discourse Analysis (CDA)"
 lang: en
 translationKey: critical-discourse-analysis
 slugId: critical-discourse-analysis
+group: core-framework
+featured: true
 description: "Learn what Critical Discourse Analysis (CDA) means in plain English, see an everyday media example, and connect Fairclough’s core methodology."
 oneLiner: "A research method that reveals how everyday language builds, hides, or challenges social power and inequality."
 everydayExample: "Noticing that a newspaper calls protesting workers 'disruptive mobs' while describing executives who cut jobs as 'streamlining operations'."
 academicNote: "Pioneered in the late 1980s by Norman Fairclough alongside Ruth Wodak and Teun van Dijk, CDA treats discourse as a dialectical social practice—both shaped by social structures and capable of reshaping them."
 relatedTerms:
   - three-dimensional-model
-  - hegemony
-  - intertextuality
+  - ideology
+  - naturalisation
 ---
 
 ## Plain-English Breakdown

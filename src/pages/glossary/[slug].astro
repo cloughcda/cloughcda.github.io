@@ -12,6 +12,8 @@ import {
   toAbsoluteUrl,
 } from '../../i18n/routes';
 
+import { UI } from '../../i18n/ui';
+
 export async function getStaticPaths() {
   const allTerms = await getCollection('glossary');
   const enTerms = allTerms.filter((entry) => entry.data.lang === 'en');
@@ -23,6 +25,7 @@ export async function getStaticPaths() {
 
 const { entry, allTerms } = Astro.props;
 const lang = 'en' as const;
+const ui = UI[lang];
 const { Content } = await render(entry);
 const { enPath, idPath } = getCollectionAlternatePaths(
   'glossary',
@@ -72,10 +75,15 @@ const termSchema = {
     />
 
     <header class="max-w-3xl">
-      <p class="font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
-        CDA Glossary Term
-      </p>
-      <h1 class="mt-2 font-[var(--font-display)] text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="rounded-md bg-[var(--accent-soft)] px-2.5 py-0.5 font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
+          {ui.glossaryGroups[entry.data.group]}
+        </span>
+        <span class="font-[var(--font-mono)] text-xs text-[var(--text-secondary)]">
+          CDA Glossary Term
+        </span>
+      </div>
+      <h1 class="mt-2.5 font-[var(--font-display)] text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
         {entry.data.term}
       </h1>
     </header>
@@ -121,6 +129,15 @@ const termSchema = {
       title={`Scholarly Context: ${entry.data.term}`}
     >
       <p>{entry.data.academicNote}</p>
+      <p>
+        See how this concept fits into Fairclough’s broader framework evolution and 6-step study design in the{' '}
+        <a
+          href={getStaticPath('method', lang)}
+          class="font-semibold text-[var(--accent)] hover:underline"
+        >
+          Research Method &amp; Evolution Guide
+        </a>.
+      </p>
     </AcademicDeepDive>
 
     {relatedEntries.length > 0 && (

@@ -11,7 +11,10 @@ import {
   getStaticPath,
 } from '../../i18n/routes';
 
+import { UI } from '../../i18n/ui';
+
 const lang = 'id' as const;
+const ui = UI[lang];
 const { enPath, idPath } = getStaticAlternatePaths('home');
 const title = 'Analisis Wacana Kritis Dipahami dalam 3 Menit | CloughCDA';
 const description =
@@ -36,9 +39,20 @@ const allCaseStudies = (
   return b.data.pubDate.getTime() - a.data.pubDate.getTime();
 });
 const latestCaseStudy = allCaseStudies[0];
+const featuredGlossaryOrder = [
+  'critical-discourse-analysis',
+  'hegemony',
+  'intertextuality',
+];
 const glossaryPreview = (
-  await getCollection('glossary', ({ data }) => data.lang === lang)
-).slice(0, 3);
+  await getCollection('glossary', ({ data }) => data.lang === lang && data.featured)
+)
+  .sort(
+    (a, b) =>
+      featuredGlossaryOrder.indexOf(a.data.slugId) -
+      featuredGlossaryOrder.indexOf(b.data.slugId)
+  )
+  .slice(0, 3);
 
 const websiteSchema = {
   '@context': 'https://schema.org',
@@ -115,12 +129,20 @@ const websiteSchema = {
               Setiap pesan bekerja serentak pada tiga lapisan bersarang—dari pilihan kata hingga kekuasaan sosial.
             </p>
           </div>
-          <a
-            href={getStaticPath('framework', lang)}
-            class="text-sm font-semibold text-[var(--accent)] hover:underline"
-          >
-            Panduan lengkap &amp; daftar periksa
-          </a>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <a
+              href={getStaticPath('framework', lang)}
+              class="text-sm font-semibold text-[var(--accent)] hover:underline"
+            >
+              Panduan lengkap &amp; daftar periksa
+            </a>
+            <a
+              href={getStaticPath('method', lang)}
+              class="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] hover:underline"
+            >
+              Metode riset
+            </a>
+          </div>
         </div>
         <ThreeDModelInteractive lang={lang} compact={true} instanceId="home-3d-id" />
       </div>
@@ -134,7 +156,7 @@ const websiteSchema = {
                 Studi Kasus Terbaru
               </span>
               <span class="rounded-md border border-[var(--border)] px-2.5 py-0.5 font-[var(--font-mono)] text-xs text-[var(--text-secondary)]">
-                {latestCaseStudy.data.category === 'Corporate PR' ? 'PR Korporat' : latestCaseStudy.data.category}
+                {ui.categories[latestCaseStudy.data.category]}
               </span>
               <span class="text-xs tabular-nums text-[var(--text-secondary)]">
                 {latestCaseStudy.data.readTimeMinutes} menit baca

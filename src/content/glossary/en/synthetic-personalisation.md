@@ -3,14 +3,15 @@ term: "Synthetic Personalisation"
 lang: en
 translationKey: synthetic-personalisation
 slugId: synthetic-personalisation
+group: text-and-discourse
 description: "Decode Fairclough’s concept of synthetic personalisation: why brands, banks, and platforms address mass audiences like close personal friends."
 oneLiner: "The manufactured simulation of warm, one-to-one personal intimacy by mass institutions addressing millions of strangers."
 everydayExample: "An automated subscription app emailing five million users with 'Hey friend! We noticed you haven’t checked in—we miss you!'"
 academicNote: "Introduced in Language and Power (1989), synthetic personalisation exemplifies the broader late-modern 'conversationalisation' of public and commercial discourse."
 relatedTerms:
-  - technologisation-of-discourse
-  - critical-discourse-analysis
-  - hegemony
+  - conversationalisation
+  - style
+  - marketisation
 ---
 
 ## Why Mass Brands Talk Like Your Best Friend

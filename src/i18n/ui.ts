@@ -50,6 +50,7 @@ export interface UILexicon {
   footer: {
     about: string;
     aboutLink: string;
+    methodLink: string;
     exploreHeading: string;
     referencesHeading: string;
     goodreadsLabel: string;
@@ -73,6 +74,10 @@ export interface UILexicon {
     methodLabel: string;
     referencesLabel: string;
   };
+  glossaryGroups: Record<
+    'core-framework' | 'text-and-discourse' | 'power-and-society' | 'research-and-change',
+    string
+  >;
   filters: {
     all: string;
     resultsCount: string;
@@ -96,7 +101,7 @@ export const UI: Record<Lang, UILexicon> = {
       'Search index is generated during production builds. Run npm run build and npm run preview to query Pagefind locally.',
     searchSuggestionsHeading: 'Popular topics',
     searchZeroHint: 'Try one of these topics instead:',
-    searchSuggestions: ['hegemony', 'intertextuality', 'RUU Pilkada', 'Google layoff', 'Language and Power'],
+    searchSuggestions: ['hegemony', 'naturalisation', 'marketisation', 'research method', 'RUU Pilkada'],
     themeToggleLabel: 'Toggle light and dark theme',
     langSwitchLabel: 'ID — Switch language to Bahasa Indonesia',
     languageLabel: 'Language',
@@ -133,6 +138,7 @@ export const UI: Record<Lang, UILexicon> = {
       about:
         'An independent bilingual knowledge hub decoding Norman Fairclough’s Critical Discourse Analysis for fast learners, students, and researchers.',
       aboutLink: 'About & Editorial Note',
+      methodLink: 'Research Method & Evolution',
       exploreHeading: 'Explore',
       referencesHeading: 'External Links',
       goodreadsLabel: 'Goodreads — Community book listings',
@@ -156,6 +162,12 @@ export const UI: Record<Lang, UILexicon> = {
       eventDateLabel: 'Event / Publication Date',
       methodLabel: 'Analytical Method',
       referencesLabel: 'Primary References',
+    },
+    glossaryGroups: {
+      'core-framework': 'Core Framework',
+      'text-and-discourse': 'Text & Discourse',
+      'power-and-society': 'Power & Society',
+      'research-and-change': 'Change & Analysis',
     },
     filters: {
       all: 'All',
@@ -183,7 +195,7 @@ export const UI: Record<Lang, UILexicon> = {
       'Indeks pencarian dibuat saat build produksi. Jalankan npm run build lalu npm run preview untuk mencoba Pagefind secara lokal.',
     searchSuggestionsHeading: 'Topik populer',
     searchZeroHint: 'Coba salah satu topik berikut:',
-    searchSuggestions: ['hegemoni', 'intertekstualitas', 'RUU Pilkada', 'PHK Google', 'Language and Power'],
+    searchSuggestions: ['hegemoni', 'naturalisasi', 'marketisasi', 'metode riset', 'RUU Pilkada'],
     themeToggleLabel: 'Ganti tema terang atau gelap',
     langSwitchLabel: 'EN — Ganti bahasa ke English',
     languageLabel: 'Bahasa',
@@ -220,6 +232,7 @@ export const UI: Record<Lang, UILexicon> = {
       about:
         'Pusat pengetahuan dwibahasa independen yang membedah Analisis Wacana Kritis Norman Fairclough untuk pembaca sibuk, mahasiswa, dan peneliti.',
       aboutLink: 'Tentang & Catatan Redaksi',
+      methodLink: 'Metode Riset & Evolusi',
       exploreHeading: 'Jelajahi',
       referencesHeading: 'Tautan Eksternal',
       goodreadsLabel: 'Goodreads — Daftar buku komunitas',
@@ -243,6 +256,12 @@ export const UI: Record<Lang, UILexicon> = {
       eventDateLabel: 'Tanggal Peristiwa / Terbit',
       methodLabel: 'Metode Analisis',
       referencesLabel: 'Rujukan Primer',
+    },
+    glossaryGroups: {
+      'core-framework': 'Kerangka Inti',
+      'text-and-discourse': 'Teks & Wacana',
+      'power-and-society': 'Kuasa & Masyarakat',
+      'research-and-change': 'Perubahan & Analisis',
     },
     filters: {
       all: 'Semua',

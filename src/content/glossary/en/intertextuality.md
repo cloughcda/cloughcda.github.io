@@ -3,14 +3,16 @@ term: "Intertextuality"
 lang: en
 translationKey: intertextuality
 slugId: intertextuality
+group: text-and-discourse
+featured: true
 description: "See how intertextuality explains quoted voices, recycled press releases, and hidden framing in journalism, social media, and Fairclough’s CDA."
 oneLiner: "The way every text borrows, quotes, echoes, or remixes words and conventions from earlier texts."
 everydayExample: "A breaking-news article repeating phrasing straight from a police press release while paraphrasing eyewitnesses in skeptical quotation marks."
 academicNote: "Adapted by Fairclough (1992) from Mikhail Bakhtin’s dialogism and Julia Kristeva, split into manifest intertextuality (explicit quotes) and interdiscursivity (mixing genres or discourses)."
 relatedTerms:
-  - three-dimensional-model
-  - critical-discourse-analysis
-  - technologisation-of-discourse
+  - genre
+  - order-of-discourse
+  - recontextualisation
 ---
 
 ## No Text Starts From a Blank Page
