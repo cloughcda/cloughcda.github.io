@@ -6,16 +6,20 @@ export interface Props {
   lang: Lang;
   enPath: string;
   idPath: string;
+  class?: string;
 }
 
-const { lang, enPath, idPath } = Astro.props;
+const { lang, enPath, idPath, class: className = 'inline-flex' } = Astro.props;
 const targetLang: Lang = lang === 'en' ? 'id' : 'en';
 const alternateUrl = targetLang === 'id' ? idPath : enPath;
 const label = UI[lang].langSwitchLabel;
 ---
 
 <div
-  class="inline-flex h-9 items-center rounded-lg border border-[var(--border)] bg-[var(--surface)] p-0.5 text-xs font-medium"
+  class:list={[
+    'h-11 sm:h-9 items-center rounded-lg border border-[var(--border-control)] bg-[var(--surface)] p-0.5 text-xs font-medium',
+    className,
+  ]}
   role="group"
   aria-label={lang === 'en' ? 'Language selector' : 'Pemilih bahasa'}
 >
@@ -23,7 +27,7 @@ const label = UI[lang].langSwitchLabel;
     <>
       <span
         aria-current="true"
-        class="inline-flex h-full items-center rounded-md bg-[var(--accent)] px-2.5 text-white font-semibold"
+        class="inline-flex h-full min-w-[36px] items-center justify-center rounded-md bg-[var(--accent-solid)] px-2.5 text-[var(--accent-on-solid)] font-semibold"
       >
         EN
       </span>
@@ -32,7 +36,7 @@ const label = UI[lang].langSwitchLabel;
         hreflang="id"
         lang="id"
         aria-label={label}
-        class="inline-flex h-full items-center rounded-md px-2.5 text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+        class="inline-flex h-full min-w-[36px] items-center justify-center rounded-md px-2.5 text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
       >
         ID
       </a>
@@ -44,13 +48,13 @@ const label = UI[lang].langSwitchLabel;
         hreflang="en"
         lang="en"
         aria-label={label}
-        class="inline-flex h-full items-center rounded-md px-2.5 text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+        class="inline-flex h-full min-w-[36px] items-center justify-center rounded-md px-2.5 text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
       >
         EN
       </a>
       <span
         aria-current="true"
-        class="inline-flex h-full items-center rounded-md bg-[var(--accent)] px-2.5 text-white font-semibold"
+        class="inline-flex h-full min-w-[36px] items-center justify-center rounded-md bg-[var(--accent-solid)] px-2.5 text-[var(--accent-on-solid)] font-semibold"
       >
         ID
       </span>
