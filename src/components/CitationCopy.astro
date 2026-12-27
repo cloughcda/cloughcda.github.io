@@ -28,14 +28,15 @@ const ui = UI[lang];
       <div
         role="tablist"
         aria-label={ui.citation.heading}
-        class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--bg)] p-0.5 text-xs font-medium"
+        class="inline-flex rounded-lg border border-[var(--border-control)] bg-[var(--bg)] p-0.5 text-xs font-medium"
       >
         <button
           type="button"
           role="tab"
           aria-selected="true"
+          tabindex="0"
           data-cite-tab="apa"
-          class="rounded-md bg-[var(--accent)] px-2.5 py-1 font-semibold text-white cursor-pointer"
+          class="rounded-md bg-[var(--accent-solid)] px-2.5 py-1.5 font-semibold text-[var(--accent-on-solid)] cursor-pointer"
         >
           {ui.citation.apaLabel}
         </button>
@@ -43,8 +44,9 @@ const ui = UI[lang];
           type="button"
           role="tab"
           aria-selected="false"
+          tabindex="-1"
           data-cite-tab="mla"
-          class="rounded-md px-2.5 py-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+          class="rounded-md px-2.5 py-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
         >
           {ui.citation.mlaLabel}
         </button>
@@ -54,7 +56,7 @@ const ui = UI[lang];
     <button
       type="button"
       data-cite-copy
-      class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
+      class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-control)] bg-[var(--bg)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
     >
       <svg
         width="14"
@@ -91,7 +93,7 @@ const ui = UI[lang];
       {mla}
     </p>
   </div>
-  <span class="sr-only" aria-live="polite" data-cite-status></span>
+  <span class="sr-only" role="status" aria-live="polite" data-cite-status></span>
 </section>
 
 <script>
@@ -110,24 +112,33 @@ const ui = UI[lang];
       let activeFormat = 'apa';
       let resetTimer: number | undefined;
 
-      const setFormat = (format: string) => {
+      const setFormat = (format: string, focusTab = false) => {
         activeFormat = format;
         tabs.forEach((tab) => {
           const selected = tab.dataset.citeTab === format;
           tab.setAttribute('aria-selected', String(selected));
-          tab.classList.toggle('bg-[var(--accent)]', selected);
-          tab.classList.toggle('text-white', selected);
+          tab.tabIndex = selected ? 0 : -1;
+          tab.classList.toggle('bg-[var(--accent-solid)]', selected);
+          tab.classList.toggle('text-[var(--accent-on-solid)]', selected);
           tab.classList.toggle('font-semibold', selected);
           tab.classList.toggle('text-[var(--text-secondary)]', !selected);
+          if (selected && focusTab) tab.focus();
         });
         panels.forEach((panel) => {
           panel.hidden = panel.dataset.citePanel !== format;
         });
       };
 
-      tabs.forEach((tab) => {
+      tabs.forEach((tab, idx) => {
         tab.addEventListener('click', () => {
           if (tab.dataset.citeTab) setFormat(tab.dataset.citeTab);
+        });
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const next = tabs[(idx + 1) % tabs.length];
+            if (next.dataset.citeTab) setFormat(next.dataset.citeTab, true);
+          }
         });
       });
 
