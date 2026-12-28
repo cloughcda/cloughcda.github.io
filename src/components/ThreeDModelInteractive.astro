@@ -60,11 +60,11 @@ const content: Record<
           'Close linguistic inspection of the actual words, sentence structures, metaphors, passive voice, nominalisation, and tone on the page or screen.',
         questions: [
           'Who is named as the active doer—and who disappears behind passive verbs or abstract nouns?',
-          'Which loaded adjectives, metaphors, or pronouns ("we" vs. "they") frame the reader’s feelings?',
-          'What certainty markers ("must", "clearly", "allegedly") signal authority or hesitation?',
+          'Which loaded adjectives, metaphors, or pronouns (“we” vs. “they”) frame the reader’s feelings?',
+          'What certainty markers (“must”, “clearly”, “allegedly”) signal authority or hesitation?',
         ],
         realExample:
-          'Writing "Mistakes were made during restructuring" deletes the executives who cut 400 jobs.',
+          'Writing “Mistakes were made during restructuring” deletes the executives who cut 400 jobs.',
       },
       {
         id: 'discursive',
@@ -76,7 +76,7 @@ const content: Record<
           'How the text was authored, edited, circulated, and interpreted—plus which genres and other voices (intertextuality) it borrows or excludes.',
         questions: [
           'Who produced and funded this text, and what institutional routine shaped its format?',
-          'Whose voices are directly quoted as experts, and whose perspectives are summarized or absent?',
+          'Whose voices are directly quoted as experts, and whose perspectives are summarised or absent?',
           'How do different audiences (algorithms, editors, readers) share or remix this message?',
         ],
         realExample:
@@ -89,14 +89,14 @@ const content: Record<
         stage: 'Explanation',
         shortTag: 'Power, ideology & hegemony',
         coreFocus:
-          'The broader economic, political, and cultural power structures that make this way of speaking seem "normal"—and whether the text reinforces or challenges inequality.',
+          'The broader economic, political, and cultural power structures that make this way of speaking seem “normal”—and whether the text reinforces or challenges inequality.',
         questions: [
           'Which groups benefit financially or politically if audiences accept this framing as common sense?',
           'What unspoken ideological assumption does the text treat as natural or inevitable?',
           'Does this discourse preserve the status quo (hegemony) or open space for social change?',
         ],
         realExample:
-          'Framing gig-economy precarity as "entrepreneurial flexibility" normalizes unstable labor without benefits.',
+          'Framing gig-economy precarity as “entrepreneurial flexibility” normalises unstable labour without benefits.',
       },
     ],
   },
@@ -123,11 +123,11 @@ const content: Record<
           'Pemeriksaan linguistik rinci terhadap pilihan kata, struktur kalimat, metafora, kalimat pasif, nominalisasi, serta nada tulisan atau ucapan.',
         questions: [
           'Siapa yang disebut sebagai pelaku aktif—dan siapa yang menghilang di balik kata kerja pasif atau kata benda abstrak?',
-          'Kata sifat bermuatan nilai, metafora, atau kata ganti ("kita" vs "mereka") apa yang mengarahkan emosi pembaca?',
-          'Penanda kepastian apa ("harus", "jelas", "diduga") yang membangun kesan otoritas atau keraguan?',
+          'Kata sifat bermuatan nilai, metafora, atau kata ganti (“kita” vs “mereka”) apa yang mengarahkan emosi pembaca?',
+          'Penanda kepastian apa (“harus”, “jelas”, “diduga”) yang membangun kesan otoritas atau keraguan?',
         ],
         realExample:
-          'Kalimat "Terjadi penyesuaian tenaga kerja" menghapus peran manajemen yang memberhentikan 400 karyawan.',
+          'Kalimat “Terjadi penyesuaian tenaga kerja” menghapus peran manajemen yang memberhentikan 400 karyawan.',
       },
       {
         id: 'discursive',
@@ -152,14 +152,14 @@ const content: Record<
         stage: 'Eksplanasi',
         shortTag: 'Kuasa, ideologi & hegemoni',
         coreFocus:
-          'Struktur kuasa ekonomi, politik, dan budaya yang membuat cara berbahasa tertentu terasa "wajar"—serta apakah teks memperkuat atau menggugat ketimpangan.',
+          'Struktur kuasa ekonomi, politik, dan budaya yang membuat cara berbahasa tertentu terasa “wajar”—serta apakah teks memperkuat atau menggugat ketimpangan.',
         questions: [
           'Kelompok mana yang diuntungkan secara ekonomi atau politik jika audiens menganggap bingkai ini sebagai akal sehat?',
           'Asumsi ideologis tak terucap apa yang diperlakukan seolah alami atau tak terhindarkan?',
           'Apakah wacana ini mempertahankan status quo (hegemoni) atau membuka ruang perubahan sosial?',
         ],
         realExample:
-          'Menyebut kerja serabutan tanpa jaminan sosial sebagai "fleksibilitas mitra" menormalkan kerentanan pekerja.',
+          'Menyebut kerja serabutan tanpa jaminan sosial sebagai “fleksibilitas mitra” menormalkan kerentanan pekerja.',
       },
     ],
   },
@@ -173,15 +173,15 @@ const t = content[lang];
     {t.hint}
   </p>
 
-  <div class:list={['grid gap-6', compact ? 'lg:grid-cols-12' : 'lg:grid-cols-12 items-start']}>
+  <div class="grid gap-6 lg:grid-cols-12 lg:items-stretch">
     <!-- Left column: Visual nested concentric SVG diagram + 1 -> 2 -> 3 ordered tabs -->
     <div class:list={[compact ? 'lg:col-span-6' : 'lg:col-span-5', 'space-y-4']}>
       <!-- Visual Concentric Boxes Diagram (hidden from AT; synced with accessible 1 -> 2 -> 3 tabs below) -->
-      <div class="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4">
+      <div class="rounded-2xl bg-[var(--bg)] p-3">
         <svg
-          viewBox="0 0 420 236"
-          width="420"
-          height="236"
+          viewBox="0 0 460 248"
+          width="460"
+          height="248"
           aria-hidden="true"
           class="h-auto w-full select-none"
         >
@@ -190,17 +190,17 @@ const t = content[lang];
             <rect
               x="4"
               y="4"
-              width="412"
-              height="228"
+              width="452"
+              height="240"
               rx="18"
-              class="fill-[var(--surface)] stroke-[var(--border)]"
+              class="fill-[var(--surface)] stroke-[var(--border)] transition-colors"
               stroke-width="2"
               data-ring-rect="social"
             />
             <text
               x="20"
-              y="28"
-              class="fill-[var(--text-secondary)] font-[var(--font-mono)] text-[11px] font-semibold"
+              y="29"
+              class="fill-[var(--text-secondary)] font-mono text-[12px] font-semibold"
               data-ring-label="social"
             >
               {t.diagramLabels.social}
@@ -210,19 +210,19 @@ const t = content[lang];
           <!-- Layer 2: Middle Box (Discursive Practice) -->
           <g data-cda-ring="discursive" class="cursor-pointer transition-opacity">
             <rect
-              x="28"
-              y="46"
-              width="364"
-              height="168"
+              x="26"
+              y="48"
+              width="408"
+              height="178"
               rx="14"
-              class="fill-[var(--surface)] stroke-[var(--border)]"
+              class="fill-[var(--surface)] stroke-[var(--border)] transition-colors"
               stroke-width="2"
               data-ring-rect="discursive"
             />
             <text
-              x="44"
-              y="70"
-              class="fill-[var(--text-secondary)] font-[var(--font-mono)] text-[11px] font-semibold"
+              x="42"
+              y="73"
+              class="fill-[var(--text-secondary)] font-mono text-[12px] font-semibold"
               data-ring-label="discursive"
             >
               {t.diagramLabels.discursive}
@@ -232,29 +232,29 @@ const t = content[lang];
           <!-- Layer 1: Inner Core Box (Text — active by default) -->
           <g data-cda-ring="text" class="cursor-pointer transition-opacity">
             <rect
-              x="56"
-              y="90"
-              width="308"
-              height="104"
+              x="52"
+              y="94"
+              width="356"
+              height="112"
               rx="12"
-              class="fill-[var(--accent-soft)] stroke-[var(--accent)]"
+              class="fill-[var(--accent-soft)] stroke-[var(--accent)] transition-colors"
               stroke-width="2.5"
               data-ring-rect="text"
             />
             <text
-              x="210"
-              y="136"
+              x="230"
+              y="142"
               text-anchor="middle"
-              class="fill-[var(--accent)] font-[var(--font-mono)] text-[12px] font-bold"
+              class="fill-[var(--accent)] font-mono text-[12px] font-bold"
               data-ring-label="text"
             >
               {t.diagramLabels.text}
             </text>
             <text
-              x="210"
-              y="160"
+              x="230"
+              y="166"
               text-anchor="middle"
-              class="fill-[var(--text-secondary)] font-[var(--font-sans)] text-[11px]"
+              class="fill-[var(--text-secondary)] font-sans text-[12px]"
             >
               {t.layers[0].shortTag}
             </text>
@@ -279,25 +279,25 @@ const t = content[lang];
             data-cda-tab={layer.id}
             class="cda-layer-btn group w-full rounded-xl border-2 border-[var(--border-control)] bg-[var(--surface)] px-4 py-3 text-left transition-colors hover:border-[var(--accent)] aria-selected:border-[var(--accent)] aria-selected:bg-[var(--accent-soft)] cursor-pointer"
           >
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-[var(--font-mono)] text-[11px] font-medium tabular-nums text-[var(--text-secondary)] group-aria-selected:font-semibold group-aria-selected:text-[var(--accent)]">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="min-w-0 break-words font-mono text-xs font-medium tabular-nums text-[var(--text-secondary)] group-aria-selected:font-semibold group-aria-selected:text-[var(--accent)]">
                 {layer.number}
               </span>
-              <span class="rounded-md bg-[var(--bg)] px-2 py-0.5 font-[var(--font-mono)] text-[11px] text-[var(--text-secondary)] group-aria-selected:bg-[var(--accent-solid)] group-aria-selected:font-semibold group-aria-selected:text-[var(--accent-on-solid)]">
+              <span class="max-w-full break-words rounded-md bg-[var(--bg)] px-2 py-0.5 font-mono text-xs text-[var(--text-secondary)] group-aria-selected:bg-[var(--accent-solid)] group-aria-selected:font-semibold group-aria-selected:text-[var(--accent-on-solid)]">
                 {layer.stage}
               </span>
             </div>
-            <div class="mt-1 font-[var(--font-display)] text-sm font-bold text-[var(--text-primary)]">
+            <div class="mt-1 break-words font-display text-sm font-bold text-[var(--text-primary)]">
               {idx + 1}. {layer.name}
             </div>
-            <div class="text-xs text-[var(--text-secondary)]">{layer.shortTag}</div>
+            <div class="break-words text-[0.8125rem] text-[var(--text-secondary)]">{layer.shortTag}</div>
           </button>
         ))}
       </div>
     </div>
 
     <!-- Breakdown Panel -->
-    <div class:list={[compact ? 'lg:col-span-6' : 'lg:col-span-7']}>
+    <div class:list={[compact ? 'lg:col-span-6' : 'lg:col-span-7', 'min-w-0 lg:flex lg:flex-col']}>
       {t.layers.map((layer, index) => (
         <div
           role="tabpanel"
@@ -305,50 +305,50 @@ const t = content[lang];
           aria-labelledby={`${instanceId}-tab-${layer.id}`}
           data-cda-panel={layer.id}
           hidden={index !== 0}
-          class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6"
+          class="min-w-0 flex-1 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 lg:[&:not([hidden])]:flex lg:[&:not([hidden])]:flex-col"
         >
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
-            <div>
-              <span class="font-[var(--font-mono)] text-xs font-medium tabular-nums text-[var(--accent)]">
+            <div class="min-w-0">
+              <span class="font-mono text-xs font-medium tabular-nums text-[var(--accent)]">
                 {layer.number}
               </span>
-              <p class="mt-0.5 font-[var(--font-display)] text-lg font-bold text-[var(--text-primary)]">
+              <p class="mt-0.5 break-words font-display text-lg font-bold text-[var(--text-primary)]">
                 {layer.name} — {layer.stage}
               </p>
             </div>
           </div>
 
-          <div class="mt-4 space-y-4">
+          <div class="mt-4 flex flex-1 flex-col gap-5">
             <div>
-              <p class="font-[var(--font-mono)] text-xs font-semibold text-[var(--text-primary)]">
+              <p class="font-mono text-xs font-semibold text-[var(--text-primary)]">
                 {t.focusLabel}
               </p>
-              <p class="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">
+              <p class="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
                 {layer.coreFocus}
               </p>
             </div>
 
             <div>
-              <p class="font-[var(--font-mono)] text-xs font-semibold text-[var(--text-primary)]">
+              <p class="font-mono text-xs font-semibold text-[var(--text-primary)]">
                 {t.questionsLabel}
               </p>
-              <ol class="mt-1.5 space-y-1.5 text-sm text-[var(--text-secondary)]">
+              <ol class="mt-2 space-y-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
                 {layer.questions.map((q, qIndex) => (
                   <li class="flex items-start gap-2">
-                    <span class="mt-0.5 font-[var(--font-mono)] text-xs font-semibold tabular-nums text-[var(--accent)]">
+                    <span class="mt-0.5 shrink-0 font-mono text-xs font-semibold tabular-nums text-[var(--accent)]">
                       {qIndex + 1}.
                     </span>
-                    <span>{q}</span>
+                    <span class="min-w-0 break-words">{q}</span>
                   </li>
                 ))}
               </ol>
             </div>
 
-            <div class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3.5">
-              <p class="font-[var(--font-mono)] text-[11px] font-semibold text-[var(--accent)]">
+            <div class="mt-auto rounded-r-xl border-l-2 border-[var(--accent)] bg-[var(--bg)] px-4 py-3.5">
+              <p class="font-mono text-xs font-semibold text-[var(--accent)]">
                 {t.exampleLabel}
               </p>
-              <p class="mt-1 text-sm text-[var(--text-primary)]">
+              <p class="mt-1 text-sm leading-relaxed text-[var(--text-primary)]">
                 {layer.realExample}
               </p>
             </div>

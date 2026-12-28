@@ -294,10 +294,10 @@ const jsonLd = [
     />
 
     <header class="max-w-3xl">
-      <p class="font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
+      <p class="font-mono text-xs font-semibold text-[var(--accent)]">
         Panduan Skripsi, Tesis &amp; Peneliti
       </p>
-      <h1 class="mt-2 font-[var(--font-display)] text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+      <h1 class="mt-2 font-display text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
         Metode Riset, Evolusi &amp; Batas dalam AWK Fairclough
       </h1>
       <p class="mt-3 text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
@@ -333,7 +333,7 @@ const jsonLd = [
 
     <!-- 1. 6-Step Study Design -->
     <section id="study-design" class="mt-12 scroll-mt-24">
-      <h2 class="font-[var(--font-display)] text-2xl font-bold text-[var(--text-primary)]">
+      <h2 class="font-display text-2xl font-bold text-[var(--text-primary)]">
         6 Langkah Desain Riset AWK Fairclough
       </h2>
       <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -343,10 +343,10 @@ const jsonLd = [
       <ol class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {sixSteps.map((item) => (
           <li class="cda-card p-5">
-            <span class="font-[var(--font-mono)] text-xs font-semibold tabular-nums text-[var(--accent)]">
+            <span class="font-mono text-xs font-semibold tabular-nums text-[var(--accent)]">
               Langkah {item.step}
             </span>
-            <h3 class="mt-2 font-[var(--font-display)] text-base font-bold text-[var(--text-primary)]">
+            <h3 class="mt-2 font-display text-base font-bold text-[var(--text-primary)]">
               {item.title}
             </h3>
             <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -359,7 +359,7 @@ const jsonLd = [
 
     <!-- 2. 4-Paper Evolution -->
     <section id="evolution" class="mt-14 scroll-mt-24 border-t border-[var(--border)] pt-10">
-      <h2 class="font-[var(--font-display)] text-2xl font-bold text-[var(--text-primary)]">
+      <h2 class="font-display text-2xl font-bold text-[var(--text-primary)]">
         Evolusi Kerangka Fairclough pada Empat Makalah Inti
       </h2>
       <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -370,31 +370,31 @@ const jsonLd = [
         {evolutionStages.map((stage, idx) => (
           <article class="cda-card p-5">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="rounded-md bg-[var(--accent-soft)] px-2.5 py-0.5 font-[var(--font-mono)] text-xs font-semibold tabular-nums text-[var(--accent)]">
+              <span class="rounded-md bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-xs font-semibold tabular-nums text-[var(--accent)]">
                 Tahap {idx + 1}
               </span>
-              <span class="font-[var(--font-mono)] text-xs text-[var(--text-secondary)]">
+              <span class="font-mono text-xs text-[var(--text-secondary)]">
                 {stage.dateNote}
               </span>
             </div>
-            <h3 class="mt-3 font-[var(--font-display)] text-base font-bold leading-snug text-[var(--text-primary)]">
+            <h3 class="mt-3 font-display text-base font-bold leading-snug text-[var(--text-primary)]">
               {stage.paper}
             </h3>
             <dl class="mt-4 space-y-2.5 border-t border-[var(--border)] pt-3.5 text-xs">
               <div>
-                <dt class="font-[var(--font-mono)] font-semibold text-[var(--text-primary)]">Istilah payung</dt>
+                <dt class="font-mono font-semibold text-[var(--text-primary)]">Istilah payung</dt>
                 <dd class="mt-0.5 leading-relaxed text-[var(--text-secondary)]">{stage.umbrella}</dd>
               </div>
               <div>
-                <dt class="font-[var(--font-mono)] font-semibold text-[var(--text-primary)]">Unit pengelompokan</dt>
+                <dt class="font-mono font-semibold text-[var(--text-primary)]">Unit pengelompokan</dt>
                 <dd class="mt-0.5 leading-relaxed text-[var(--text-secondary)]">{stage.unit}</dd>
               </div>
               <div>
-                <dt class="font-[var(--font-mono)] font-semibold text-[var(--text-primary)]">Model analitis</dt>
+                <dt class="font-mono font-semibold text-[var(--text-primary)]">Model analitis</dt>
                 <dd class="mt-0.5 leading-relaxed text-[var(--text-secondary)]">{stage.model}</dd>
               </div>
               <div>
-                <dt class="font-[var(--font-mono)] font-semibold text-[var(--text-primary)]">Jenis kritik utama</dt>
+                <dt class="font-mono font-semibold text-[var(--text-primary)]">Jenis kritik utama</dt>
                 <dd class="mt-0.5 leading-relaxed text-[var(--text-secondary)]">{stage.critique}</dd>
               </div>
             </dl>
@@ -403,16 +403,16 @@ const jsonLd = [
       </div>
 
       <div class="cda-tldr mt-6 p-5 sm:p-6">
-        <p class="font-[var(--font-mono)] text-xs font-semibold text-[var(--tldr-text)]">
+        <p class="font-mono text-xs font-semibold text-[var(--tldr-text)]">
           Jebakan Sitasi · Kata Sama, Makna Bergeser
         </p>
-        <h3 class="mt-1.5 font-[var(--font-display)] text-lg font-bold text-[var(--text-primary)]">
+        <h3 class="mt-1.5 font-display text-lg font-bold text-[var(--text-primary)]">
           Hindari mencampur definisi lintas dekade (Konvergensi Semu)
         </h3>
         <dl class="mt-4 grid gap-4 md:grid-cols-3">
           {shiftedTerms.map((item) => (
             <div class="rounded-xl border border-[var(--tldr-border)] bg-[var(--surface)] p-4 text-xs">
-              <dt class="font-[var(--font-mono)] font-bold text-[var(--text-primary)]">{item.term}</dt>
+              <dt class="font-mono font-bold text-[var(--text-primary)]">{item.term}</dt>
               <dd class="mt-1.5 leading-relaxed text-[var(--text-secondary)]">{item.shift}</dd>
             </div>
           ))}
@@ -425,7 +425,7 @@ const jsonLd = [
 
     <!-- 3. Dialectical-Relational Upgrade -->
     <section id="dialectical" class="mt-14 scroll-mt-24 border-t border-[var(--border)] pt-10">
-      <h2 class="font-[var(--font-display)] text-2xl font-bold text-[var(--text-primary)]">
+      <h2 class="font-display text-2xl font-bold text-[var(--text-primary)]">
         Pembaruan Dialektis-Relasional
       </h2>
       <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -435,7 +435,7 @@ const jsonLd = [
       <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {socialElements.map((el, i) => (
           <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm font-medium text-[var(--text-primary)]">
-            <span class="mr-2 font-[var(--font-mono)] text-xs font-semibold tabular-nums text-[var(--accent)]">
+            <span class="mr-2 font-mono text-xs font-semibold tabular-nums text-[var(--accent)]">
               0{i + 1}
             </span>
             {el}
@@ -445,10 +445,10 @@ const jsonLd = [
 
       <div class="mt-6 grid gap-5 lg:grid-cols-2">
         <div class="cda-card p-6">
-          <p class="font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
+          <p class="font-mono text-xs font-semibold text-[var(--accent)]">
             Dari Imajinasi ke Realitas
           </p>
-          <h3 class="mt-1.5 font-[var(--font-display)] text-lg font-bold text-[var(--text-primary)]">
+          <h3 class="mt-1.5 font-display text-lg font-bold text-[var(--text-primary)]">
             Bagaimana visi masa depan dioperasionalkan
           </h3>
           <p class="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
@@ -457,7 +457,7 @@ const jsonLd = [
           <dl class="mt-4 space-y-3 text-xs">
             {operationalisationSteps.map((step) => (
               <div class="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-3">
-                <dt class="font-[var(--font-mono)] font-semibold text-[var(--text-primary)]">{step.label}</dt>
+                <dt class="font-mono font-semibold text-[var(--text-primary)]">{step.label}</dt>
                 <dd class="mt-1 leading-relaxed text-[var(--text-secondary)]">{step.detail}</dd>
               </div>
             ))}
@@ -466,16 +466,16 @@ const jsonLd = [
 
         <div class="cda-card flex flex-col justify-between p-6">
           <div>
-            <p class="font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
+            <p class="font-mono text-xs font-semibold text-[var(--accent)]">
               Tiga Jenis Kritik
             </p>
-            <h3 class="mt-1.5 font-[var(--font-display)] text-lg font-bold text-[var(--text-primary)]">
+            <h3 class="mt-1.5 font-display text-lg font-bold text-[var(--text-primary)]">
               Selaraskan jenis kritik dengan tujuan riset
             </h3>
             <dl class="mt-4 space-y-3 text-xs">
               {critiqueTypes.map((crit) => (
                 <div class="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-3">
-                  <dt class="font-[var(--font-mono)] font-semibold text-[var(--text-primary)]">{crit.name}</dt>
+                  <dt class="font-mono font-semibold text-[var(--text-primary)]">{crit.name}</dt>
                   <dd class="mt-1 leading-relaxed text-[var(--text-secondary)]">{crit.focus}</dd>
                 </div>
               ))}
@@ -492,7 +492,7 @@ const jsonLd = [
 
     <!-- 4. Common Misreadings -->
     <section id="misreadings" class="mt-14 scroll-mt-24 border-t border-[var(--border)] pt-10">
-      <h2 class="font-[var(--font-display)] text-2xl font-bold text-[var(--text-primary)]">
+      <h2 class="font-display text-2xl font-bold text-[var(--text-primary)]">
         4 Salah Kaprah Umum tentang AWK Fairclough
       </h2>
       <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -502,7 +502,7 @@ const jsonLd = [
       <div class="mt-6 grid gap-4 md:grid-cols-2">
         {misreadings.map((item) => (
           <div class="cda-card p-5">
-            <h3 class="font-[var(--font-display)] text-base font-bold text-[var(--text-primary)]">
+            <h3 class="font-display text-base font-bold text-[var(--text-primary)]">
               {item.myth}
             </h3>
             <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -515,7 +515,7 @@ const jsonLd = [
 
     <!-- 5. Admitted Limitations -->
     <section id="limitations" class="mt-14 scroll-mt-24 border-t border-[var(--border)] pt-10">
-      <h2 class="font-[var(--font-display)] text-2xl font-bold text-[var(--text-primary)]">
+      <h2 class="font-display text-2xl font-bold text-[var(--text-primary)]">
         6 Pagar Pengaman &amp; Keterbatasan yang Diakui Fairclough
       </h2>
       <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -525,7 +525,7 @@ const jsonLd = [
       <div class="mt-6 grid gap-4 md:grid-cols-2">
         {limitations.map((lim) => (
           <div class="cda-card p-5">
-            <h3 class="font-[var(--font-display)] text-sm font-bold text-[var(--text-primary)]">
+            <h3 class="font-display text-sm font-bold text-[var(--text-primary)]">
               {lim.title}
             </h3>
             <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -566,13 +566,13 @@ const jsonLd = [
     </AcademicDeepDive>
 
     <section class="mt-14 border-t border-[var(--border)] pt-10">
-      <h2 class="font-[var(--font-display)] text-2xl font-bold text-[var(--text-primary)]">
+      <h2 class="font-display text-2xl font-bold text-[var(--text-primary)]">
         Pertanyaan Umum Peneliti
       </h2>
       <div class="mt-5 grid gap-4 md:grid-cols-2">
         {faqs.map((faq) => (
           <div class="cda-card p-5">
-            <h3 class="font-[var(--font-display)] text-base font-bold text-[var(--text-primary)]">
+            <h3 class="font-display text-base font-bold text-[var(--text-primary)]">
               {faq.question}
             </h3>
             <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -584,10 +584,10 @@ const jsonLd = [
     </section>
 
     <section class="cda-card mt-12 p-6 sm:p-8">
-      <p class="font-[var(--font-mono)] text-xs font-semibold text-[var(--accent)]">
+      <p class="font-mono text-xs font-semibold text-[var(--accent)]">
         Kembali ke Praktik
       </p>
-      <h2 class="mt-2 font-[var(--font-display)] text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
+      <h2 class="mt-2 font-display text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
         Terapkan teori lewat perangkat interaktif
       </h2>
       <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">

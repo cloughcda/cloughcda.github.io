@@ -15,7 +15,7 @@ const label = UI[lang].themeToggleLabel;
   data-theme-toggle
   aria-label={label}
   title={label}
-  class="inline-flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-[var(--border-control)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text-primary)] cursor-pointer"
+  class="inline-flex h-[44px] w-[44px] shrink-0 lg:h-[36px] lg:w-[36px] items-center justify-center rounded-lg border border-[var(--border-control)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text-primary)] cursor-pointer"
 >
   <svg
     class="hidden h-[18px] w-[18px] dark:block"
@@ -73,7 +73,9 @@ const label = UI[lang].themeToggleLabel;
         root.classList.toggle('dark', nextIsDark);
         void root.offsetHeight;
         window.requestAnimationFrame(() => {
-          root.classList.remove('theme-switching');
+          window.requestAnimationFrame(() => {
+            root.classList.remove('theme-switching');
+          });
         });
         try {
           localStorage.setItem('theme', nextIsDark ? 'dark' : 'light');

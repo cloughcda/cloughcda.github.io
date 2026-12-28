@@ -16,19 +16,50 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Metric-matched fallback faces to minimize font-swap CLS */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 107.40%;
+  ascent-override: 90.20%;
+  descent-override: 22.48%;
+  line-gap-override: 0.00%;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Fallback";
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 103.36%;
+  ascent-override: 103.80%;
+  descent-override: 22.20%;
+  line-gap-override: 0.00%;
+}
+
+@font-face {
+  font-family: "JetBrains Mono Fallback";
+  src: local("Courier New"), local("Liberation Mono"), local("DejaVu Sans Mono");
+  size-adjust: 100.00%;
+  ascent-override: 102.00%;
+  descent-override: 30.00%;
+  line-gap-override: 0.00%;
+}
+
 @theme {
-  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Plus Jakarta Sans", "Plus Jakarta Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
   --bg: #FAFAFA;
   --surface: #FFFFFF;
   --border: #E2E8F0;
+  --border-card-interactive: #CBD5E1;
   --border-control: #7C8EA6;
   --text-primary: #0F172A;
   --text-secondary: #475569;
+  --text-placeholder: #475569;
+  --text-divider: #94A3B8;
   --accent: #4F46E5;
   --accent-hover: #4338CA;
   --accent-solid: #4F46E5;
@@ -47,9 +78,12 @@
   --bg: #0B0F19;
   --surface: #111827;
   --border: #1F2937;
+  --border-card-interactive: #334155;
   --border-control: #5B6B82;
   --text-primary: #F8FAFC;
   --text-secondary: #94A3B8;
+  --text-placeholder: #94A3B8;
+  --text-divider: #64748B;
   --accent: #818CF8;
   --accent-hover: #A5B4FC;
   --accent-solid: #818CF8;
@@ -95,6 +129,35 @@
     text-wrap: balance;
   }
 
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Prevent grid children and long words from overflowing narrow viewports or 200% text resize */
+  main .grid > *,
+  footer .grid > * {
+    min-width: 0;
+  }
+
+  main h1,
+  main h2,
+  main h3,
+  main p,
+  main li,
+  main dt,
+  main dd,
+  main button,
+  main [role="tab"],
+  footer a,
+  footer p {
+    overflow-wrap: break-word;
+  }
+
+  main button,
+  main [role="tab"] {
+    min-width: 0;
+  }
+
   a,
   button,
   summary,
@@ -102,14 +165,6 @@
   [role="tab"],
   [role="radio"] {
     touch-action: manipulation;
-  }
-
-  button,
-  [role="button"],
-  [role="tab"],
-  [role="radio"] {
-    user-select: none;
-    -webkit-user-select: none;
   }
 
   a:focus-visible,
@@ -142,6 +197,32 @@ a[class*="rounded-lg"]:active {
   button:not(:disabled):active,
   a[class*="rounded-xl"]:active {
     transform: scale(0.96);
+  }
+}
+
+/* Extend vertical tap targets on touch pointers without inflating desktop rhythm */
+@media (pointer: coarse) {
+  .action-link,
+  footer ul a,
+  footer .lang-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  footer .footer-link-list {
+    margin-top: 0.25rem;
+  }
+
+  footer .footer-link-list > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0;
+  }
+}
+
+/* Subtle interactive feedback for the clickable 3D concentric SVG boxes */
+@media (hover: hover) {
+  [data-cda-ring]:hover [data-ring-rect] {
+    stroke: var(--accent);
   }
 }
 
@@ -232,6 +313,13 @@ html.theme-switching *::after {
   --pagefind-ui-border-width: 1px;
   --pagefind-ui-border-radius: 0.75rem;
   --pagefind-ui-font: var(--font-sans);
+}
+
+/* Higher specificity (1,2,1) than dynamically injected Pagefind stylesheet (0,2,1) */
+#cda-search-modal .pagefind-ui .pagefind-ui__search-input::placeholder {
+  color: var(--text-placeholder);
+  opacity: 1;
+  font-weight: 400;
 }
 
 .pagefind-ui .pagefind-ui__result-link {

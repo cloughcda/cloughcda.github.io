@@ -18,13 +18,13 @@ sourceMeta:
       date: "January 20, 2023"
       url: "https://blog.google/company-news/inside-google/message-ceo/january-update/"
 tldr:
-  - "In Sundar Pichai’s January 20, 2023 layoff announcement, firing 12,000 employees is worded as reducing the workforce by 'approximately 12,000 roles' and addressing 'Googlers who are leaving us'."
-  - "Discursive practice reveals a dual-audience hybrid genre: one text speaking simultaneously to shocked staff ('I’m deeply sorry') and Wall Street analysts ('reengineer our cost base', 'AI-first')."
-  - "Through Fairclough’s Social Practice lens, framing mass layoffs as a natural 'economic cycle' normalizes shareholder-driven cost cutting as unavoidable weather."
+  - "In Sundar Pichai’s January 20, 2023 layoff announcement, firing 12,000 employees is worded as reducing the workforce by ‘approximately 12,000 roles’ and addressing ‘Googlers who are leaving us’."
+  - "Discursive practice reveals a dual-audience hybrid genre: one text speaking simultaneously to shocked staff (‘I’m deeply sorry’) and Wall Street analysts (‘reengineer our cost base’, ‘AI-first’)."
+  - "Through Fairclough’s Social Practice lens, framing mass layoffs as a natural ‘economic cycle’ normalises shareholder-driven cost cutting as unavoidable weather."
 layerSummary:
-  text: "Abstract nouns ('12,000 roles', 'this transition'), engineering metaphors ('reengineer our cost base'), and agency-inverting phrasing ('Googlers who are leaving us') soften mass termination."
-  discursive: "Published simultaneously as an internal staff email and a public blog post on blog.google, merging interpersonal empathy with investor-relations strategic signaling."
-  social: "Presents corporate over-hiring and AI capital reallocation as inevitable 'economic cycles,' legitimizing labor precarity inside a highly profitable tech giant."
+  text: "Abstract nouns (‘12,000 roles’, ‘this transition’), engineering metaphors (‘reengineer our cost base’), and agency-inverting phrasing (‘Googlers who are leaving us’) soften mass termination."
+  discursive: "Published simultaneously as an internal staff email and a public blog post on blog.google, merging interpersonal empathy with investor-relations strategic signalling."
+  social: "Presents corporate over-hiring and AI capital reallocation as inevitable ‘economic cycles,’ legitimising labour precarity inside a highly profitable tech giant."
 faqs:
   - question: "Is this analysis based on a real, publicly archived layoff memo?"
     answer: "Yes. Every quotation in this case study is taken verbatim from Google CEO Sundar Pichai’s public post 'A difficult decision to set us up for the future,' published January 20, 2023 on blog.google (linked in the Primary Source block above)."
@@ -82,4 +82,4 @@ Fairclough’s second dimension asks **who this text was actually written for an
 Step back to Fairclough’s outer layer of social power and ideology:
 
 - **Shareholder-Value Common Sense:** Alphabet remained vastly profitable throughout 2022–2023. Yet the memo’s title—*"A difficult decision to set us up for the future"*—presupposes that reallocating capital from human payroll toward AI infrastructure (`direct our talent and capital to our highest priorities`) is the only rational definition of "the future."
-- **Normalizing Tech-Sector Precarity:** When industry leaders frame layoffs as inevitable `economic cycles` and unavoidable `tough choices`, mass job insecurity is naturalized across the entire technology labor market—turning a policy and governance choice about profit margins into unquestioned managerial "common sense."
+- **Normalising Tech-Sector Precarity:** When industry leaders frame layoffs as inevitable `economic cycles` and unavoidable `tough choices`, mass job insecurity is naturalised across the entire technology labour market—turning a policy and governance choice about profit margins into unquestioned managerial “common sense.”

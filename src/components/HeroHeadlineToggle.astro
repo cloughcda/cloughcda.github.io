@@ -64,7 +64,7 @@ const copy: Record<
         layers: [
           { label: '1. Text', detail: 'Agentless passive + abstract noun erase the company.' },
           { label: '2. Discursive', detail: 'Technical PR phrasing cools reader urgency.' },
-          { label: '3. Social', detail: 'Normalizes harm as distant, nobody’s-fault weather.' },
+          { label: '3. Social', detail: 'Normalises harm as distant, nobody’s-fault weather.' },
         ],
       },
     ],
@@ -116,10 +116,10 @@ const t = copy[lang];
 <aside
   data-hero-decoder={instanceId}
   aria-label={t.eyebrow}
-  class="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4 sm:p-5"
+  class="min-w-0 rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4 sm:p-5"
 >
   <div class="flex flex-wrap items-center justify-between gap-2">
-    <p class="font-[var(--font-mono)] text-[11px] font-semibold text-[var(--text-secondary)]">
+    <p class="font-mono text-xs font-semibold text-[var(--text-secondary)]">
       {t.eyebrow}
     </p>
   </div>
@@ -139,7 +139,7 @@ const t = copy[lang];
         tabindex={idx === 0 ? 0 : -1}
         data-decoder-tab={variant.id}
         class:list={[
-          'min-h-[40px] rounded-lg px-3 py-2 text-xs font-semibold transition-colors cursor-pointer',
+          'min-h-[44px] min-w-0 break-words rounded-lg px-3 py-2 text-xs font-semibold transition-colors cursor-pointer',
           idx === 0
             ? 'bg-[var(--accent-solid)] text-[var(--accent-on-solid)]'
             : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]',
@@ -162,7 +162,7 @@ const t = copy[lang];
       >
         <span
           class:list={[
-            'inline-flex items-center rounded-md px-2 py-0.5 font-[var(--font-mono)] text-[11px] font-semibold',
+            'inline-flex max-w-full items-center break-words rounded-md px-2 py-0.5 font-mono text-xs font-semibold',
             variant.badgeTone === 'accent'
               ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
               : 'bg-[var(--tldr-badge-bg)] text-[var(--tldr-badge-text)]',
@@ -171,7 +171,7 @@ const t = copy[lang];
           {variant.badge}
         </span>
 
-        <p class="mt-3 font-[var(--font-display)] text-base font-bold leading-snug text-[var(--text-primary)] sm:text-[1.05rem]">
+        <p class="mt-3 font-display text-base font-bold leading-snug text-[var(--text-primary)] sm:text-[1.05rem]">
           {variant.headlinePrefix}<mark
             class:list={[
               'rounded px-1 py-0.5 font-bold',
@@ -189,13 +189,13 @@ const t = copy[lang];
           >{variant.highlightTwo}</mark>{variant.headlineSuffix}
         </p>
 
-        <dl class="mt-3.5 space-y-1.5 border-t border-[var(--border)] pt-3 text-xs">
+        <dl class="mt-3.5 space-y-1.5 border-t border-[var(--border)] pt-3 text-[0.8125rem] leading-relaxed">
           {variant.layers.map((layer) => (
-            <div class="flex items-baseline gap-2">
-              <dt class="shrink-0 font-[var(--font-mono)] font-semibold tabular-nums text-[var(--accent)]">
+            <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 sm:flex-nowrap">
+              <dt class="max-w-full shrink-0 break-words font-mono text-xs font-semibold tabular-nums text-[var(--accent)]">
                 {layer.label}
               </dt>
-              <dd class="text-[var(--text-secondary)]">{layer.detail}</dd>
+              <dd class="min-w-0 text-[var(--text-secondary)]">{layer.detail}</dd>
             </div>
           ))}
         </dl>
@@ -206,7 +206,7 @@ const t = copy[lang];
   <div class="mt-3 flex justify-end">
     <a
       href={`${getStaticPath('start-here', lang)}#example`}
-      class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] hover:underline"
+      class="action-link inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] hover:underline"
     >
       <span>{t.ctaLabel}</span>
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
