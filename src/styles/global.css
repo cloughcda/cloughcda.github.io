@@ -129,6 +129,10 @@
     text-wrap: balance;
   }
 
+  p {
+    text-wrap: pretty;
+  }
+
   /* Prevent grid children and long words from overflowing narrow viewports or 200% text resize */
   main .grid > *,
   footer .grid > * {
@@ -161,14 +165,6 @@
   [role="tab"],
   [role="radio"] {
     touch-action: manipulation;
-  }
-
-  button,
-  [role="button"],
-  [role="tab"],
-  [role="radio"] {
-    user-select: none;
-    -webkit-user-select: none;
   }
 
   a:focus-visible,

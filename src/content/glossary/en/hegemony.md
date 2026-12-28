@@ -5,9 +5,9 @@ translationKey: hegemony
 slugId: hegemony
 group: power-and-society
 featured: true
-description: "Learn how Norman Fairclough adapts Antonio Gramsci’s hegemony in CDA to reveal how language wins public consent and normalizes unequal power."
-oneLiner: "Leadership maintained primarily by winning everyday consent and shaping 'common sense' rather than relying on brute force."
-everydayExample: "Treating unpaid overtime as 'hustle culture' or 'passion for the mission' so workers voluntarily police themselves without direct threats."
+description: "Learn how Norman Fairclough adapts Antonio Gramsci’s hegemony in CDA to reveal how language wins public consent and normalises unequal power."
+oneLiner: "Leadership maintained primarily by winning everyday consent and shaping ‘common sense’ rather than relying on brute force."
+everydayExample: "Treating unpaid overtime as ‘hustle culture’ or ‘passion for the mission’ so workers voluntarily police themselves without direct threats."
 academicNote: "Drawn from Marxist theorist Antonio Gramsci and embedded in Fairclough’s Discourse and Social Change (1992), hegemony frames discourse as an ongoing site of ideological negotiation rather than total domination."
 relatedTerms:
   - ideology
@@ -23,4 +23,4 @@ Norman Fairclough brought hegemony straight into the outer ring (**Social Practi
 
 ## Why Hegemony Is Never Permanent
 
-Crucially, Fairclough insists that hegemony is always **unstable and contested**. People are not passive sponges. New vocabularies, counter-narratives, satire, and grassroots movements constantly push back against dominant framing—turning phrases once accepted as "common sense" into visible political debates.
+Crucially, Fairclough insists that hegemony is always **unstable and contested**. People are not passive sponges. New vocabularies, counter-narratives, satire, and grassroots movements constantly push back against dominant framing—turning phrases once accepted as “common sense” into visible political debates.

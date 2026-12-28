@@ -101,7 +101,7 @@ export const UI: Record<Lang, UILexicon> = {
       'Search index is generated during production builds. Run npm run build and npm run preview to query Pagefind locally.',
     searchSuggestionsHeading: 'Popular topics',
     searchZeroHint: 'Try one of these topics instead:',
-    searchSuggestions: ['hegemony', 'naturalisation', 'marketisation', 'research method', 'RUU Pilkada'],
+    searchSuggestions: ['hegemony', 'naturalisation', 'marketisation', 'research method', 'layoff memo'],
     themeToggleLabel: 'Toggle light and dark theme',
     langSwitchLabel: 'ID — Switch language to Bahasa Indonesia',
     languageLabel: 'Language',
