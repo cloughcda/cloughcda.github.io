@@ -1,5 +1,10 @@
 ---
 import { SITE_URL, toAbsoluteUrl, type Lang } from '../i18n/routes';
+import inter400Url from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
+import inter600Url from '@fontsource/inter/files/inter-latin-600-normal.woff2?url';
+import plusJakarta700Url from '@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff2?url';
+import plusJakarta800Url from '@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-800-normal.woff2?url';
+import jetbrainsMono600Url from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-600-normal.woff2?url';
 
 export interface Props {
   lang: Lang;
@@ -36,6 +41,11 @@ const clarityId = import.meta.env.PUBLIC_CLARITY_ID;
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preload" href={inter400Url} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={inter600Url} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={plusJakarta700Url} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={plusJakarta800Url} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={jetbrainsMono600Url} as="font" type="font/woff2" crossorigin />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#0B0F19" media="(prefers-color-scheme: dark)" />
@@ -71,13 +81,18 @@ const clarityId = import.meta.env.PUBLIC_CLARITY_ID;
 
 <script is:inline>
   (() => {
+    let stored = null;
     try {
-      const stored = localStorage.getItem('theme');
+      stored = localStorage.getItem('theme');
+    } catch {
+      // Ignore storage access errors in restricted browsing contexts
+    }
+    try {
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       const shouldBeDark = stored === 'dark' || (!stored && prefersDark);
       document.documentElement.classList.toggle('dark', shouldBeDark);
     } catch {
-      // Ignore storage access errors in restricted browsing contexts
+      // Ignore matchMedia errors in unsupported environments
     }
   })();
 </script>
